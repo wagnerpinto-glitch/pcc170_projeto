@@ -1,0 +1,191 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usetheme{Madrid}
+\usecolortheme{whale}
+\definecolor{AzulEscuro}{RGB}{18,48,86}
+\definecolor{AzulMedio}{RGB}{32,90,140}
+\setbeamercolor{structure}{fg=AzulMedio}
+\setbeamercolor{palette primary}{bg=AzulEscuro,fg=white}
+\setbeamercolor{palette secondary}{bg=AzulMedio,fg=white}
+\setbeamercolor{palette tertiary}{bg=AzulEscuro,fg=white}
+\setbeamercolor{frametitle}{bg=AzulEscuro,fg=white}
+\setbeamertemplate{navigation symbols}{}
+\input{numeros.tex}
+\title[Entrega 2: resultados revisados]{Uso de IA, ansiedade e estudo tradicional\\no rendimento acadêmico}
+\subtitle{Análise observacional com estrutura fatorial \texorpdfstring{$2^3$}{2³}}
+\author[Wagner Tironi Pinto]{Wagner Tironi Pinto}
+\institute[UFOP]{PCC170 -- Projeto e Análise de Experimentos Computacionais\\Universidade Federal de Ouro Preto}
+\date{Resultados preliminares revisados}
+
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+
+\begin{frame}{Pergunta e interpretação}
+\begin{block}{Pergunta}
+Como o modo de uso de IA, a ansiedade e as horas de estudo se associam à variação de GPA no recorte STEM/Junior?
+\end{block}
+\begin{itemize}
+\item Resposta: $\Delta\mathrm{GPA}=\mathrm{GPA}_{\text{pós}}-\mathrm{GPA}_{\text{pré}}$.
+\item A estrutura fatorial descreve contrastes entre grupos observados.
+\item Não houve atribuição aleatória: os resultados são associações, não efeitos causais.
+\item Diferença de GPA não garante controle completo do valor inicial ou de outros fatores de confusão.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Dados e fatores}
+\begin{itemize}
+\item Base local com 50.000 registros; recorte STEM/Junior: 3.279 alunos.
+\item Nenhum valor ausente nas variáveis necessárias; natureza e origem exatas da base ainda devem ser verificadas.
+\end{itemize}
+\vspace{3mm}
+\begin{tabular}{lll}
+\toprule
+Fator & Nível $-1$ & Nível $+1$ \\
+\midrule
+A: modo de uso & Ativo & Passivo \\
+B: ansiedade & $\le 4$ & $>4$ \\
+C: estudo tradicional & $\le 10{,}91$ h & $>10{,}91$ h \\
+\bottomrule
+\end{tabular}
+\vspace{3mm}
+
+\small Passivo: \textit{Copywriting/Drafting} e \textit{Direct Answer Generation}. Cortes calculados no recorte.
+\end{frame}
+
+\begin{frame}{Unidades e limites do desenho}
+\begin{itemize}
+\item O modelo principal usa cada aluno como observação, com oito células de tamanhos diferentes.
+\item As 30 médias bootstrap por célula reutilizam os mesmos alunos: não são novas observações independentes.
+\item Bootstrap estratificado por célula estima intervalos, sob suas hipóteses; não cria randomização.
+\end{itemize}
+\begin{alertblock}{Questão para o professor}
+A disciplina exige ao menos dez replicações completas independentes por tratamento. A adequação deste desenho observacional a essa exigência ainda precisa ser confirmada.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Oito células observadas}
+\centering
+\input{tabela_celulas.tex}
+\vspace{3mm}
+
+\small Menor célula: 181; maior: 667. Ordem de Yates; não confundir alunos com médias reamostradas.
+\end{frame}
+
+\begin{frame}{Distribuições de $\Delta$GPA: células 1 a 4}
+\centering
+\includegraphics[width=.87\textwidth,height=.76\textheight,keepaspectratio]{distribuicoes_1_4.png}
+\end{frame}
+
+\begin{frame}{Distribuições de $\Delta$GPA: células 5 a 8}
+\centering
+\includegraphics[width=.87\textwidth,height=.76\textheight,keepaspectratio]{distribuicoes_5_8.png}
+\end{frame}
+
+\begin{frame}{Dispersão e valores extremos}
+\centering
+\includegraphics[width=.82\textwidth,height=.70\textheight,keepaspectratio]{boxplot.png}
+\end{frame}
+
+\begin{frame}{Modelo e contrastes}
+\begin{itemize}
+\item OLS nos 3.279 alunos: $\Delta\mathrm{GPA}\sim A*B*C$.
+\item Contraste fatorial: soma dos sinais vezes as oito médias de célula, dividida por 4.
+\item Médias de célula têm pesos iguais nos contrastes; médias marginais brutas ponderam os alunos e podem diferir.
+\item Erros-padrão HC3 e IC95\% por bootstrap estratificado são usados para incerteza; não corrigem confundimento.
+\item Sete testes HC3 exploratórios: apresentar p original e correção de Holm. Os ICs são individuais, não simultâneos.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Por que o erro residual é alto?}
+\begin{columns}[T]
+\begin{column}{.5\textwidth}
+\begin{block}{Decomposição global centrada}
+$\mathrm{SST}=\SST$\\
+$\mathrm{SSR}=\SSR$\\
+$\mathrm{SSE}=\SSE$\\[2mm]
+$R^2=\Rdois$;\quad $\mathrm{SSE}/\mathrm{SST}=\ResPercent\%$.
+\end{block}
+\end{column}
+\begin{column}{.48\textwidth}
+\begin{itemize}
+\item O modelo explica cerca de 12,9\% da variação individual.
+\item Não se pode somar as SQ tipo III por fator como parcelas da variância total.
+\item A fração residual não identifica, isoladamente, uma causa.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Diagnóstico dos resíduos individuais}
+\centering
+\includegraphics[width=.98\textwidth,height=.60\textheight,keepaspectratio]{residuos.png}
+
+\small Shapiro--Wilk: $W=0{,}99566$, $p\approx3{,}29\times10^{-8}$; QQ sugere desvio na cauda inferior. O $p\approx0{,}115$ anterior é das médias bootstrap, não dos resíduos individuais.
+\end{frame}
+
+\begin{frame}{Heterogeneidade entre células}
+\begin{columns}[T]
+\begin{column}{.55\textwidth}
+\includegraphics[width=\textwidth]{residuos_celula.png}
+\end{column}
+\begin{column}{.43\textwidth}
+\small
+\begin{itemize}
+\item Brown--Forsythe: $p\approx2{,}65\times10^{-5}$.
+\item DP por célula: 0,170 a 0,236.
+\item Célula 4: 187 alunos; \CelQuatroNeg\% com $\Delta$GPA negativo; \CelQuatroSSE\% da SSE.
+\item GPA pós = 4,0 em \TetoPercent\%: hipótese para a cauda, não causa comprovada.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Efeitos e multiplicidade}
+\centering\small
+\input{tabela_efeitos.tex}
+\vspace{3mm}
+
+\parbox{.9\textwidth}{\small A, C e AB permanecem abaixo de 0,05 após Holm. B não passa no ajuste; AC, BC e ABC sem evidência suficiente não são necessariamente nulos.}
+\end{frame}
+
+\begin{frame}{Interação entre IA e ansiedade}
+\begin{columns}
+\begin{column}{.56\textwidth}
+\includegraphics[width=\textwidth]{interacao_ab.png}
+\end{column}
+\begin{column}{.42\textwidth}
+\small
+Diferença passivo $-$ ativo, com pesos iguais sobre C:
+\begin{itemize}
+\item Ansiedade baixa: \ABBaixo.
+\item Ansiedade alta: \ABAlto.
+\item AB é metade da diferença entre esses contrastes: cerca de $-0{,}0226$.
+\end{itemize}
+Resultado associativo, não demonstra que ansiedade amplifica um dano causal.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Sensibilidade e limitações}
+\begin{itemize}
+\item Modelo com ansiedade e horas contínuas: $R^2\approx0{,}181$, contra 0,129 no fatorial binário. As especificações diferem; a comparação não isola o efeito da dicotomização.
+\item Normalidade exata não é demonstrada por um teste não significativo; seu desvio em amostra grande não invalida automaticamente HC3.
+\item A independência dos alunos e a origem/natureza da base precisam de avaliação; HC3 e bootstrap não resolvem essas limitações.
+\item A tabela da apresentação anterior diverge dos dados atuais; a causa da divergência entre versões não foi identificada.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Conclusões e próximos passos}
+\begin{itemize}
+\item Foram observadas associações fatoriais para A, C e AB, com maior evidência mesmo após ajuste de Holm.
+\item B é um resultado exploratório frágil frente à multiplicidade.
+\item Há variação substancial dentro das células, heterogeneidade de dispersão e desvio na cauda dos resíduos.
+\item Verificar proveniência da base, possíveis confundidores e a exigência de replicação com o professor.
+\end{itemize}
+\end{frame}
+\end{document}

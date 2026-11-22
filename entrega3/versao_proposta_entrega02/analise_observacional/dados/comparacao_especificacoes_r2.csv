@@ -1,0 +1,4 @@
+especificacao,n,r2,formula
+fatorial_binario_saturado,3279,0.12901296490493208,Delta_GPA ~ A * B * C
+continua_sem_covariavel_pre,3279,0.1806806735354738,Delta_GPA ~ A * Anxiety_c + Study_c
+fatorial_com_ANCOVA_pre,3279,0.1452768322661262,Delta_GPA ~ A * B * C + Pre_Semester_GPA

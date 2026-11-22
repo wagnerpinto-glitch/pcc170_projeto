@@ -9,6 +9,7 @@ import os, re, unicodedata, warnings
 import numpy as np, pandas as pd
 import matplotlib.pyplot as plt, seaborn as sns
 import statsmodels.api as sm, statsmodels.formula.api as smf
+from statsmodels.stats.multitest import multipletests
 from scipy import stats
 warnings.filterwarnings("ignore")
 sns.set_theme(style="whitegrid")
@@ -51,7 +52,7 @@ _ROT = {
                               3: ("C: horas de estudo (−1 baixas / +1 altas)", "ΔGPA médio", "Média ± IC95%")},
     "10_pareto_efeitos": {1: ("|t| = |efeito| / erro-padrão HC3", "Termo do modelo", ("#27ae60:Efeito positivo", "#c0392b:Efeito negativo"))},
     "12_forest_plot_efeitos": {1: ("Efeito em ΔGPA", "Termo do modelo", ("#c0392b:IC95% exclui 0", "gray:IC95% inclui 0"))},
-    "13_pct_variancia": {1: ("Termo do modelo", "% da variância (SS/SST)", "Contribuição na SQ total (modelo bruto, tipo III)")},
+    "13_pct_variancia": {1: ("Componente", "% da SQ total", "Decomposição global do modelo")},
     "14_sensibilidade": {1: ("Termo do modelo", "Efeito em ΔGPA", None)},
     "22_permutacao_nulo": {i: ("Efeito sob permutação", "Nº de permutações", None) for i in (1, 2, 3)},
     "19a_quadro_combinacoes_teste": {1: ("", "", ("#d5f5e3:Nível +1 (alto/passivo)", "#fadbd8:Nível −1 (baixo/ativo)"))},
@@ -115,6 +116,11 @@ def save(name):
 
 # %%
 df = pd.read_csv(CSV)
+required = ["Student_ID", "Major_Category", "Year_of_Study", "Primary_Use_Case",
+            "Anxiety_Level_During_Exams", "Traditional_Study_Hours",
+            "Pre_Semester_GPA", "Post_Semester_GPA"]
+if df[required].isna().any().any():
+    raise ValueError(f"Dados ausentes nas variáveis necessárias: {df[required].isna().sum().to_dict()}")
 df["Delta_GPA"] = df["Post_Semester_GPA"] - df["Pre_Semester_GPA"]
 df["A"] = np.where(df["Primary_Use_Case"].isin(PASSIVO), 1, -1)
 s = df[(df.Major_Category == "STEM") & (df.Year_of_Study == "Junior")].copy()
@@ -248,9 +254,14 @@ _ren = lambda x: x.rename(lambda i: i.replace(":", ""))
 aov3 = sm.stats.anova_lm(fit_raw, typ=3).drop("Intercept")
 p_raw = _ren(aov3["PR(>F)"].drop("Residual"))
 hc3 = _ren(sm.stats.anova_lm(fit_hc3, typ=3, robust="hc3")["PR(>F)"].drop("Intercept").drop("Residual"))
-ss_raw = aov3.sum_sq
-pct_raw = _ren((ss_raw / ss_raw.sum() * 100).drop("Residual"))
-print(f"n={len(fat)} | R²={fit_raw.rsquared:.3f} | resíduo = {ss_raw['Residual'] / ss_raw.sum():.1%} do SST")
+sst = float(np.sum((fat.Delta_GPA - fat.Delta_GPA.mean()) ** 2))
+sse = float(np.sum(fit_raw.resid ** 2))
+ssr = sst - sse
+pd.DataFrame([{"n": len(fat), "sst": sst, "ssr": ssr, "sse": sse,
+               "r2": fit_raw.rsquared, "fracao_residual": sse / sst}]).to_csv(
+                   f"{OUT_DAT}/decomposicao_global.csv", index=False)
+hc3_holm = pd.Series(multipletests(hc3.reindex(EF_ORDEM), method="holm")[1], index=EF_ORDEM)
+print(f"n={len(fat)} | R²={fit_raw.rsquared:.3f} | resíduo = {sse / sst:.1%} do SST")
 print("p (HC3):", hc3.reindex(EF_ORDEM).round(4).to_dict()); print("p (ANOVA bruta clássica):", p_raw.reindex(EF_ORDEM).round(4).to_dict())
 
 # heterocedasticidade: DP por célula e Levene (Brown–Forsythe, centro na mediana) nos dados brutos
@@ -262,12 +273,38 @@ print(f"Levene dados brutos entre células: p={lev_raw.pvalue:.2e}")
 pd.DataFrame({"n": [len(G[k]) for k in CELLS], "dp": sd_cel.values}, index=range(1, 9)).round(4).to_csv(f"{OUT_DAT}/dp_por_celula.csv")
 
 res_raw = fit_raw.resid
+sh_raw = stats.shapiro(res_raw)
+diagnostico = fat.assign(residuo=res_raw, residuo2=res_raw ** 2).groupby("celula").agg(
+    n=("Delta_GPA", "size"), media=("Delta_GPA", "mean"),
+    mediana=("Delta_GPA", "median"), dp=("Delta_GPA", "std"),
+    proporcao_negativa=("Delta_GPA", lambda x: (x < 0).mean()),
+    sse=("residuo2", "sum"))
+diagnostico["fracao_sse"] = diagnostico.sse / sse
+diagnostico.to_csv(f"{OUT_DAT}/diagnostico_celulas.csv")
+pd.DataFrame([{"n": len(fat), "shapiro_individual_w": sh_raw.statistic,
+               "shapiro_individual_p": sh_raw.pvalue, "brown_forsythe_f": lev_raw.statistic,
+               "brown_forsythe_p": lev_raw.pvalue,
+               "proporcao_teto_post_gpa": (fat.Post_Semester_GPA == 4).mean()}]).to_csv(
+                   f"{OUT_DAT}/diagnostico_individual.csv", index=False)
+print(f"Shapiro dos resíduos individuais: W={sh_raw.statistic:.5f}, p={sh_raw.pvalue:.3g}")
 fig, ax = plt.subplots(1, 3, figsize=(16, 4.5))
 sm.qqplot(res_raw, line="45", fit=True, ax=ax[0]); ax[0].set_title("QQ dos resíduos (dados brutos, n=%d)" % len(fat))
 ax[1].scatter(fit_raw.fittedvalues, res_raw, alpha=.3); ax[1].axhline(0, color="r"); ax[1].set_title("Resíduos × ajustados (heterocedasticidade)")
 ax[1].set_xlabel("Ajustado (média da célula)"); ax[1].set_ylabel("Resíduo")
 sns.histplot(res_raw, kde=True, ax=ax[2]); ax[2].set_title("Histograma dos resíduos")
 save("04_diagnostico_residuos")
+
+fig, ax = plt.subplots(figsize=(10, 4))
+sns.boxplot(data=fat.assign(residuo=res_raw), x="celula", y="residuo", ax=ax)
+ax.axhline(0, color="red", lw=.8)
+ax.set(title="Resíduos individuais por célula", xlabel="Célula (ordem de Yates)", ylabel="Resíduo")
+save("04c_residuos_por_celula")
+
+fig, axes = plt.subplots(2, 4, figsize=(15, 7), sharex=True, sharey=True)
+for i, a_ in enumerate(axes.flat, 1):
+    sns.histplot(fat.loc[fat.celula == i, "Delta_GPA"], bins=25, ax=a_)
+    a_.set(title=f"Célula {i} (n={diagnostico.loc[i, 'n']})", xlabel="ΔGPA", ylabel="Alunos")
+save("03b_distribuicao_por_celula")
 
 # %% [markdown]
 # ## 3. APÊNDICE (ilustrativo) – Réplicas bootstrap (r × 8 células, m alunos com reposição) + ANOVA 2³
@@ -311,7 +348,7 @@ norm_tab = pd.DataFrame({
     "skew_boot": [stats.skew(rep[rep.celula == i + 1].Y) for i in range(8)],
     "shapiro_p_boot": [stats.shapiro(rep[rep.celula == i + 1].Y).pvalue for i in range(8)]}, index=range(1, 9)).round(3)
 norm_tab.to_csv(f"{OUT_DAT}/normalidade_por_celula.csv"); print(norm_tab)
-print(f"Shapiro resíduos: p={sh.pvalue:.3f} ({'OK' if sh.pvalue > .05 else 'FALHOU'})")
+print(f"Shapiro resíduos das médias bootstrap (ilustrativo): p={sh.pvalue:.3f}")
 print(f"Levene: p={lev.pvalue:.3f} ({'OK' if lev.pvalue > .05 else 'FALHOU'})")
 
 fig, ax = plt.subplots(1, 3, figsize=(16, 4.5))
@@ -365,7 +402,7 @@ sinais_out.to_csv(f"{OUT_DAT}/quadro_sinais.csv", index=False); print(sinais_out
 comb = pd.DataFrame([{"Ensaio": i + 1, "Yates": yates[i],
     "A (IA)": f"{k[0]:+d} {nomes_a[k[0]]}", "B (Ansiedade)": f"{k[1]:+d} {nomes_b[k[1]]}", "C (Estudo)": f"{k[2]:+d} {nomes_c[k[2]]}",
     "n alunos": len(G[k]), "ΔGPA médio": round(G[k].mean(), 3), "DP": round(G[k].std(ddof=1), 3),
-    "Réplicas (r)": R, "m por réplica": M, "Observações": R} for i, k in enumerate(CELLS)])
+    "Médias bootstrap": R, "m por reamostra": M} for i, k in enumerate(CELLS)])
 comb.to_csv(f"{OUT_DAT}/quadro_combinacoes.csv", index=False); print(comb.to_string(index=False))
 
 def tabela_fig(df_, titulo, nome, fs, cor_sinais=False):
@@ -377,7 +414,7 @@ def tabela_fig(df_, titulo, nome, fs, cor_sinais=False):
             if r_ > 0 and 2 <= c_ <= 9: cell.set_facecolor("#d5f5e3" if cell.get_text().get_text() == "1" else "#fadbd8")
     a_.set_title(titulo, fontweight="bold"); save(nome)
 
-tabela_fig(comb, "Quadro das combinações de teste (8 tratamentos × r = 30 réplicas)", "19a_quadro_combinacoes_teste", 8)
+tabela_fig(comb, "Oito células e médias bootstrap ilustrativas", "19a_quadro_combinacoes_teste", 8)
 sg = sinais[["Ensaio", "Yates", "I", *EFFECTS, "Y_média_obs"]].copy(); sg["Y_média_obs"] = sg["Y_média_obs"].round(3)
 tabela_fig(sg, "Matriz de sinais dos contrastes (efeito = Σ sinal·Y / 4)", "19b_matriz_sinais_contrastes", 9, cor_sinais=True)
 
@@ -403,14 +440,14 @@ fig, ax = plt.subplots(1, 3, figsize=(14, 4))
 for i, (f, nome) in enumerate((("A", "IA (Ativo → Passivo)"), ("B", "Ansiedade"), ("C", "Estudo"))):
     m_ = fat.groupby(f).Delta_GPA.agg(["mean", "std", "size"])
     ax[i].errorbar([-1, 1], m_["mean"], yerr=1.96 * m_["std"] / np.sqrt(m_["size"]), marker="o", capsize=4)
-    ax[i].set_xticks([-1, 1]); ax[i].set_title(f"Efeito principal: {nome}"); ax[i].set_ylabel("ΔGPA médio")
+    ax[i].set_xticks([-1, 1]); ax[i].set_title(f"Média observada por nível: {nome}"); ax[i].set_ylabel("ΔGPA médio ponderado por aluno")
 save("08_efeitos_principais")
 
 fig, ax = plt.subplots(1, 3, figsize=(14, 4))
 for i, (f1, f2) in enumerate((("A", "B"), ("A", "C"), ("B", "C"))):
     for lvl, g in fat.groupby(f2):
         m_ = g.groupby(f1).Delta_GPA.mean(); ax[i].plot(m_.index, m_.values, marker="o", label=f"{f2}={lvl}")
-    ax[i].set_xticks([-1, 1]); ax[i].set_xlabel(f1); ax[i].set_ylabel("ΔGPA médio"); ax[i].set_title(f"Interação {f1}×{f2}"); ax[i].legend()
+    ax[i].set_xticks([-1, 1]); ax[i].set_xlabel(f1); ax[i].set_ylabel("ΔGPA médio ponderado por aluno"); ax[i].set_title(f"Médias observadas: {f1}×{f2}"); ax[i].legend()
 save("09_interacoes")
 
 # %%
@@ -450,9 +487,8 @@ ax.set_title("Forest plot: efeitos com IC95% bootstrap (vermelho = exclui 0)"); 
 
 # %%
 pv = anova.drop("Residual")
-pr_ = pct_raw.reindex(EF_ORDEM)
-plt.figure(figsize=(7, 4)); sns.barplot(x=pr_.index, y=pr_.values, color="#34495e"); plt.xticks(rotation=30)
-plt.ylabel("% da variância total (SS/SST)"); plt.title(f"Contribuição de cada termo (dados brutos; resíduo = {ss_raw['Residual'] / ss_raw.sum():.0%})"); save("13_pct_variancia")
+plt.figure(figsize=(7, 4)); sns.barplot(x=["Modelo", "Resíduo"], y=[100 * ssr / sst, 100 * sse / sst], color="#34495e")
+plt.ylabel("% da SQ total (centrada)"); plt.title("Decomposição global da soma de quadrados"); save("13_pct_variancia")
 
 # %% [markdown]
 # ## 6. APÊNDICE – Estabilidade entre sementes e análise de sensibilidade (regras de corte, regressão contínua, ANCOVA)
@@ -505,30 +541,31 @@ plt.ylabel("Efeito em ΔGPA"); plt.xticks(rotation=0); save("14_sensibilidade")
 # %%
 mestre = pd.DataFrame({
     "efeito": ci.efeito_obs, "ic95_inf": ci.ic_inf, "ic95_sup": ci.ic_sup,
-    "pct_var_bruta": pct_raw, "p_hc3": hc3, "p_anova_bruta": p_raw,
+    "p_hc3": hc3, "p_hc3_holm": hc3_holm, "p_anova_bruta": p_raw,
     "efeito_anova_boot": pd.Series(ef_anova), "pct_var_boot": pv.pct_var.rename(lambda i: i.replace(":", "")),
     "p_anova_boot": pv["PR(>F)"].rename(lambda i: i.replace(":", "")),
     "efeito_dp_entre_seeds": seeds.std()})
 def veredito(r):
     a, b = r.ic95_inf > 0 or r.ic95_sup < 0, r.p_hc3 < .05
     return "significativo" if a and b else ("fraco" if a or b else "não significativo")
-mestre["veredito"] = mestre.apply(veredito, axis=1)
+mestre["veredito_nominal_sem_holm"] = mestre.apply(veredito, axis=1)
 mestre = mestre.reindex(["A", "B", "C", "AB", "AC", "BC", "ABC"])
-mestre.round(4).to_csv(f"{OUT_DAT}/efeitos_ic.csv"); print(mestre.round(4).to_string())
+mestre.to_csv(f"{OUT_DAT}/efeitos_ic.csv"); print(mestre.round(4).to_string())
 
 # %%
 checks = pd.DataFrame([
-    ("Shapiro dos resíduos (p>0,05)", sh.pvalue > .05, f"p={sh.pvalue:.3f}"),
+    ("Shapiro dos resíduos individuais (p>0,05)", sh_raw.pvalue > .05, f"p={sh_raw.pvalue:.3g}"),
+    ("Shapiro dos resíduos das médias bootstrap (ilustrativo; p>0,05)", sh.pvalue > .05, f"p={sh.pvalue:.3f}"),
     ("Levene dados brutos (p>0,05) – tratado por HC3", lev_raw.pvalue > .05, f"p={lev_raw.pvalue:.1e}"),
     ("Levene réplicas bootstrap (p>0,05)", lev.pvalue > .05, f"p={lev.pvalue:.3f}"),
     ("Estabilidade entre seeds (DP<0,01)", bool((seeds.std() < .01).all()), f"máx DP={seeds.std().max():.4f}"),
-    ("Concordância IC bootstrap × HC3 (sem 'fraco')", bool((mestre.veredito != "fraco").all()), ", ".join(mestre.index[mestre.veredito == "fraco"]) or "-"),
+    ("Concordância nominal IC bootstrap × HC3 (sem 'fraco')", bool((mestre.veredito_nominal_sem_holm != "fraco").all()), ", ".join(mestre.index[mestre.veredito_nominal_sem_holm == "fraco"]) or "-"),
     ("Pre_GPA balanceado (ANOVA p>0,05)", stats.f_oneway(*[g.Pre_Semester_GPA for _, g in fat.groupby("celula")]).pvalue > .05, "ver balanceamento")],
     columns=["checagem", "ok", "detalhe"])
 checks.to_csv(f"{OUT_DAT}/validacao.csv", index=False); print(checks.to_string())
 print("\nCONCLUSÃO:")
 for n_, r in mestre.iterrows():
-    print(f"  {n_:3s}: {r.efeito:+.3f} [{r.ic95_inf:+.3f}; {r.ic95_sup:+.3f}] -> {r.veredito}")
+    print(f"  {n_:3s}: {r.efeito:+.3f} [{r.ic95_inf:+.3f}; {r.ic95_sup:+.3f}] -> {r.veredito_nominal_sem_holm} (nominal; p Holm={r.p_hc3_holm:.3g})")
 
 # %% [markdown]
 # ## 8. APÊNDICE – Balanceamento e inferência: esquemas de réplica, varredura de m, permutação e teto de GPA

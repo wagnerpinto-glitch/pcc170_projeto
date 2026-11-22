@@ -1,4 +1,48 @@
-# Entrega 2 – Resultados (fatorial 2³ r, STEM + Junior) – regra de corte pela mediana
+# Entrega 2 — resultados revisados
+
+## Síntese válida da revisão
+
+A análise é observacional: os 3.279 registros STEM/Junior são classificados em oito células, sem atribuição aleatória dos fatores. A resposta é ΔGPA = GPA pós − GPA pré. O arquivo local é citado no projeto como proveniente do Kaggle; a natureza real ou sintética da base não foi confirmada. Não havia dados ausentes nas variáveis necessárias para esta execução.
+
+| Fator | −1 | +1 |
+|---|---|---|
+| A | uso ativo | uso passivo (Copywriting/Drafting ou Direct_Answer_Generation) |
+| B | ansiedade ≤ 4 | ansiedade > 4 |
+| C | estudo ≤ 10,91 h | estudo > 10,91 h |
+
+O modelo OLS `Delta_GPA ~ A*B*C` usa os alunos individuais. Em ordem de Yates, as contagens são 667, 210, 576, 187, 639, 235, 584 e 181. A versão anteriormente entregue mostra 442 e −0,021 para a célula (1), enquanto os dados atuais fornecem 667 e +0,196; os valores divergentes também estão nos fontes da apresentação anterior. A origem da divergência entre versões não foi determinada.
+
+**Erro e resíduos:** SST centrada = 122,377; SSE = 106,589; SSR = 15,788; R² = 0,1290; SSE/SST = **87,10%**. Essa é uma decomposição global, não uma atribuição aditiva a cada fator: somas de quadrados tipo III não são aditivas no desenho desbalanceado. O percentual de 89% anteriormente reportado é incorreto. A fração residual descreve variação não explicada pelo modelo, não identifica sua causa nem implica, por si só, erro de cálculo.
+
+Shapiro–Wilk dos **resíduos individuais**: W = 0,99566, p ≈ 3,29×10⁻⁸; o valor p ≈ 0,115 refere-se às 240 médias reamostradas, não aos resíduos individuais. Brown–Forsythe entre células: F = 4,734, p ≈ 2,65×10⁻⁵; os desvios-padrão variam entre 0,170 e 0,236. HC3 e intervalos bootstrap estratificados auxiliam a inferência sob suas premissas, mas não garantem independência nem eliminam confundimento. Não rejeitar normalidade não prova normalidade; rejeitá-la numa amostra grande não invalida automaticamente HC3.
+
+Na célula 4 (passivo, ansiedade alta, estudo baixo), n = 187 (5,7% da amostra), média = 0,0915, DP = 0,2357, 30,5% têm ΔGPA negativo e a célula responde por 9,7% da SSE. O QQ sugere desvio na cauda inferior. Cerca de 12,1% atingem GPA pós = 4,0; o teto é uma hipótese plausível para padrões observados, não uma causa comprovada.
+
+**Efeitos:** contrastes igualmente ponderados das médias das células; IC95% bootstrap estratificado, 5.000 reamostras, semente 42. Os p-valores HC3 e ajuste de Holm consideram os sete testes como família exploratória; intervalos individuais não são ajustados para multiplicidade.
+
+| Termo | Efeito | IC95% | p HC3 | p Holm |
+|---|---:|---|---:|---:|
+| A | −0,0772 | [−0,0920; −0,0621] | <0,001 | <0,001 |
+| B | −0,0175 | [−0,0329; −0,0019] | 0,0268 | 0,1071 |
+| C | +0,1211 | [+0,1058; +0,1364] | <0,001 | <0,001 |
+| AB | −0,0226 | [−0,0384; −0,0074] | 0,0041 | 0,0207 |
+| AC | −0,0005 | [−0,0156; +0,0148] | 0,9507 | 0,9507 |
+| BC | +0,0107 | [−0,0051; +0,0263] | 0,1766 | 0,5297 |
+| ABC | +0,0097 | [−0,0063; +0,0253] | 0,2178 | 0,5297 |
+
+Após Holm, A, C e AB permanecem abaixo de 0,05; B é exploratório e não passa nesse critério. A falta de significância de AC, BC ou ABC não prova ausência de interação. Para AB, a diferença passivo − ativo, com pesos iguais sobre C, é aproximadamente −0,0545 na ansiedade baixa e −0,0998 na alta; AB é metade da diferença entre esses contrastes. As figuras de médias por nível ponderam alunos, ao contrário dos efeitos fatoriais igualmente ponderados.
+
+**Replicação e sensibilidade:** 30 médias de 36 alunos com reposição por célula reutilizam registros e não são novas observações experimentais independentes. Elas não comprovam a exigência da disciplina de pelo menos dez replicações completas independentes por tratamento; a adequação deve ser confirmada com o professor. O modelo contínuo exploratório tem R² ≈ 0,181 versus 0,129 no binário, mas também muda a especificação: a diferença não demonstra isoladamente a causa da perda de ajuste.
+
+**Reprodução:** a partir desta pasta, `MPLBACKEND=Agg python pcc170_entrega02.py`. O script procura o CSV em `.` ou `csv/` e escreve em `dados/` e `figuras/` relativos ao diretório corrente; execute em uma cópia isolada antes de substituir saídas existentes. Utiliza NumPy, pandas, SciPy, statsmodels, Matplotlib e seaborn. [Relatório revisado](relatorio/relatorio_entrega02_revisado.tex); [apresentação revisada](apresentacao/entrega02_revisada/README.md); dados: [decomposição](dados/decomposicao_global.csv), [resíduos](dados/diagnostico_individual.csv), [células](dados/diagnostico_celulas.csv) e [efeitos](dados/efeitos_ic.csv).
+
+---
+
+# Material histórico anterior à revisão
+
+**Atenção:** o conteúdo abaixo é preservado para rastreabilidade e contém afirmações, percentuais e interpretações incorretos; não use seus resultados como versão atual. O notebook e o relatório anteriores também são históricos.
+
+## Entrega 2 – Resultados anteriores (fatorial 2³ r, STEM + Junior)
 
 Reproduzir: `cd entrega2 && python pcc170_entrega02.py` (ou executar [pcc170_entrega02.ipynb](pcc170_entrega02.ipynb)). Seed = 42; r = 30; m = 36; 5.000 reamostras no bootstrap estratificado. O script lê o CSV de `../csv/`. A regra de corte é a constante `REGRA` (`"mediana"` = principal; `"quartis"` reproduz a versão anterior, arquivada em [dados/quartis/](dados/quartis) e [figuras/quartis/](figuras/quartis)).
 

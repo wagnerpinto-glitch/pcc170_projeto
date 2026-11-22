@@ -1,0 +1,2 @@
+n_base,n_stem_junior,n_analisado,passivo_n,ativo_n,ansiedade_mediana,horas_estudo_mediana,regra_ansiedade,regra_estudo,regra_IA
+50000,3279,3279,813,2466,4.0,10.91,B=+1 se ansiedade > mediana; caso contrário -1,C=+1 se horas > mediana; caso contrário -1,A=+1 para Copywriting/Drafting ou Direct_Answer_Generation

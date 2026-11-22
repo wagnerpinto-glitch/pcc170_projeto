@@ -1,0 +1,2 @@
+n_residuos,gl_residuais_modelo,r2_modelo_rmse,shapiro_w,shapiro_p,brown_forsythe_f,brown_forsythe_p,assimetria,curtose_excesso,limiar_cook_4_sobre_n,n_cook_acima_4_sobre_n
+80,63,0.8353038051427452,0.9861392166522998,0.5434607761330484,0.3128398221863939,0.945943997642855,-0.1705896480525633,-0.12049049570958426,0.05,8

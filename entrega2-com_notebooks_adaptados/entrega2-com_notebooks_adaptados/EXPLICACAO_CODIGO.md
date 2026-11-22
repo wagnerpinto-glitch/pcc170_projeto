@@ -1,6 +1,8 @@
 # Explicação detalhada do código — `pcc170_entrega02.py`
 
-Roteiro etapa a etapa de [pcc170_entrega02.py](pcc170_entrega02.py) (também em [pcc170_entrega02.ipynb](pcc170_entrega02.ipynb), uma célula por bloco `# %%`).
+> **Documento histórico:** os detalhes abaixo descrevem a versão anterior e não refletem integralmente o script revisado. Consulte [RESULTADOS_ENTREGA02.md](RESULTADOS_ENTREGA02.md). O [notebook](pcc170_entrega02.ipynb) é histórico e não deve sobrescrever as saídas revisadas.
+
+Roteiro histórico de [pcc170_entrega02.py](pcc170_entrega02.py).
 Execução: `cd entrega2 && MPLBACKEND=Agg python pcc170_entrega02.py`. Saídas: `figuras/*.png` e `dados/*.csv`.
 
 ## 0. Visão geral do fluxo

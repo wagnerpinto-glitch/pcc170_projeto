@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\graphicspath{{../apresentacao/entrega02_revisada/}}
+\input{../apresentacao/entrega02_revisada/numeros.tex}
+\title{Entrega 2 revisada: análise observacional com estrutura fatorial $2^3$}
+\author{Wagner Tironi Pinto -- PCC170, UFOP}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Objetivo e dados}
+O objetivo é examinar associações do modo de uso de IA, da ansiedade e do estudo tradicional com $\Delta\mathrm{GPA}=\mathrm{GPA}_{\text{pós}}-\mathrm{GPA}_{\text{pré}}$. A base local tem 50.000 registros; o recorte STEM/Junior contém 3.279 alunos, sem valores ausentes nas variáveis necessárias. O projeto menciona o Kaggle, mas a proveniência exata e a natureza real ou sintética da base ainda precisam de confirmação.
+
+Os níveis são: A, uso ativo ($-1$) ou passivo ($+1$, \textit{Copywriting/Drafting} e \textit{Direct Answer Generation}); B, ansiedade até 4 ($-1$) ou acima de 4 ($+1$); C, horas de estudo até 10,91 ($-1$) ou acima de 10,91 ($+1$). Os cortes foram calculados no recorte. O estudo é observacional: não há atribuição aleatória dos fatores e, portanto, os contrastes não estabelecem efeitos causais.
+
+\begin{table}[ht]\centering
+\input{../apresentacao/entrega02_revisada/tabela_celulas.tex}
+\caption{Células na ordem de Yates; média e desvio-padrão de $\Delta$GPA.}
+\end{table}
+
+\section{Métodos}
+O modelo principal ajusta $\Delta\mathrm{GPA}\sim A*B*C$ por mínimos quadrados aos alunos individuais. Cada efeito é a soma dos sinais vezes as oito médias de célula, dividida por quatro. Assim, os contrastes atribuem pesos iguais às células; médias marginais brutas atribuem pesos aos alunos e, no desenho desbalanceado, podem divergir.
+
+Usam-se erros-padrão HC3 e intervalos percentílicos de 95\% de bootstrap estratificado por célula, com 5.000 reamostras e semente 42. A família exploratória dos sete testes HC3 é apresentada com p-valores originais e ajustados por Holm; os intervalos individuais não são simultâneos. HC3 e bootstrap não eliminam confundimento nem garantem independência dos alunos.
+
+As 30 médias de 36 alunos reamostrados por célula são apenas ilustrativas: reutilizam registros e não são novas replicações independentes. A disciplina exige ao menos dez replicações completas independentes por tratamento; a adequação deste desenho observacional a essa exigência deve ser confirmada com o professor.
+
+\section{Distribuições e erro residual}
+Os histogramas por célula (Figura~\ref{fig:dist}) e o boxplot da apresentação evidenciam variação dentro dos grupos. Na célula 4 (uso passivo, ansiedade alta, estudo baixo), há 187 alunos, média 0,0915, desvio-padrão 0,2357, \CelQuatroNeg\% com $\Delta$GPA negativo e \CelQuatroSSE\% da SSE. A célula representa 5,7\% da amostra.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=.47\textwidth]{distribuicoes_1_4.png}
+\includegraphics[width=.47\textwidth]{distribuicoes_5_8.png}
+\caption{Distribuições observadas por célula; os eixos de contagem não representam probabilidades.}\label{fig:dist}
+\end{figure}
+
+A soma de quadrados total centrada é SST = \SST, com SSR = \SSR{} e SSE = \SSE. Logo $R^2=\Rdois$ e SSE/SST = \ResPercent\%. A fração residual expressa variação individual não explicada pelo modelo; não identifica sua causa. Como as células são desbalanceadas, as somas de quadrados tipo III não constituem parcelas aditivas da SST. O valor anterior de 89\% utilizava um denominador incorreto.
+
+\section{Resíduos e inferência}
+Shapiro--Wilk aplicado aos resíduos individuais dá $W=0{,}99566$, $p\approx3{,}29\times10^{-8}$. O $p\approx0{,}115$ da versão anterior se refere aos resíduos de 240 médias reamostradas, não aos resíduos individuais. O QQ sugere desvio na cauda inferior. Brown--Forsythe entre células dá $F=4{,}734$, $p\approx2{,}65\times10^{-5}$; os desvios-padrão variam de 0,170 a 0,236.
+
+Cerca de \TetoPercent\% atingem GPA pós = 4,0. O teto é uma hipótese plausível para padrões de cauda, não uma causa comprovada. A rejeição de normalidade em amostra grande não invalida automaticamente o uso de HC3, e a não rejeição não demonstraria normalidade.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{residuos.png}
+\caption{QQ, resíduos versus ajustados e histograma dos resíduos individuais.}
+\end{figure}
+
+\begin{table}[ht]\centering
+\input{../apresentacao/entrega02_revisada/tabela_efeitos.tex}
+\caption{Contrastes fatoriais, IC95\% bootstrap e p-valores HC3 originais e ajustados por Holm.}
+\end{table}
+
+Após Holm, A, C e AB permanecem abaixo de 0,05; B é exploratório e não passa nesse critério. A ausência de significância de AC, BC ou ABC não prova ausência de interação. A diferença passivo menos ativo, ponderada igualmente sobre C, é \ABBaixo{} sob ansiedade baixa e \ABAlto{} sob ansiedade alta. O contraste AB é metade da diferença entre esses dois valores.
+
+\section{Sensibilidade e próximos passos}
+Um modelo exploratório com ansiedade e horas contínuas tem $R^2\approx0{,}181$, contra 0,129 no modelo binário. As especificações também diferem, de modo que a comparação não isola o efeito da dicotomização. São necessários esclarecimentos sobre a base, a independência das observações e possíveis confundidores. A apresentação anterior contém uma tabela divergente (célula (1): 442 e $-0{,}021$, contra 667 e $+0{,}196$ nos dados atuais); a origem dessa divergência entre versões permanece desconhecida.
+
+O script \texttt{pcc170\_entrega02.py} produz as saídas revisadas, e \texttt{RESULTADOS\_ENTREGA02.md} documenta execução, diagnósticos e limitações. O relatório anterior é preservado como histórico.
+\end{document}

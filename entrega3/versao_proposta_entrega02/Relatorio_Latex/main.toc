@@ -1,0 +1,23 @@
+\babel@toc {brazilian}{}\relax 
+\contentsline {section}{Resumo}{1}{section*.5}%
+\contentsline {section}{\numberline {1}Introdução}{1}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Objetivos e hipóteses}{2}{subsection.1.1}%
+\contentsline {section}{\numberline {2}Dados e métodos}{2}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Base, recorte e resposta}{2}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Continuidade e auditoria dos resultados da Entrega 2}{2}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Análise observacional}{2}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Diagnósticos e análises de sensibilidade}{3}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Experimento computacional fatorial}{4}{subsection.2.5}%
+\contentsline {section}{\numberline {3}Resultados observacionais}{5}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Distribuições e médias das células}{5}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Efeitos fatoriais e interações}{5}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Variância, resíduos e influência}{6}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}ANCOVA, regressão contínua e sensibilidades}{9}{subsection.3.4}%
+\contentsline {section}{\numberline {4}Resultados do experimento computacional}{10}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Desempenho de validação}{10}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Contrastes fatoriais pareados}{10}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Teste final reservado}{11}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Diagnóstico dos RMSEs}{13}{subsection.4.4}%
+\contentsline {section}{\numberline {5}Discussão}{13}{section.5}%
+\contentsline {section}{\numberline {6}Conclusões}{14}{section.6}%
+\contentsline {section}{\numberline {A}Reprodutibilidade e arquivos de análise}{14}{appendix.A}%

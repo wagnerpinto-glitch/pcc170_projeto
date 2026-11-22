@@ -1,0 +1,679 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+
+\input{setup}
+\graphicspath{{figuras/}}
+\captionsetup{font=small,labelfont=bf}
+\hypersetup{
+    pdftitle={IA generativa, ansiedade, estudo e desempenho acadêmico},
+    pdfauthor={Wagner Tironi Pinto}
+}
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+\pagenumbering{alph}
+
+\CAPA
+  {IA generativa, ansiedade, estudo e desempenho acadêmico}
+  {Estudo observacional e experimento preditivo computacional}
+  {Wagner Tironi Pinto}
+  {Carlos Henrique Gomes Ferreira}
+
+\section*{Resumo}
+\addcontentsline{toc}{section}{Resumo}
+Este trabalho analisa a associação entre padrões de uso de inteligência artificial
+generativa, ansiedade, horas de estudo tradicional e variação do GPA em estudantes
+STEM do terceiro ano. Em paralelo, executa-se um experimento computacional fatorial
+$2^3$ para comparar Ridge e Random Forest e avaliar a contribuição preditiva de
+variáveis de uso de IA e de contexto acadêmico. A base contém 50.000 registros; a
+análise observacional utiliza 3.279 estudantes do recorte definido. No modelo
+observacional, A (uso passivo), C (horas de estudo acima da mediana) e a interação
+AB permanecem associados a $\Delta$GPA após ajuste de Holm; B não permanece
+significativo após essa correção. No experimento computacional foram realizados
+80 ajustes em dez blocos pareados. A disponibilidade conjunta de ansiedade e
+horas de estudo reduziu o RMSE médio em 0,0125 ponto (IC t de 95\%:
+[$-0,0186$; $-0,0064$], $p$ ajustado=0,0087); algoritmo e disponibilidade da
+variável de uso de IA não passaram Holm. A regra de seleção pré-fixada escolheu
+Ridge com GPA pré, ansiedade e horas de estudo. No teste reservado, o RMSE foi
+0,1715 (IC bootstrap de 95\%: [0,1567; 0,1860]). Os resultados são associações
+e desempenho preditivo nesta base, não evidência causal ou validação externa.
+
+\noindent\textbf{Palavras-chave:} desenho fatorial; IA generativa; GPA; resíduos;
+regressão Ridge; Random Forest; validação preditiva.
+
+\section{Introdução}
+
+A adoção de ferramentas de inteligência artificial generativa no ensino superior
+tem motivado pesquisas sobre apoio à aprendizagem, interação estudante--chatbot
+e riscos de dependência. Revisões sobre IA na educação apontam oportunidades e
+limitações de evidência, reforçando a necessidade de delimitar o que cada desenho
+de estudo permite concluir \cite{zawackirichter2019systematic,labadze2023role,
+lima2024inteligencia}. Em particular, associação entre uma categoria de uso e
+desempenho não identifica, por si só, um efeito causal.
+
+Este relatório reúne duas perguntas distintas. A primeira é observacional:
+como as categorias de uso passivo de IA, ansiedade e horas de estudo se associam
+à variação do GPA, e se há interações entre esses fatores? A segunda é
+computacional e preditiva: como o algoritmo e a disponibilidade de grupos de
+variáveis alteram o erro de predição de $\Delta$GPA fora da amostra?
+
+O conjunto de dados utilizado é \textit{Impact of AI on Students}, disponibilizado
+no Kaggle por Jadon \cite{jadon2025impact}. Embora a página da base descreva
+50.000 registros, a documentação disponível não permite verificar a população
+de origem, o processo de geração ou a independência estatística dos registros.
+Por isso, a proveniência e a natureza real ou sintética da base são tratadas como
+não verificadas.
+
+\subsection{Objetivos e hipóteses}
+
+O objetivo observacional é estimar associações fatoriais entre modo de uso da IA,
+ansiedade e horas de estudo e a resposta
+\[
+\Delta\mathrm{GPA}=\mathrm{GPA}_{\text{pós}}-
+\mathrm{GPA}_{\text{pré}}.
+\]
+A hipótese discutida na Entrega 2 foi revisada após exploração prévia dos dados:
+passou a enfatizar a associação conjunta entre uso de IA e ansiedade, sem
+interpretar essa associação como causal. Essa hipótese não foi registrada antes
+da exploração desta mesma base e deve ser lida como exploratória.
+
+O objetivo computacional é comparar oito combinações de algoritmo e
+disponibilidade de preditores. A hipótese de trabalho é que acrescentar
+informações sobre uso de IA e/ou ansiedade e estudo pode reduzir o RMSE, e que
+esse benefício pode depender do algoritmo e do outro grupo de variáveis. A
+avaliação mede desempenho preditivo na base disponível; não estima o efeito do
+uso de IA sobre o desempenho acadêmico.
+
+\section{Dados e métodos}
+
+\subsection{Base, recorte e resposta}
+
+A base original contém 50.000 linhas e 16 colunas. A auditoria verificou ausência
+de valores nulos e IDs duplicados no CSV analisado; isso não demonstra amostragem
+probabilística nem independência entre estudantes. O recorte contém estudantes
+com \path{Major_Category = STEM} e \path{Year_of_Study = Junior},
+totalizando $n=3.279$. A resposta é a diferença entre GPA pós e pré. No recorte,
+a média de $\Delta$GPA é 0,2404, o mínimo é $-0,853$ e o máximo é 0,885.
+
+\begin{table}[htbp]
+\centering
+\caption{Variáveis e regras usadas no estudo observacional.}
+\label{tab:variaveis-observacionais}
+{\small
+\begin{tabular}{p{0.18\textwidth}p{0.29\textwidth}p{0.41\textwidth}}
+\toprule
+Símbolo & Variável & Codificação \\
+\midrule
+$Y$ & $\Delta$GPA & GPA pós menos GPA pré, em pontos de GPA. \\
+$A$ & Categoria de uso de IA & $+1$: duas categorias passivas definidas no texto; $-1$: demais categorias. \\
+$B$ & Ansiedade em provas & $+1$: valor $>4$; $-1$: valor $\leq4$. \\
+$C$ & Horas de estudo tradicional & $+1$: valor $>10,91$ horas/semana; $-1$: valor $\leq10,91$. \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+As variáveis de entrada são \path{Primary_Use_Case},
+\path{Anxiety_Level_During_Exams} e \path{Traditional_Study_Hours}. Para $A=+1$,
+usaram-se Copywriting/Drafting e \path{Direct_Answer_Generation}. As demais categorias
+foram Debugging/Troubleshooting (1.684), Ideation (399) e \path{Summarizing_Reading}
+(383); o grupo passivo inclui 401 e 412 observações, respectivamente. A
+classificação binária de $A$ é operacional e não mede diretamente a qualidade,
+a frequência ou a intenção de cada interação com IA.
+
+\subsection{Análise observacional}
+
+As três variáveis categorizadas formam um fatorial observacional $2^3$, com oito
+células e tamanhos desiguais. A ordem das células segue Yates. Ajustou-se o
+modelo saturado
+\[
+Y=\beta_0+\beta_AA+\beta_BB+\beta_CC+
+\beta_{AB}AB+\beta_{AC}AC+\beta_{BC}BC+\beta_{ABC}ABC+\varepsilon.
+\]
+Para cada termo, o efeito reportado é duas vezes o coeficiente, equivalente ao
+contraste fatorial
+\[
+\widehat{E}_j=\frac{1}{4}\sum_{i=1}^{8}s_{ij}\bar{Y}_i,
+\]
+em que $s_{ij}$ é o sinal do efeito $j$ na célula $i$. Assim, as médias dos
+contrastes dão peso igual às oito células, não peso proporcional aos seus
+tamanhos. Os erros-padrão e testes usam covariância HC3
+\cite{white1980hc}; os sete valores-$p$ são ajustados pelo método de Holm
+\cite{holm1979multiple}. Também foram calculados ICs percentis nominais de 95\%
+por bootstrap estratificado por célula, com 5.000 reamostragens e semente 42
+\cite{efron1993bootstrap}. Esses ICs são nominais, não simultâneos.
+
+\subsection{Diagnósticos e análises de sensibilidade}
+
+A soma total de quadrados, a soma explicada e a soma residual foram reconstruídas
+a partir das observações e dos valores ajustados. A normalidade dos resíduos
+individuais foi examinada com Shapiro--Wilk \cite{shapiro1965normality}; a
+igualdade de variâncias entre células, com Brown--Forsythe
+\cite{brownforsythe1974variance}. Os gráficos de resíduos, quantis e influência
+foram interpretados em conjunto com esses testes, que não substituem a avaliação
+visual e são sensíveis ao tamanho amostral.
+
+Como análises complementares foram ajustados: (i) ANCOVA
+$\Delta$GPA $\sim A*B*C+\mathrm{GPA}_{\text{pré}}$, com HC3; (ii) regressão contínua
+$\Delta$GPA $\sim A*\mathrm{Ansiedade}_c+\mathrm{Estudo}_c$, em que as variáveis
+contínuas são centradas nas médias; (iii) análise apenas das caudas de ansiedade
+e estudo, definida pelos quartis; e (iv) classificação alternativa de uso
+passivo, restrita a \path{Direct_Answer_Generation}. Cada análise altera o estimando.
+Em particular, GPA pré integra matematicamente a resposta $\Delta$GPA, o que
+limita a interpretação de ajustes por essa variável.
+
+\subsection{Experimento computacional fatorial}
+
+O experimento computacional compara três fatores controláveis de modelagem. O
+desenho segue a lógica de blocos completos para comparar as oito configurações
+sob as mesmas divisões em cada bloco \cite{montgomery2019doe}. Os fatores
+computacionais não são as variáveis observacionais $A$, $B$ e $C$.
+
+\begin{table}[htbp]
+\centering
+\caption{Fatores do experimento computacional $2^3$.}
+\label{tab:fatores-computacionais}
+\begin{tabular}{p{0.16\textwidth}p{0.34\textwidth}p{0.38\textwidth}}
+\toprule
+Fator & Nível $-1$ & Nível $+1$ \\
+\midrule
+$A^c$ & Ridge \cite{hoerl1970ridge} & Random Forest Regressor \cite{breiman2001randomforests} \\
+$B^c$ & Sem categoria de uso de IA & Com a categoria nominal de uso de IA \\
+$C^c$ & Sem ansiedade e estudo & Com ansiedade e horas de estudo \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\path{Pre_Semester_GPA} é preditor comum às oito configurações. Não se usam
+\path{Post_Semester_GPA}, $\Delta$GPA ou qualquer derivação da resposta como
+entrada. A disponibilidade temporal das variáveis de IA, ansiedade e estudo não
+foi documentada; portanto, não se afirma que o modelo poderia ser aplicado no
+início do semestre.
+
+Uma amostra aleatória de 10\% (328 estudantes) foi separada como teste final; os
+2.951 restantes formaram o conjunto de desenvolvimento. Este foi distribuído em
+dez blocos mutuamente disjuntos, com 295 ou 296 estudantes por bloco. Dentro de
+cada bloco, 80\% foram usados para treino (236) e 20\% para validação (59 ou 60).
+As oito configurações reutilizam exatamente o treino e a validação de cada
+bloco, possibilitando contrastes pareados. A formação dos blocos não usa
+$\Delta$GPA. IDs e hashes das partições estão nos manifestos exportados.
+
+Para Ridge, preditores numéricos são padronizados por um \texttt{StandardScaler}
+ajustado apenas nos dados de treino; a regularização usa $\alpha=1$. O Random
+Forest usa 300 árvores, profundidade máxima sem limite, tamanho mínimo de folha
+5, \path{max_features=1.0}, bootstrap ativado e execução com uma tarefa
+paralela. A categoria de uso é codificada por one-hot, ajustada no treino e com
+\path{handle_unknown=ignore}. Não houve imputação ou busca de
+hiperparâmetros. Essas decisões foram fixadas antes da execução
+\cite{scikit_preprocessing}.
+
+Foram realizadas $10\times8=80$ avaliações. A resposta principal é RMSE de
+validação, em pontos de $\Delta$GPA; MAE, viés (previsto menos observado) e $R^2$
+são secundários. Para cada bloco calcularam-se os sete contrastes da matriz de
+sinais; os contrastes foram então resumidos entre os dez blocos por média, DP,
+IC t com 9 graus de liberdade e testes bicaudais com ajuste de Holm. Os oito
+RMSEs de um bloco não são tratados como observações independentes.
+
+A regra de seleção foi definida antes da execução com tolerância prática de
+0,01 ponto de RMSE: configurações até esse valor acima do mínimo são tratadas
+como empatadas; entre elas prioriza-se Ridge, depois menos famílias opcionais
+de preditores e, persistindo empate de complexidade, menor RMSE médio. O teste
+final é usado somente depois dessa seleção para avaliar uma única configuração.
+Seu intervalo bootstrap é condicional ao modelo ajustado e à partição de teste.
+
+\section{Resultados observacionais}
+
+\subsection{Distribuições e médias das células}
+
+A Figura~\ref{fig:obs-distribuicoes} mostra as distribuições de $\Delta$GPA,
+ansiedade e horas de estudo, com as medianas usadas nos cortes fatoriais. A
+Figura~\ref{fig:obs-celulas} exibe a distribuição da resposta nas oito células.
+As médias e medidas de dispersão estão detalhadas na
+Tabela~\ref{tab:celulas-yates}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{obs_01_distribuicoes_e_cortes.png}
+\caption{Distribuições de $\Delta$GPA, ansiedade e horas de estudo no recorte
+STEM + Junior ($n=3.279$). As linhas tracejadas indicam as medianas de
+ansiedade (4) e horas de estudo (10,91).}
+\label{fig:obs-distribuicoes}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{obs_02_delta_gpa_por_celula.png}
+\caption{Distribuição observada de $\Delta$GPA nas oito células, na ordem de
+Yates. Os tamanhos das células estão indicados no gráfico.}
+\label{fig:obs-celulas}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Resumo de $\Delta$GPA e dispersão por célula observacional.}
+\label{tab:celulas-yates}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{c r r r r r r r r}
+\toprule
+Yates & $A$ & $B$ & $C$ & $n$ & Média & DP & EP da média & $\Delta<0$ (\%) \\
+\midrule
+(1)  & $-1$ & $-1$ & $-1$ & 667 & 0,1963 & 0,1719 & 0,0067 & 11,54 \\
+a    & $+1$ & $-1$ & $-1$ & 210 & 0,1520 & 0,1979 & 0,0137 & 16,67 \\
+b    & $-1$ & $+1$ & $-1$ & 576 & 0,2005 & 0,1845 & 0,0077 & 13,19 \\
+ab   & $+1$ & $+1$ & $-1$ & 187 & 0,0915 & 0,2357 & 0,0172 & 30,48 \\
+c    & $-1$ & $-1$ & $+1$ & 639 & 0,3170 & 0,1698 & 0,0067 & 2,66 \\
+ac   & $+1$ & $-1$ & $+1$ & 235 & 0,2523 & 0,1760 & 0,0115 & 7,66 \\
+bc   & $-1$ & $+1$ & $+1$ & 584 & 0,3231 & 0,1729 & 0,0072 & 2,23 \\
+abc  & $+1$ & $+1$ & $+1$ & 181 & 0,2325 & 0,1789 & 0,0133 & 11,60 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Efeitos fatoriais e interações}
+
+Os efeitos estimados, seus erros-padrão HC3, testes e ICs bootstrap nominais
+estão na Tabela~\ref{tab:efeitos-observacionais}. O efeito de $A$ é a diferença
+passivo menos ativo: a estimativa negativa indica menor $\Delta$GPA médio para
+as categorias definidas como passivas. O efeito de $C$ é positivo para o nível
+acima da mediana de horas de estudo. Como se trata de dados observacionais, essas
+diferenças não representam efeitos de intervenções.
+
+Após Holm, $A$, $C$ e $AB$ permanecem significativos. O valor-$p$ nominal de $B$
+é 0,0268, mas o ajustado é 0,1071; portanto, $B$ não passa a correção familiar.
+Os ICs bootstrap da tabela são nominais, e não contradizem essa conclusão
+ajustada. As diferenças condicionais passivo--ativo são $-0,0545$ (IC bootstrap
+[$-0,0745$; $-0,0350$]) em ansiedade baixa e $-0,0998$
+([$-0,1231$; $-0,0767$]) em ansiedade alta.
+
+\begin{table}[htbp]
+\centering
+\caption{Contrastes fatoriais observacionais em pontos de $\Delta$GPA.}
+\label{tab:efeitos-observacionais}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{c r r r r r c}
+\toprule
+Efeito & Estimativa & EP HC3 & $p$ HC3 & $p$ Holm & IC bootstrap 95\% & Exclui zero \\
+\midrule
+A   & $-0,0772$ & 0,0079 & $2,80\times10^{-22}$ & $1,68\times10^{-21}$ & [$-0,0928$; $-0,0615$] & Sim \\
+B   & $-0,0175$ & 0,0079 & 0,0268 & 0,1071 & [$-0,0333$; $-0,0011$] & Sim \\
+C   & 0,1211 & 0,0079 & $2,06\times10^{-51}$ & $1,44\times10^{-50}$ & [0,1059; 0,1368] & Sim \\
+AB  & $-0,0226$ & 0,0079 & 0,0041 & 0,0207 & [$-0,0379$; $-0,0076$] & Sim \\
+AC  & $-0,0005$ & 0,0079 & 0,9507 & 0,9507 & [$-0,0162$; 0,0145] & Não \\
+BC  & 0,0107 & 0,0079 & 0,1766 & 0,5297 & [$-0,0046$; 0,0262] & Não \\
+ABC & 0,0097 & 0,0079 & 0,2178 & 0,5297 & [$-0,0053$; 0,0249] & Não \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{obs_05_efeitos_ic_bootstrap.png}
+\caption{Estimativas dos sete efeitos observacionais e ICs bootstrap percentis
+nominais de 95\%. A inferência ajustada por Holm é apresentada na
+Tabela~\ref{tab:efeitos-observacionais}.}
+\label{fig:obs-efeitos}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{obs_06_interacoes_exploratorias.png}
+\caption{Interações observacionais exploratórias entre pares de fatores. As
+linhas representam médias igualmente ponderadas das células.}
+\label{fig:obs-interacoes}
+\end{figure}
+
+\subsection{Variância, resíduos e influência}
+
+A decomposição do modelo saturado é
+$SST=122,3768$, $SSR=15,7882$ e $SSE=106,5886$, com $R^2=0,1290$ e
+3.271 graus de liberdade residuais. O Shapiro--Wilk dos
+resíduos individuais resulta em $W=0,9957$ e $p=3,29\times10^{-8}$; a assimetria
+é $-0,1365$ e a curtose em excesso, 0,6636. O QQ plot mostra o maior desvio na
+cauda inferior. Com $n=3.279$, o teste formal é sensível a desvios relativamente
+pequenos; a interpretação considera também as magnitudes e os gráficos.
+
+O teste de Brown--Forsythe indica variação entre as células
+($F=4,7343$, $p=2,65\times10^{-5}$). O GPA pós está no teto de 4,0 em 12,08\% do
+recorte; isso pode contribuir para a forma da resposta, mas não demonstra a
+causa dos resíduos. A célula $ab$ tem o maior DP (0,2357), porém contribui 9,70\%
+da SSE. A célula $(1)$, com DP=0,1719 e $n=667$, contribui 18,46\%. Portanto, DP
+individual e parcela da SSE não são medidas intercambiáveis
+(Figura~\ref{fig:obs-dispersao}).
+
+O limiar de triagem $4/n=0,00122$ foi ultrapassado por 176 distâncias de Cook.
+Esse valor é uma heurística para revisão, não um critério automático de exclusão.
+Nenhum registro foi removido por esse diagnóstico. A maior distância listada
+corresponde a um resíduo $-1,0050$ na célula $a$; não há evidência que justifique
+exclusão somente por influência.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{obs_03_diagnosticos_residuos.png}
+\caption{Diagnósticos dos resíduos observacionais individuais: QQ plot,
+resíduos versus valores ajustados e distribuição dos resíduos.}
+\label{fig:obs-diagnosticos}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{obs_04_residuos_por_celula.png}
+\caption{Resíduos observacionais por célula, com os pontos individuais e a
+distribuição dentro de cada célula.}
+\label{fig:obs-residuos-celula}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{obs_07_dispersao_vs_sse.png}
+\caption{Comparação entre o desvio-padrão intraclasse e a contribuição relativa
+à SSE. A célula $ab$ tem maior DP; a célula $(1)$, maior parcela da SSE.}
+\label{fig:obs-dispersao}
+\end{figure}
+
+\subsection{ANCOVA, regressão contínua e sensibilidades}
+
+Na ANCOVA $\Delta$GPA $\sim A*B*C+\mathrm{GPA}_{\text{pré}}$, os efeitos $A$, $C$ e $AB$
+permanecem após Holm; $B$ não ($p_{\mathrm{Holm}}=0,1061$). O coeficiente de GPA
+pré é $-0,0509$ (EP HC3=0,0064; $p=1,86\times10^{-15}$). A correlação de Pearson
+entre GPA pré e $\Delta$GPA é $-0,1281$ e a de Spearman é $-0,1475$. Como GPA pré
+é parte da própria definição de $\Delta$GPA, essa associação e o coeficiente da
+ANCOVA não devem ser interpretados automaticamente como controle causal;
+regressão à média também é uma consideração.
+
+\begin{table}[htbp]
+\centering
+\caption{Contrastes da ANCOVA ajustados por GPA pré, com covariância HC3.}
+\label{tab:ancova}
+\scriptsize
+\begin{tabular}{c r r r r}
+\toprule
+Efeito & Estimativa ajustada & IC HC3 95\% & $p$ HC3 & $p$ Holm \\
+\midrule
+A   & $-0,0763$ & [$-0,0918$; $-0,0608$] & $9,91\times10^{-22}$ & $5,95\times10^{-21}$ \\
+B   & $-0,0175$ & [$-0,0330$; $-0,0020$] & 0,0265 & 0,1061 \\
+C   & 0,1211 & [0,1056; 0,1366] & $3,16\times10^{-51}$ & $2,21\times10^{-50}$ \\
+AB  & $-0,0224$ & [$-0,0379$; $-0,0069$] & 0,0047 & 0,0233 \\
+AC  & $-0,0012$ & [$-0,0167$; 0,0143] & 0,8809 & 0,8809 \\
+BC  & 0,0095 & [$-0,0060$; 0,0250] & 0,2300 & 0,6901 \\
+ABC & 0,0093 & [$-0,0062$; 0,0248] & 0,2384 & 0,6901 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Na regressão contínua, com ansiedade e horas centradas, o contraste passivo
+menos ativo na ansiedade média é $-0,0757$ (IC HC3 95\%:
+[$-0,0904$; $-0,0610$], $p_{\mathrm{Holm}}=3,06\times10^{-23}$). A associação
+média por nível de ansiedade é $-0,0050$ ponto (IC: [$-0,0084$; $-0,0017$],
+$p_{\mathrm{Holm}}=0,0033$); cada hora adicional associa-se a 0,0140 ponto
+(IC: [0,0129; 0,0152], $p_{\mathrm{Holm}}=1,34\times10^{-113}$). A diferença
+entre as inclinações de ansiedade dos níveis de $A$ é $-0,0129$
+(IC: [$-0,0196$; $-0,0062$], $p_{\mathrm{Holm}}=0,00034$). Essas estimativas
+dependem da forma linear especificada e não são efeitos causais.
+
+\begin{table}[htbp]
+\centering
+\caption{Sensibilidade dos sete efeitos à regra de quartis e à classificação de IA.}
+\label{tab:sensibilidades}
+\scriptsize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llr r c r}
+\toprule
+Cenário & Efeito & $n$ & Estimativa & IC bootstrap 95\% & $p$ Holm \\
+\midrule
+Medianas; dois usos passivos & A & 3.279 & $-0,0772$ & [$-0,0928$; $-0,0615$] & $1,68\times10^{-21}$ \\
+ & B & 3.279 & $-0,0175$ & [$-0,0333$; $-0,0011$] & 0,1071 \\
+ & C & 3.279 & 0,1211 & [0,1059; 0,1368] & $1,44\times10^{-50}$ \\
+ & AB & 3.279 & $-0,0226$ & [$-0,0379$; $-0,0076$] & 0,0207 \\
+ & AC & 3.279 & $-0,0005$ & [$-0,0162$; 0,0145] & 0,9507 \\
+ & BC & 3.279 & 0,0107 & [$-0,0046$; 0,0262] & 0,5297 \\
+ & ABC & 3.279 & 0,0097 & [$-0,0053$; 0,0249] & 0,5297 \\
+\midrule
+Quartis extremos & A & 848 & $-0,0672$ & [$-0,0974$; $-0,0382$] & $6,96\times10^{-5}$ \\
+ & B & 848 & $-0,0426$ & [$-0,0725$; $-0,0129$] & 0,0210 \\
+ & C & 848 & 0,1952 & [0,1664; 0,2248] & $1,16\times10^{-33}$ \\
+ & AB & 848 & $-0,0460$ & [$-0,0760$; $-0,0168$] & 0,0129 \\
+ & AC & 848 & 0,0222 & [$-0,0063$; 0,0511] & 0,4370 \\
+ & BC & 848 & 0,0040 & [$-0,0258$; 0,0323] & 1,0000 \\
+ & ABC & 848 & $-0,0065$ & [$-0,0356$; 0,0231] & 1,0000 \\
+\midrule
+Somente Direct Answer & A & 3.279 & $-0,1112$ & [$-0,1344$; $-0,0890$] & $1,62\times10^{-20}$ \\
+ & B & 3.279 & $-0,0365$ & [$-0,0593$; $-0,0135$] & 0,0071 \\
+ & C & 3.279 & 0,1302 & [0,1078; 0,1529] & $1,27\times10^{-27}$ \\
+ & AB & 3.279 & $-0,0411$ & [$-0,0636$; $-0,0179$] & 0,0022 \\
+ & AC & 3.279 & 0,0111 & [$-0,0117$; 0,0341] & 0,3467 \\
+ & BC & 3.279 & 0,0186 & [$-0,0040$; 0,0419] & 0,3316 \\
+ & ABC & 3.279 & 0,0159 & [$-0,0067$; 0,0385] & 0,3467 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Nas duas sensibilidades, $A$, $B$, $C$ e $AB$ passam Holm, ao contrário do
+cenário principal, em que $B$ não passa. A análise de quartis retém apenas
+$n=848$ estudantes, usando ansiedade $<3$ ou $\geq6$ e estudo $<7,33$ ou
+$\geq14,475$ horas; ela descreve apenas as caudas e muda a população-alvo. A
+definição estrita de uso passivo altera o grupo de referência. Os resultados de
+sensibilidade são exploratórios e não substituem a análise principal.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{obs_08_sensibilidade_fatorial.png}
+\caption{Sensibilidade dos contrastes observacionais aos cortes por quartis e à
+definição alternativa de uso passivo.}
+\label{fig:obs-sensibilidade}
+\end{figure}
+
+\section{Resultados do experimento computacional}
+
+\subsection{Desempenho de validação}
+
+A Tabela~\ref{tab:rmse-configuracoes} apresenta a média e o desvio-padrão do
+RMSE em dez blocos. O menor RMSE médio foi 0,1755, para Random Forest com as
+duas famílias opcionais. Quatro configurações ficaram até 0,01 ponto acima
+desse mínimo. Pela regra fixada, selecionou-se Ridge com ansiedade e estudo,
+sem a variável de uso de IA: seu RMSE médio foi 0,1779, 0,0025 acima do mínimo,
+mas a configuração usa menos famílias opcionais e o algoritmo mais simples
+segundo a regra pré-especificada.
+
+\begin{table}[htbp]
+\centering
+\caption{RMSE médio e desvio-padrão por configuração nos dez blocos.}
+\label{tab:rmse-configuracoes}
+\small
+\begin{tabular}{l r}
+\toprule
+Configuração & RMSE médio $\pm$ DP \\
+\midrule
+Random Forest; IA +; contexto + & 0,1755 $\pm$ 0,0146 \\
+Ridge; IA +; contexto + & 0,1759 $\pm$ 0,0094 \\
+Ridge; IA $-$; contexto + & \textbf{0,1779 $\pm$ 0,0154} \\
+Random Forest; IA $-$; contexto + & 0,1801 $\pm$ 0,0179 \\
+Random Forest; IA +; contexto $-$ & 0,1883 $\pm$ 0,0150 \\
+Ridge; IA +; contexto $-$ & 0,1891 $\pm$ 0,0125 \\
+Ridge; IA $-$; contexto $-$ & 0,1898 $\pm$ 0,0150 \\
+Random Forest; IA $-$; contexto $-$ & 0,1922 $\pm$ 0,0213 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{comp_01_rmse_por_configuracao_e_diagnostico.png}
+\caption{RMSE por configuração e bloco (linhas cinzas; média $\pm$ um DP em
+azul) e resíduos versus ajustados do modelo aditivo de RMSE.}
+\label{fig:comp-rmse-diagnostico}
+\end{figure}
+
+\subsection{Contrastes fatoriais pareados}
+
+Os efeitos abaixo são em pontos de RMSE; valores negativos indicam menor erro
+no nível $+1$ que no nível $-1$, em média sobre os outros fatores. Apenas
+$C^c$, a inclusão conjunta de ansiedade e horas de estudo, passou Holm
+($-0,0125$, IC t 95\% [$-0,0186$; $-0,0064$], $p_{\mathrm{Holm}}=0,0087$).
+Não houve evidência de redução média pelo algoritmo Random Forest ou pela
+disponibilidade de \texttt{Primary\_Use\_Case}. A ausência de significância
+não demonstra igualdade entre os níveis.
+
+\begin{table}[htbp]
+\centering
+\caption{Contrastes pareados no RMSE, resumidos nos dez blocos.}
+\label{tab:contrastes-computacionais}
+\small
+\begin{tabular}{c r c r}
+\toprule
+Efeito & Média & IC t 95\% (gl=9) & $p$ Holm \\
+\midrule
+$A^c$ & 0,000805 & [$-0,004554$; 0,006165] & 1,0000 \\
+$B^c$ & $-0,002792$ & [$-0,007334$; 0,001750] & 0,9890 \\
+$C^c$ & \textbf{$-0,012502$} & \textbf{[$-0,018613$; $-0,006390$]} & \textbf{0,0087} \\
+$A^cB^c$ & $-0,001459$ & [$-0,003193$; 0,000275] & 0,5360 \\
+$A^cC^c$ & 0,000023 & [$-0,001856$; 0,001902] & 1,0000 \\
+$B^cC^c$ & $-0,000494$ & [$-0,001688$; 0,000700] & 1,0000 \\
+$A^cB^cC^c$ & 0,000142 & [$-0,001157$; 0,001442] & 1,0000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{comp_02_contrastes_rmse.png}
+\caption{Contrastes computacionais e IC t de 95\% com 9 graus de liberdade.}
+\label{fig:comp-contrastes}
+\end{figure}
+
+\subsection{Teste final reservado}
+
+Após a seleção, Ridge com GPA pré, ansiedade e horas de estudo foi reajustado
+nos 2.951 registros de desenvolvimento e avaliado uma vez nos 328 registros
+reservados. O RMSE foi 0,1715, com IC bootstrap de 95\% [0,1567; 0,1860]; o
+MAE foi 0,1343 [0,1230; 0,1457], o viés previsto menos observado foi +0,0014
+[$-0,0166$; 0,0194] e o $R^2$ foi 0,1452.
+
+\begin{table}[htbp]
+\centering
+\caption{Avaliação única da configuração selecionada no teste reservado.}
+\label{tab:teste-final}
+\begin{tabular}{l r c}
+\toprule
+Métrica & Estimativa & IC bootstrap 95\% \\
+\midrule
+RMSE & 0,1715 & [0,1567; 0,1860] \\
+MAE & 0,1343 & [0,1230; 0,1457] \\
+Viés (previsto $-$ observado) & 0,0014 & [$-0,0166$; 0,0194] \\
+$R^2$ & 0,1452 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{comp_03_teste_final.png}
+\caption{Valores observados e previstos e resíduos da configuração escolhida
+no teste reservado ($n=328$).}
+\label{fig:comp-teste-final}
+\end{figure}
+
+\subsection{Diagnóstico dos RMSEs}
+
+O modelo linear aditivo de RMSE inclui bloco e os sete termos fatoriais; seus
+80 resultados têm 63 graus de liberdade residuais. O $R^2$ do modelo é 0,835.
+Nos resíduos, Shapiro--Wilk resulta em $W=0,986$, $p=0,543$ e Brown--Forsythe
+em $F=0,313$, $p=0,946$; assimetria $-0,171$ e curtose em excesso $-0,120$.
+O limiar exploratório de Cook $4/80=0,05$ é ultrapassado por oito pontos. Esses
+diagnósticos não comprovam que as premissas são verdadeiras. O resíduo do modelo
+de RMSE inclui variação bloco--configuração e erro, não sendo uma estimativa de
+erro puro.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{comp_04_distribuicao_residuos_rmse.png}
+\caption{QQ plot e distribuição dos resíduos do modelo de RMSE.}
+\label{fig:comp-residuos}
+\end{figure}
+
+\section{Discussão}
+
+Na análise observacional, o recorte mostra diferenças associadas ao modo de uso
+operacionalizado, à ansiedade e às horas de estudo. Após correção de Holm, os
+efeitos $A$, $C$ e $AB$ permanecem; o teste de $B$, isoladamente, não. A
+heterogeneidade de variâncias, o desvio dos resíduos da normalidade e o teto do
+GPA pós precisam acompanhar a interpretação. HC3 ajusta a estimativa da
+covariância, mas não remove heterocedasticidade, confusão ou possível
+dependência. O desenho observacional não sustenta afirmações de que a IA,
+ansiedade ou estudo causaram a variação do GPA.
+
+No experimento computacional, a disponibilidade conjunta de ansiedade e horas
+de estudo reduziu o RMSE médio nas divisões utilizadas; a disponibilidade da
+categoria de uso de IA e a escolha entre Ridge e Random Forest não mostraram
+redução estatisticamente significativa após Holm. A seleção de Ridge sem
+variáveis de IA seguiu a regra de simplicidade dentro do limiar prático, não uma
+alegação de superioridade significativa dessa configuração sobre as demais.
+O teste final é apenas uma avaliação interna: a mesma base e $\Delta$GPA já
+haviam sido explorados nas entregas anteriores, portanto ele não é validação
+independente nem externa.
+
+Os blocos disjuntos impedem reutilizar um estudante em blocos diferentes, mas
+não provam independência estatística ou que os blocos correspondem a amostras
+de populações distintas. As oito configurações de cada bloco compartilham
+treino e validação, e os contrastes pareados respeitam esse pareamento. O
+número de blocos é dez; os intervalos e testes entre blocos dependem de
+pressupostos que não podem ser verificados com alta potência nessa quantidade
+de replicações.
+
+A auditoria encontrou discrepância entre a tabela da apresentação submetida na
+Entrega 2 e o recálculo de todas as oito células a partir do CSV atual. A origem
+não pôde ser recuperada; este relatório usa os números reproduzidos a partir do
+CSV e registra o hash do arquivo, sem atribuir causa à divergência.
+
+\section{Conclusões}
+
+O projeto combinou uma análise fatorial observacional de $\Delta$GPA com um
+experimento computacional de disponibilidade de preditores e algoritmo. No
+modelo observacional, A, C e AB passaram Holm; em ANCOVA, o padrão se manteve.
+Na sensibilidade por quartis e na classificação estrita de uso passivo, as
+conclusões mudaram para B, mostrando dependência da definição e da população
+analisada. No experimento computacional, somente a inclusão conjunta de
+ansiedade e estudo reduziu o RMSE médio após correção de Holm. A configuração
+selecionada pela regra de empate foi avaliada no teste reservado com RMSE
+0,1715.
+
+Esses resultados são condicionais à base, às regras de classificação, aos
+hiperparâmetros fixados e às partições registradas. Não demonstram causalidade,
+generalização para outras instituições ou eficácia da IA. Próximos trabalhos
+devem obter dados com proveniência e desenho amostral documentados, validar em
+uma amostra externa não explorada e acompanhar a disponibilidade temporal das
+variáveis antes de propor aplicação operacional.
+
+\appendix
+\section{Reprodutibilidade e arquivos de análise}
+
+As análises foram executadas a partir do CSV
+\path{csv/ai_student_impact_dataset.csv}, SHA-256
+\texttt{4d911088\allowbreak{}c4b12d60\allowbreak{}a450a9ac\allowbreak{}ae6b606f\allowbreak{}4119ebbb\allowbreak{}48679518\allowbreak{}e427a4fc\allowbreak{}00778472}.
+O ambiente registrou Python 3.12.3, NumPy 2.5.4, pandas 3.1.0, SciPy 1.18.1,
+statsmodels 0.15.0, scikit-learn 1.9.1, Matplotlib 3.11.2 e seaborn 0.13.2.
+O código não registra o hardware de execução; os tempos de ajuste são
+descritivos e não são comparados neste relatório.
+
+\begin{lstlisting}[language=bash,caption={Comandos para reproduzir as análises.}]
+.venv/bin/python entrega3/analise_observacional.py
+.venv/bin/python entrega3/experimento_computacional.py
+\end{lstlisting}
+
+O script observacional é
+\path{entrega3/analise_observacional.py}; o script computacional é
+\path{entrega3/experimento_computacional.py}. As tabelas CSV, manifestos,
+predições e figuras gerados permanecem nas pastas
+\path{entrega3/analise_observacional/} e
+\path{entrega3/experimento_computacional/}. O manifesto computacional registra
+IDs e hashes de partições, sementes, configurações, parâmetros e métricas por
+ajuste. Durações de execução e timestamps podem variar entre reexecuções.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

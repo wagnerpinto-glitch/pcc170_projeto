@@ -1,0 +1,31 @@
+chave,valor
+versao_entrega,versao_proposta_entrega02
+arquivo_csv,csv/ai_student_impact_dataset.csv
+sha256_csv,4d911088c4b12d60a450a9acae6b606f4119ebbb48679518e427a4fc00778472
+data_execucao,2026-11-22T20:36:45.782009-03:00
+python,3.12.3
+numpy,2.5.4
+pandas,3.1.0
+scipy,1.18.1
+scikit_learn,1.9.1
+statsmodels,0.15.0
+seed_mestre,42
+seed_teste_final,42
+seed_alocacao_blocos,43
+seed_ordem_execucao,44
+seed_divisao_treino_validacao_primeiro_bloco,143
+n_blocos,10
+n_ajustes,80
+sha256_ids_desenvolvimento,249e50001faa2da71a8762259e6393ac0bc81b8e72f84bfb91f05c0982a6e6f2
+sha256_ids_teste_final,c93ef1533b9e38b9beb63bb6ffdd18eebcc7ddcaf2a9cb2bbeed8d7f5c7a3a43
+tamanho_teste_final,0.1
+tamanho_validacao_por_bloco,0.2
+ridge_alpha,1.0
+random_forest_parametros,"{""n_estimators"": 300, ""max_depth"": null, ""min_samples_leaf"": 5, ""max_features"": 1.0, ""bootstrap"": true, ""n_jobs"": 1}"
+tolerancia_desempate_rmse,0.01
+seed_ajuste_modelo_primeiro_bloco,5043
+seed_ajuste_final,100041
+seed_bootstrap_teste_final,10042
+regra_desempate,Ridge; menos familias opcionais; menor RMSE medio
+n_bootstrap_teste_final,5000
+nota_protocolo,Aprovação do professor relatada pelo usuário; partições disjuntas não provam independência populacional.

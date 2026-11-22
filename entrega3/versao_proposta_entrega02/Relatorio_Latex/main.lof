@@ -1,0 +1,13 @@
+\babel@toc {brazilian}{}\relax 
+\contentsline {figure}{\numberline {1}{\ignorespaces Distribuições de $\Delta $GPA, ansiedade e horas de estudo no recorte STEM + Junior ($n=3.279$). As linhas tracejadas indicam as medianas de ansiedade (4) e horas de estudo (10,91).}}{5}{figure.caption.9}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Distribuição observada de $\Delta $GPA nas oito células, na ordem de Yates. Os tamanhos das células estão indicados no gráfico.}}{5}{figure.caption.10}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Estimativas dos sete efeitos observacionais e ICs bootstrap percentis nominais de 95\%. A inferência ajustada por Holm é apresentada na Tabela~\ref {tab:efeitos-observacionais}.}}{7}{figure.caption.13}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Interações observacionais exploratórias entre pares de fatores. As linhas representam médias igualmente ponderadas das células.}}{7}{figure.caption.14}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Diagnósticos dos resíduos observacionais individuais: QQ plot, resíduos versus valores ajustados e distribuição dos resíduos.}}{7}{figure.caption.15}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Resíduos observacionais por célula, com os pontos individuais e a distribuição dentro de cada célula.}}{8}{figure.caption.16}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Comparação entre o desvio-padrão intraclasse e a contribuição relativa à SSE. A célula $ab$ tem maior DP; a célula $(1)$, maior parcela da SSE.}}{8}{figure.caption.17}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Sensibilidade dos contrastes observacionais aos cortes por quartis e à definição alternativa de uso passivo.}}{10}{figure.caption.20}%
+\contentsline {figure}{\numberline {9}{\ignorespaces RMSE por configuração e bloco (linhas cinzas; média $\pm $ um DP em azul) e resíduos versus ajustados do modelo aditivo de RMSE.}}{11}{figure.caption.22}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Contrastes computacionais e IC t de 95\% com 9 graus de liberdade.}}{12}{figure.caption.24}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Valores observados e previstos e resíduos da configuração escolhida no teste reservado ($n=328$).}}{12}{figure.caption.26}%
+\contentsline {figure}{\numberline {12}{\ignorespaces QQ plot e distribuição dos resíduos do modelo de RMSE.}}{13}{figure.caption.27}%

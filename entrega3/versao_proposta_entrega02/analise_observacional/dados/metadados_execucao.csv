@@ -1,0 +1,22 @@
+chave,valor
+versao_entrega,versao_proposta_entrega02
+arquivo_csv,csv/ai_student_impact_dataset.csv
+sha256_csv,4d911088c4b12d60a450a9acae6b606f4119ebbb48679518e427a4fc00778472
+data_execucao,2026-11-22T20:35:30.111324-03:00
+python,3.12.3
+numpy,2.5.4
+pandas,3.1.0
+scipy,1.18.1
+statsmodels,0.15.0
+matplotlib,3.11.2
+seaborn,0.13.2
+seed_bootstrap,42
+n_bootstrap,5000
+seed_sensibilidade_quartis,43
+seed_sensibilidade_uso_ia,44
+cortes_quartis_ansiedade,Q1<3; Q3>=6
+cortes_quartis_estudo_horas,Q1<7.33; Q3>=14.475
+contraste,efeito = soma(sinal * media_celula) / 4
+inferencia,OLS saturado com covariancia HC3; Holm para sete testes
+bootstrap,reamostragem estratificada por celula; IC percentil 95%
+modelos_sensibilidade,ANCOVA: Delta_GPA ~ A*B*C + Pre_Semester_GPA; continuo: Delta_GPA ~ A*Anxiety_c + Study_c
