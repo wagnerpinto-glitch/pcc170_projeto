@@ -1,0 +1,326 @@
+{
+  "total_records": 50000,
+  "missing_values": {
+    "Student_ID": 0,
+    "Major_Category": 0,
+    "Year_of_Study": 0,
+    "Pre_Semester_GPA": 0,
+    "Weekly_GenAI_Hours": 0,
+    "Primary_Use_Case": 0,
+    "Prompt_Engineering_Skill": 0,
+    "Tool_Diversity": 0,
+    "Paid_Subscription": 0,
+    "Traditional_Study_Hours": 0,
+    "Perceived_AI_Dependency": 0,
+    "Institutional_Policy": 0,
+    "Anxiety_Level_During_Exams": 0,
+    "Post_Semester_GPA": 0,
+    "Skill_Retention_Score": 0,
+    "Burnout_Risk_Level": 0,
+    "GPA_Delta": 0,
+    "Total_Study_Time": 0,
+    "GenAI_Ratio": 0,
+    "AI_Usage_Tier": 0
+  },
+  "duplicates": 0,
+  "numerical_summary": {
+    "Student_ID": {
+      "count": 50000,
+      "mean": 125000.5,
+      "std": 14433.90106658626,
+      "median": 125000.5,
+      "iqr": 24999.5,
+      "min": 100001.0,
+      "max": 150000.0,
+      "skewness": 0.0,
+      "kurtosis": -1.20000000096
+    },
+    "Pre_Semester_GPA": {
+      "count": 50000,
+      "mean": 3.14610234,
+      "std": 0.4788543560796029,
+      "median": 3.21,
+      "iqr": 0.6869999999999998,
+      "min": 1.183,
+      "max": 3.998,
+      "skewness": -0.602024734335828,
+      "kurtosis": -0.10473540562767747
+    },
+    "Weekly_GenAI_Hours": {
+      "count": 50000,
+      "mean": 8.4277522,
+      "std": 8.269489724680797,
+      "median": 5.8,
+      "iqr": 9.33,
+      "min": 0.0,
+      "max": 40.0,
+      "skewness": 1.6097236193283952,
+      "kurtosis": 2.5565675740855918
+    },
+    "Tool_Diversity": {
+      "count": 50000,
+      "mean": 2.80026,
+      "std": 1.1880202692897142,
+      "median": 3.0,
+      "iqr": 2.0,
+      "min": 1.0,
+      "max": 5.0,
+      "skewness": 0.16679447880551496,
+      "kurtosis": -0.7437247574520685
+    },
+    "Traditional_Study_Hours": {
+      "count": 50000,
+      "mean": 11.209271000000001,
+      "std": 5.156426071336191,
+      "median": 11.18,
+      "iqr": 7.150000000000001,
+      "min": 1.0,
+      "max": 35.86,
+      "skewness": 0.13006792343928275,
+      "kurtosis": -0.3047879476544013
+    },
+    "Perceived_AI_Dependency": {
+      "count": 50000,
+      "mean": 3.50536,
+      "std": 1.8208123400151788,
+      "median": 3.0,
+      "iqr": 3.0,
+      "min": 1.0,
+      "max": 10.0,
+      "skewness": 0.6553456940325815,
+      "kurtosis": 0.26254416222967514
+    },
+    "Anxiety_Level_During_Exams": {
+      "count": 50000,
+      "mean": 4.27076,
+      "std": 2.144066454851448,
+      "median": 4.0,
+      "iqr": 3.0,
+      "min": 1.0,
+      "max": 10.0,
+      "skewness": 0.36171962094844057,
+      "kurtosis": -0.40800394956337627
+    },
+    "Post_Semester_GPA": {
+      "count": 50000,
+      "mean": 3.3492994200000004,
+      "std": 0.49567255190623366,
+      "median": 3.421,
+      "iqr": 0.72525,
+      "min": 1.0,
+      "max": 4.0,
+      "skewness": -0.6750387534657637,
+      "kurtosis": -0.03407839055659645
+    },
+    "Skill_Retention_Score": {
+      "count": 50000,
+      "mean": 75.798125,
+      "std": 13.281626290267067,
+      "median": 76.0,
+      "iqr": 18.370000000000005,
+      "min": 10.78,
+      "max": 100.0,
+      "skewness": -0.215174242589832,
+      "kurtosis": -0.21664935803808127
+    },
+    "GPA_Delta": {
+      "count": 50000,
+      "mean": 0.20319708000000003,
+      "std": 0.18719160508263682,
+      "median": 0.20399999999999974,
+      "iqr": 0.23800000000000043,
+      "min": -0.9239999999999999,
+      "max": 1.008,
+      "skewness": -0.21510814615898746,
+      "kurtosis": 0.9407467265551284
+    },
+    "Total_Study_Time": {
+      "count": 50000,
+      "mean": 19.6370232,
+      "std": 9.030644668323756,
+      "median": 18.259999999999998,
+      "iqr": 10.870000000000001,
+      "min": 1.01,
+      "max": 64.15,
+      "skewness": 0.9192620771887718,
+      "kurtosis": 1.165282028077871
+    },
+    "GenAI_Ratio": {
+      "count": 50000,
+      "mean": 0.3802562977958745,
+      "std": 0.24701549666118056,
+      "median": 0.35150499762738496,
+      "iqr": 0.38806280698062934,
+      "min": 0.0,
+      "max": 0.9756097323022017,
+      "skewness": 0.4032773263615933,
+      "kurtosis": -0.7740181606413485
+    }
+  },
+  "categorical_summary": {
+    "Major_Category": {
+      "counts": {
+        "STEM": 15059,
+        "Business": 12538,
+        "Humanities": 9994,
+        "Medical": 6476,
+        "Arts": 5933
+      },
+      "proportions": {
+        "STEM": 0.3012,
+        "Business": 0.2508,
+        "Humanities": 0.1999,
+        "Medical": 0.1295,
+        "Arts": 0.1187
+      }
+    },
+    "Year_of_Study": {
+      "counts": {
+        "Junior": 11045,
+        "Freshman": 11031,
+        "Senior": 10634,
+        "Sophomore": 9860,
+        "Graduate": 7430
+      },
+      "proportions": {
+        "Junior": 0.2209,
+        "Freshman": 0.2206,
+        "Senior": 0.2127,
+        "Sophomore": 0.1972,
+        "Graduate": 0.1486
+      }
+    },
+    "Primary_Use_Case": {
+      "counts": {
+        "Debugging/Troubleshooting": 12295,
+        "Copywriting/Drafting": 12011,
+        "Ideation": 10721,
+        "Summarizing_Reading": 8633,
+        "Direct_Answer_Generation": 6340
+      },
+      "proportions": {
+        "Debugging/Troubleshooting": 0.2459,
+        "Copywriting/Drafting": 0.2402,
+        "Ideation": 0.2144,
+        "Summarizing_Reading": 0.1727,
+        "Direct_Answer_Generation": 0.1268
+      }
+    },
+    "Prompt_Engineering_Skill": {
+      "counts": {
+        "Beginner": 18495,
+        "Intermediate": 17696,
+        "Advanced": 13809
+      },
+      "proportions": {
+        "Beginner": 0.3699,
+        "Intermediate": 0.3539,
+        "Advanced": 0.2762
+      }
+    },
+    "Paid_Subscription": {
+      "counts": {
+        "False": 28846,
+        "True": 21154
+      },
+      "proportions": {
+        "False": 0.5769,
+        "True": 0.4231
+      }
+    },
+    "Institutional_Policy": {
+      "counts": {
+        "Allowed_With_Citation": 25224,
+        "Actively_Encouraged": 14988,
+        "Strict_Ban": 9788
+      },
+      "proportions": {
+        "Allowed_With_Citation": 0.5045,
+        "Actively_Encouraged": 0.2998,
+        "Strict_Ban": 0.1958
+      }
+    },
+    "Burnout_Risk_Level": {
+      "counts": {
+        "Medium": 21144,
+        "Low": 16369,
+        "High": 12487
+      },
+      "proportions": {
+        "Medium": 0.4229,
+        "Low": 0.3274,
+        "High": 0.2497
+      }
+    }
+  },
+  "hypothesis_tests": {
+    "Pre_vs_Post_GPA_ttest": {
+      "t_stat": 242.72588693754832,
+      "p_value": 0.0
+    },
+    "Pre_vs_Post_GPA_wilcoxon": {
+      "stat": 75936872.0,
+      "p_value": 0.0
+    },
+    "GPA_Delta_by_Major_ANOVA": {
+      "F_stat": 32.26751787419952,
+      "p_value": 6.672324957572453e-27
+    },
+    "GPA_Delta_by_Major_Kruskal": {
+      "H_stat": 136.62249673445413,
+      "p_value": 1.4914390268758329e-28
+    },
+    "AI_Dependency_by_Burnout_Kruskal": {
+      "H_stat": 6201.8969396118055,
+      "p_value": 0.0
+    },
+    "Anxiety_by_Burnout_Kruskal": {
+      "H_stat": 1239.4263356196077,
+      "p_value": 7.277644837888448e-270
+    },
+    "GenAI_Hours_by_Burnout_Kruskal": {
+      "H_stat": 9975.538702648146,
+      "p_value": 0.0
+    },
+    "Chi2_UseCase_vs_Burnout": {
+      "chi2": 80.47640918131215,
+      "p_value": 3.920086099976791e-14
+    },
+    "Chi2_Policy_vs_Burnout": {
+      "chi2": 153.39657682333643,
+      "p_value": 3.808623329901313e-32
+    }
+  },
+  "tier_analysis": {
+    "GPA_Delta": {
+      "Baixo (Q1)": 0.18813485211830536,
+      "Médio-Baixo (Q2)": 0.2055290028763183,
+      "Médio-Alto (Q3)": 0.22868202580334962,
+      "Intensivo (Q4)": 0.19048923569427773
+    },
+    "Skill_Retention_Score": {
+      "Baixo (Q1)": 75.65284972022383,
+      "Médio-Baixo (Q2)": 76.42882070949184,
+      "Médio-Alto (Q3)": 77.11695648689799,
+      "Intensivo (Q4)": 73.99467627050821
+    },
+    "Anxiety_Level_During_Exams": {
+      "Baixo (Q1)": 3.808393285371703,
+      "Médio-Baixo (Q2)": 3.902285075103867,
+      "Médio-Alto (Q3)": 4.21492106739322,
+      "Intensivo (Q4)": 5.158543417366947
+    },
+    "Perceived_AI_Dependency": {
+      "Baixo (Q1)": 2.472661870503597,
+      "Médio-Baixo (Q2)": 2.862176414189837,
+      "Médio-Alto (Q3)": 3.45300104175014,
+      "Intensivo (Q4)": 5.235854341736695
+    },
+    "Traditional_Study_Hours": {
+      "Baixo (Q1)": 11.889370903277378,
+      "Médio-Baixo (Q2)": 11.684656439757111,
+      "Médio-Alto (Q3)": 11.20959932686914,
+      "Intensivo (Q4)": 10.051842336934774
+    }
+  }
+}

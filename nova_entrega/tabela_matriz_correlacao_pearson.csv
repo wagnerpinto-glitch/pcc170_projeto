@@ -1,0 +1,5 @@
+,Traditional_Study_Hours,Weekly_GenAI_Hours,Anxiety_Level_During_Exams,GPA_Delta
+Traditional_Study_Hours,1.0,-0.1706,-0.0149,0.3849
+Weekly_GenAI_Hours,-0.1706,1.0,0.2953,-0.0618
+Anxiety_Level_During_Exams,-0.0149,0.2953,1.0,-0.023
+GPA_Delta,0.3849,-0.0618,-0.023,1.0

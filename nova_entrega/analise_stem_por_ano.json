@@ -1,0 +1,363 @@
+{
+  "total_stem_students": 15059,
+  "stem_delta_gpa_by_year": {
+    "Freshman": {
+      "count": 3280,
+      "mean": 0.149,
+      "std": 0.199,
+      "mode": 0.041,
+      "min": -0.752,
+      "q1_25": 0.03,
+      "median_q2": 0.151,
+      "q3_75": 0.277,
+      "iqr": 0.247,
+      "max": 0.985,
+      "skewness": -0.3238,
+      "kurtosis": 0.9598
+    },
+    "Sophomore": {
+      "count": 2959,
+      "mean": 0.189,
+      "std": 0.1973,
+      "mode": 0.105,
+      "min": -0.697,
+      "q1_25": 0.07,
+      "median_q2": 0.186,
+      "q3_75": 0.314,
+      "iqr": 0.244,
+      "max": 0.806,
+      "skewness": -0.2261,
+      "kurtosis": 0.87
+    },
+    "Junior": {
+      "count": 3279,
+      "mean": 0.2404,
+      "std": 0.1932,
+      "mode": 0.147,
+      "min": -0.853,
+      "q1_25": 0.123,
+      "median_q2": 0.24,
+      "q3_75": 0.365,
+      "iqr": 0.242,
+      "max": 0.885,
+      "skewness": -0.2496,
+      "kurtosis": 1.038
+    },
+    "Senior": {
+      "count": 3273,
+      "mean": 0.2552,
+      "std": 0.1972,
+      "mode": 0.115,
+      "min": -0.824,
+      "q1_25": 0.132,
+      "median_q2": 0.255,
+      "q3_75": 0.378,
+      "iqr": 0.246,
+      "max": 0.92,
+      "skewness": -0.2801,
+      "kurtosis": 1.3156
+    },
+    "Graduate": {
+      "count": 2268,
+      "mean": 0.2651,
+      "std": 0.1942,
+      "mode": 0.161,
+      "min": -0.711,
+      "q1_25": 0.1467,
+      "median_q2": 0.265,
+      "q3_75": 0.393,
+      "iqr": 0.2462,
+      "max": 0.85,
+      "skewness": -0.3428,
+      "kurtosis": 1.3844
+    }
+  },
+  "stem_multi_variables_by_year": {
+    "Weekly_GenAI_Hours": {
+      "Freshman": {
+        "mean": 10.59,
+        "median": 7.715,
+        "std": 9.795
+      },
+      "Sophomore": {
+        "mean": 10.586,
+        "median": 7.22,
+        "std": 9.961
+      },
+      "Junior": {
+        "mean": 10.42,
+        "median": 7.46,
+        "std": 9.654
+      },
+      "Senior": {
+        "mean": 10.627,
+        "median": 7.49,
+        "std": 9.712
+      },
+      "Graduate": {
+        "mean": 10.115,
+        "median": 6.965,
+        "std": 9.483
+      }
+    },
+    "Traditional_Study_Hours": {
+      "Freshman": {
+        "mean": 11.018,
+        "median": 10.965,
+        "std": 5.202
+      },
+      "Sophomore": {
+        "mean": 10.884,
+        "median": 10.92,
+        "std": 5.04
+      },
+      "Junior": {
+        "mean": 11.038,
+        "median": 10.91,
+        "std": 5.289
+      },
+      "Senior": {
+        "mean": 11.037,
+        "median": 11.03,
+        "std": 5.146
+      },
+      "Graduate": {
+        "mean": 11.048,
+        "median": 11.03,
+        "std": 5.234
+      }
+    },
+    "Perceived_AI_Dependency": {
+      "Freshman": {
+        "mean": 3.844,
+        "median": 4.0,
+        "std": 1.998
+      },
+      "Sophomore": {
+        "mean": 3.816,
+        "median": 4.0,
+        "std": 2.03
+      },
+      "Junior": {
+        "mean": 3.761,
+        "median": 4.0,
+        "std": 1.931
+      },
+      "Senior": {
+        "mean": 3.828,
+        "median": 4.0,
+        "std": 1.976
+      },
+      "Graduate": {
+        "mean": 3.69,
+        "median": 3.0,
+        "std": 1.987
+      }
+    },
+    "Skill_Retention_Score": {
+      "Freshman": {
+        "mean": 75.758,
+        "median": 76.02,
+        "std": 13.792
+      },
+      "Sophomore": {
+        "mean": 75.944,
+        "median": 76.42,
+        "std": 13.884
+      },
+      "Junior": {
+        "mean": 75.849,
+        "median": 76.15,
+        "std": 13.801
+      },
+      "Senior": {
+        "mean": 78.527,
+        "median": 78.93,
+        "std": 13.603
+      },
+      "Graduate": {
+        "mean": 78.304,
+        "median": 78.595,
+        "std": 13.73
+      }
+    },
+    "Anxiety_Level_During_Exams": {
+      "Freshman": {
+        "mean": 4.436,
+        "median": 4.0,
+        "std": 2.251
+      },
+      "Sophomore": {
+        "mean": 4.526,
+        "median": 4.0,
+        "std": 2.185
+      },
+      "Junior": {
+        "mean": 4.422,
+        "median": 4.0,
+        "std": 2.229
+      },
+      "Senior": {
+        "mean": 4.417,
+        "median": 4.0,
+        "std": 2.221
+      },
+      "Graduate": {
+        "mean": 4.319,
+        "median": 4.0,
+        "std": 2.168
+      }
+    },
+    "Pre_Semester_GPA": {
+      "Freshman": {
+        "mean": 3.151,
+        "median": 3.213,
+        "std": 0.48
+      },
+      "Sophomore": {
+        "mean": 3.153,
+        "median": 3.226,
+        "std": 0.477
+      },
+      "Junior": {
+        "mean": 3.142,
+        "median": 3.208,
+        "std": 0.484
+      },
+      "Senior": {
+        "mean": 3.147,
+        "median": 3.218,
+        "std": 0.48
+      },
+      "Graduate": {
+        "mean": 3.134,
+        "median": 3.186,
+        "std": 0.466
+      }
+    },
+    "Post_Semester_GPA": {
+      "Freshman": {
+        "mean": 3.3,
+        "median": 3.366,
+        "std": 0.505
+      },
+      "Sophomore": {
+        "mean": 3.342,
+        "median": 3.395,
+        "std": 0.491
+      },
+      "Junior": {
+        "mean": 3.383,
+        "median": 3.467,
+        "std": 0.498
+      },
+      "Senior": {
+        "mean": 3.402,
+        "median": 3.491,
+        "std": 0.494
+      },
+      "Graduate": {
+        "mean": 3.399,
+        "median": 3.474,
+        "std": 0.477
+      }
+    }
+  },
+  "statistical_tests": {
+    "ANOVA_GPA_Delta_by_Year": {
+      "F_stat": 190.2515860480742,
+      "p_value": 2.2434999787793358e-159
+    },
+    "Kruskal_GPA_Delta_by_Year": {
+      "H_stat": 747.1956895882091,
+      "p_value": 2.0993402350558806e-160
+    },
+    "Chi2_Burnout_by_Year": {
+      "chi2_stat": 338.0745362676815,
+      "p_value": 3.1737561590876495e-68
+    }
+  },
+  "crosstab_burnout_percent": {
+    "High": {
+      "Freshman": 0.229,
+      "Sophomore": 0.2812,
+      "Junior": 0.297,
+      "Senior": 0.3199,
+      "Graduate": 0.4026
+    },
+    "Low": {
+      "Freshman": 0.372,
+      "Sophomore": 0.3167,
+      "Junior": 0.2766,
+      "Senior": 0.2548,
+      "Graduate": 0.183
+    },
+    "Medium": {
+      "Freshman": 0.3991,
+      "Sophomore": 0.4022,
+      "Junior": 0.4263,
+      "Senior": 0.4253,
+      "Graduate": 0.4145
+    }
+  },
+  "crosstab_usecase_percent": {
+    "Copywriting/Drafting": {
+      "Freshman": 0.122,
+      "Sophomore": 0.1247,
+      "Junior": 0.1223,
+      "Senior": 0.1201,
+      "Graduate": 0.1111
+    },
+    "Debugging/Troubleshooting": {
+      "Freshman": 0.5162,
+      "Sophomore": 0.5208,
+      "Junior": 0.5136,
+      "Senior": 0.5255,
+      "Graduate": 0.5093
+    },
+    "Direct_Answer_Generation": {
+      "Freshman": 0.1244,
+      "Sophomore": 0.1159,
+      "Junior": 0.1256,
+      "Senior": 0.1204,
+      "Graduate": 0.1349
+    },
+    "Ideation": {
+      "Freshman": 0.1116,
+      "Sophomore": 0.1247,
+      "Junior": 0.1217,
+      "Senior": 0.1167,
+      "Graduate": 0.1208
+    },
+    "Summarizing_Reading": {
+      "Freshman": 0.1259,
+      "Sophomore": 0.1139,
+      "Junior": 0.1168,
+      "Senior": 0.1173,
+      "Graduate": 0.1239
+    }
+  },
+  "crosstab_prompt_skill_percent": {
+    "Advanced": {
+      "Freshman": 0.3311,
+      "Sophomore": 0.3481,
+      "Junior": 0.34,
+      "Senior": 0.3361,
+      "Graduate": 0.3272
+    },
+    "Beginner": {
+      "Freshman": 0.3052,
+      "Sophomore": 0.292,
+      "Junior": 0.3092,
+      "Senior": 0.3022,
+      "Graduate": 0.3064
+    },
+    "Intermediate": {
+      "Freshman": 0.3637,
+      "Sophomore": 0.3599,
+      "Junior": 0.3507,
+      "Senior": 0.3617,
+      "Graduate": 0.3664
+    }
+  }
+}

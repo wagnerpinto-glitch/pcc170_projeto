@@ -1,0 +1,168 @@
+{
+  "global_dispersion_metrics": {
+    "GPA_Delta": {
+      "label": "Variável de Resposta Y (Delta GPA)",
+      "mean": 0.2404,
+      "median": 0.24,
+      "variance_s2": 0.0373,
+      "std_dev_s": 0.1932,
+      "min": -0.853,
+      "max": 0.885,
+      "range_amplitude_total": 1.738,
+      "q1_25": 0.123,
+      "q3_75": 0.365,
+      "iqr_amplitude_interquartil": 0.242,
+      "cv_percent": 80.39
+    },
+    "Traditional_Study_Hours": {
+      "label": "Fator A (Estudo Tradicional)",
+      "mean": 11.038,
+      "median": 10.91,
+      "variance_s2": 27.9689,
+      "std_dev_s": 5.2886,
+      "min": 1.0,
+      "max": 29.75,
+      "range_amplitude_total": 28.75,
+      "q1_25": 7.33,
+      "q3_75": 14.475,
+      "iqr_amplitude_interquartil": 7.145,
+      "cv_percent": 47.91
+    },
+    "Weekly_GenAI_Hours": {
+      "label": "Fator B (Horas GenAI)",
+      "mean": 10.4197,
+      "median": 7.46,
+      "variance_s2": 93.2046,
+      "std_dev_s": 9.6543,
+      "min": 0.0,
+      "max": 40.0,
+      "range_amplitude_total": 40.0,
+      "q1_25": 3.09,
+      "q3_75": 14.74,
+      "iqr_amplitude_interquartil": 11.65,
+      "cv_percent": 92.65
+    },
+    "Anxiety_Level_During_Exams": {
+      "label": "Fator C (Nível de Ansiedade)",
+      "mean": 4.4218,
+      "median": 4.0,
+      "variance_s2": 4.967,
+      "std_dev_s": 2.2287,
+      "min": 1.0,
+      "max": 10.0,
+      "range_amplitude_total": 9.0,
+      "q1_25": 3.0,
+      "q3_75": 6.0,
+      "iqr_amplitude_interquartil": 3.0,
+      "cv_percent": 50.4
+    }
+  },
+  "treatments_2k_dispersion": {
+    "A(+) B(+) C(+)": {
+      "n_replicates": 516,
+      "mean": 0.3084,
+      "median": 0.3095,
+      "variance_s2": 0.0351,
+      "std_dev_s": 0.1872,
+      "min": -0.344,
+      "max": 0.852,
+      "range_amplitude_total": 1.196,
+      "iqr_amplitude_interquartil": 0.2293,
+      "cv_percent": 60.71
+    },
+    "A(+) B(+) C(-)": {
+      "n_replicates": 237,
+      "mean": 0.3157,
+      "median": 0.311,
+      "variance_s2": 0.0334,
+      "std_dev_s": 0.1827,
+      "min": -0.369,
+      "max": 0.773,
+      "range_amplitude_total": 1.142,
+      "iqr_amplitude_interquartil": 0.215,
+      "cv_percent": 57.86
+    },
+    "A(+) B(-) C(+)": {
+      "n_replicates": 511,
+      "mean": 0.2989,
+      "median": 0.288,
+      "variance_s2": 0.0282,
+      "std_dev_s": 0.168,
+      "min": -0.142,
+      "max": 0.869,
+      "range_amplitude_total": 1.011,
+      "iqr_amplitude_interquartil": 0.2185,
+      "cv_percent": 56.2
+    },
+    "A(+) B(-) C(-)": {
+      "n_replicates": 376,
+      "mean": 0.2822,
+      "median": 0.278,
+      "variance_s2": 0.0271,
+      "std_dev_s": 0.1645,
+      "min": -0.156,
+      "max": 0.885,
+      "range_amplitude_total": 1.041,
+      "iqr_amplitude_interquartil": 0.2205,
+      "cv_percent": 58.29
+    },
+    "A(-) B(+) C(+)": {
+      "n_replicates": 643,
+      "mean": 0.1816,
+      "median": 0.193,
+      "variance_s2": 0.0459,
+      "std_dev_s": 0.2142,
+      "min": -0.719,
+      "max": 0.748,
+      "range_amplitude_total": 1.467,
+      "iqr_amplitude_interquartil": 0.256,
+      "cv_percent": 117.93
+    },
+    "A(-) B(+) C(-)": {
+      "n_replicates": 244,
+      "mean": 0.2009,
+      "median": 0.1985,
+      "variance_s2": 0.0357,
+      "std_dev_s": 0.1891,
+      "min": -0.853,
+      "max": 0.708,
+      "range_amplitude_total": 1.561,
+      "iqr_amplitude_interquartil": 0.2093,
+      "cv_percent": 94.12
+    },
+    "A(-) B(-) C(+)": {
+      "n_replicates": 396,
+      "mean": 0.1717,
+      "median": 0.175,
+      "variance_s2": 0.0285,
+      "std_dev_s": 0.1688,
+      "min": -0.309,
+      "max": 0.715,
+      "range_amplitude_total": 1.024,
+      "iqr_amplitude_interquartil": 0.2198,
+      "cv_percent": 98.31
+    },
+    "A(-) B(-) C(-)": {
+      "n_replicates": 356,
+      "mean": 0.1726,
+      "median": 0.1635,
+      "variance_s2": 0.0289,
+      "std_dev_s": 0.17,
+      "min": -0.337,
+      "max": 0.673,
+      "range_amplitude_total": 1.01,
+      "iqr_amplitude_interquartil": 0.2132,
+      "cv_percent": 98.46
+    }
+  },
+  "variance_homogeneity_tests": {
+    "levene": {
+      "stat": 4.510393846776661,
+      "p_value": 5.144889241967396e-05
+    },
+    "bartlett": {
+      "stat": 59.96647984612998,
+      "p_value": 1.532998066238549e-10
+    }
+  }
+}

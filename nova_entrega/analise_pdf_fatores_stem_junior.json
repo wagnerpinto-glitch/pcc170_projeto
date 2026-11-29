@@ -1,0 +1,277 @@
+{
+  "population": "STEM Junior Students",
+  "total_records": 3279,
+  "pdf_analysis": {
+    "GPA_Delta": {
+      "variable_name": "Delta GPA (Variável de Resposta Y)",
+      "n_samples": 3279,
+      "mean": 0.2404,
+      "std": 0.1932,
+      "median": 0.24,
+      "mode": 0.23,
+      "q1": 0.123,
+      "q3": 0.365,
+      "iqr": 0.242,
+      "min": -0.853,
+      "max": 0.885,
+      "skewness": -0.2496,
+      "kurtosis": 1.038,
+      "normality_tests": {
+        "shapiro_wilk": {
+          "stat": 0.9916595587766501,
+          "p_value": 6.652736718959488e-13
+        },
+        "kolmogorov_smirnov_norm": {
+          "stat": 0.024146149376738563,
+          "p_value": 0.04299151955767455
+        }
+      },
+      "alt_parametric_fit": null
+    },
+    "Traditional_Study_Hours": {
+      "variable_name": "Tempo de Estudo Tradicional (Fator A)",
+      "n_samples": 3279,
+      "mean": 11.038,
+      "std": 5.2886,
+      "median": 10.91,
+      "mode": 1.0,
+      "q1": 7.33,
+      "q3": 14.475,
+      "iqr": 7.145,
+      "min": 1.0,
+      "max": 29.75,
+      "skewness": 0.2103,
+      "kurtosis": -0.2404,
+      "normality_tests": {
+        "shapiro_wilk": {
+          "stat": 0.9909042356470351,
+          "p_value": 1.2822853013086864e-13
+        },
+        "kolmogorov_smirnov_norm": {
+          "stat": 0.028844468928413268,
+          "p_value": 0.008370811893407357
+        }
+      },
+      "alt_parametric_fit": {
+        "distribution": "Gamma",
+        "params": [
+          47.15178873468257,
+          -25.338221582816377,
+          0.7716824250943267
+        ],
+        "ks_stat": 0.020006515678391956,
+        "ks_pvalue": 0.1429127234663078
+      }
+    },
+    "Weekly_GenAI_Hours": {
+      "variable_name": "Uso Semanal de GenAI (Fator B)",
+      "n_samples": 3279,
+      "mean": 10.4197,
+      "std": 9.6543,
+      "median": 7.46,
+      "mode": 40.0,
+      "q1": 3.09,
+      "q3": 14.74,
+      "iqr": 11.65,
+      "min": 0.0,
+      "max": 40.0,
+      "skewness": 1.3221,
+      "kurtosis": 1.2185,
+      "normality_tests": {
+        "shapiro_wilk": {
+          "stat": 0.8580447878819663,
+          "p_value": 1.739864534037898e-47
+        },
+        "kolmogorov_smirnov_norm": {
+          "stat": 0.14023021990427387,
+          "p_value": 1.0235380109664242e-56
+        }
+      },
+      "alt_parametric_fit": {
+        "distribution": "Gamma",
+        "params": [
+          1.0317771085398224,
+          0.009755674355128344,
+          10.099043372028392
+        ],
+        "ks_stat": 0.020386064186131647,
+        "ks_pvalue": 0.12922103888165182
+      }
+    },
+    "Anxiety_Level_During_Exams": {
+      "variable_name": "Nível de Ansiedade em Exames (Fator C)",
+      "n_samples": 3279,
+      "mean": 4.4218,
+      "std": 2.2287,
+      "median": 4.0,
+      "mode": 4.0,
+      "q1": 3.0,
+      "q3": 6.0,
+      "iqr": 3.0,
+      "min": 1.0,
+      "max": 10.0,
+      "skewness": 0.3474,
+      "kurtosis": -0.4967,
+      "normality_tests": {
+        "shapiro_wilk": {
+          "stat": 0.9574981146310214,
+          "p_value": 6.1284331264495554e-30
+        },
+        "kolmogorov_smirnov_norm": {
+          "stat": 0.10905577295947988,
+          "p_value": 2.0351668361814165e-34
+        }
+      },
+      "alt_parametric_fit": null
+    }
+  },
+  "correlations": {
+    "pearson": {
+      "GPA_Delta": {
+        "GPA_Delta": 1.0,
+        "Traditional_Study_Hours": 0.3849,
+        "Weekly_GenAI_Hours": -0.0618,
+        "Anxiety_Level_During_Exams": -0.023
+      },
+      "Traditional_Study_Hours": {
+        "GPA_Delta": 0.3849,
+        "Traditional_Study_Hours": 1.0,
+        "Weekly_GenAI_Hours": -0.1706,
+        "Anxiety_Level_During_Exams": -0.0149
+      },
+      "Weekly_GenAI_Hours": {
+        "GPA_Delta": -0.0618,
+        "Traditional_Study_Hours": -0.1706,
+        "Weekly_GenAI_Hours": 1.0,
+        "Anxiety_Level_During_Exams": 0.2953
+      },
+      "Anxiety_Level_During_Exams": {
+        "GPA_Delta": -0.023,
+        "Traditional_Study_Hours": -0.0149,
+        "Weekly_GenAI_Hours": 0.2953,
+        "Anxiety_Level_During_Exams": 1.0
+      }
+    },
+    "spearman": {
+      "GPA_Delta": {
+        "GPA_Delta": 1.0,
+        "Traditional_Study_Hours": 0.3841,
+        "Weekly_GenAI_Hours": 0.0223,
+        "Anxiety_Level_During_Exams": -0.0062
+      },
+      "Traditional_Study_Hours": {
+        "GPA_Delta": 0.3841,
+        "Traditional_Study_Hours": 1.0,
+        "Weekly_GenAI_Hours": -0.1407,
+        "Anxiety_Level_During_Exams": -0.0123
+      },
+      "Weekly_GenAI_Hours": {
+        "GPA_Delta": 0.0223,
+        "Traditional_Study_Hours": -0.1407,
+        "Weekly_GenAI_Hours": 1.0,
+        "Anxiety_Level_During_Exams": 0.2643
+      },
+      "Anxiety_Level_During_Exams": {
+        "GPA_Delta": -0.0062,
+        "Traditional_Study_Hours": -0.0123,
+        "Weekly_GenAI_Hours": 0.2643,
+        "Anxiety_Level_During_Exams": 1.0
+      }
+    }
+  },
+  "factorial_2k_r_design_setup": {
+    "factors": {
+      "A": {
+        "name": "Traditional_Study_Hours",
+        "level_minus": "< 10.91 h",
+        "level_plus": ">= 10.91 h"
+      },
+      "B": {
+        "name": "Weekly_GenAI_Hours",
+        "level_minus": "< 7.46 h",
+        "level_plus": ">= 7.46 h"
+      },
+      "C": {
+        "name": "Anxiety_Level_During_Exams",
+        "level_minus": "< 4.0",
+        "level_plus": ">= 4.0"
+      }
+    },
+    "response_variable": "GPA_Delta",
+    "total_treatments_2_pow_3": 8,
+    "treatments_summary": [
+      {
+        "A_Study": "+",
+        "B_GenAI": "+",
+        "C_Anxiety": "+",
+        "n_replicates": 516,
+        "y_mean": 0.30840891472868215,
+        "y_std": 0.18722141359038255,
+        "y_median": 0.3094999999999999
+      },
+      {
+        "A_Study": "+",
+        "B_GenAI": "+",
+        "C_Anxiety": "-",
+        "n_replicates": 237,
+        "y_mean": 0.3156919831223629,
+        "y_std": 0.18267330423333658,
+        "y_median": 0.31099999999999994
+      },
+      {
+        "A_Study": "+",
+        "B_GenAI": "-",
+        "C_Anxiety": "+",
+        "n_replicates": 511,
+        "y_mean": 0.2989432485322896,
+        "y_std": 0.168015821816872,
+        "y_median": 0.2879999999999998
+      },
+      {
+        "A_Study": "+",
+        "B_GenAI": "-",
+        "C_Anxiety": "-",
+        "n_replicates": 376,
+        "y_mean": 0.28223936170212766,
+        "y_std": 0.16451256857717028,
+        "y_median": 0.278
+      },
+      {
+        "A_Study": "-",
+        "B_GenAI": "+",
+        "C_Anxiety": "+",
+        "n_replicates": 643,
+        "y_mean": 0.18164230171073095,
+        "y_std": 0.21421476445516477,
+        "y_median": 0.19300000000000006
+      },
+      {
+        "A_Study": "-",
+        "B_GenAI": "+",
+        "C_Anxiety": "-",
+        "n_replicates": 244,
+        "y_mean": 0.20088524590163934,
+        "y_std": 0.18906693990478574,
+        "y_median": 0.1984999999999999
+      },
+      {
+        "A_Study": "-",
+        "B_GenAI": "-",
+        "C_Anxiety": "+",
+        "n_replicates": 396,
+        "y_mean": 0.17173484848484846,
+        "y_std": 0.1688321101432427,
+        "y_median": 0.17499999999999982
+      },
+      {
+        "A_Study": "-",
+        "B_GenAI": "-",
+        "C_Anxiety": "-",
+        "n_replicates": 356,
+        "y_mean": 0.17262640449438202,
+        "y_std": 0.16996504455699482,
+        "y_median": 0.16349999999999998
+      }
+    ]
+  }
+}

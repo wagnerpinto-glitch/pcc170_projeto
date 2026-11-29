@@ -1,0 +1,181 @@
+{
+  "population_size": 3279,
+  "clean_population_size": 3061,
+  "outliers_summary_by_variable": {
+    "GPA_Delta": {
+      "factor_name": "Delta GPA (Y - Resposta)",
+      "q1": 0.123,
+      "q3": 0.365,
+      "iqr": 0.242,
+      "tukey_lower_bound": -0.24,
+      "tukey_upper_bound": 0.728,
+      "n_outliers_tukey": 57,
+      "percent_outliers_tukey": 1.74,
+      "outliers_below_lower": 41,
+      "outliers_above_upper": 16,
+      "n_outliers_extreme_3iqr": 2,
+      "n_outliers_zscore_3": 23,
+      "min_outlier_val": -0.853,
+      "max_outlier_val": 0.885
+    },
+    "Traditional_Study_Hours": {
+      "factor_name": "Estudo Tradicional (Fator A)",
+      "q1": 7.33,
+      "q3": 14.475,
+      "iqr": 7.145,
+      "tukey_lower_bound": -3.3875,
+      "tukey_upper_bound": 25.1925,
+      "n_outliers_tukey": 21,
+      "percent_outliers_tukey": 0.64,
+      "outliers_below_lower": 0,
+      "outliers_above_upper": 21,
+      "n_outliers_extreme_3iqr": 0,
+      "n_outliers_zscore_3": 4,
+      "min_outlier_val": 25.2,
+      "max_outlier_val": 29.75
+    },
+    "Weekly_GenAI_Hours": {
+      "factor_name": "Uso de GenAI (Fator B)",
+      "q1": 3.09,
+      "q3": 14.74,
+      "iqr": 11.65,
+      "tukey_lower_bound": -14.385,
+      "tukey_upper_bound": 32.215,
+      "n_outliers_tukey": 158,
+      "percent_outliers_tukey": 4.82,
+      "outliers_below_lower": 0,
+      "outliers_above_upper": 158,
+      "n_outliers_extreme_3iqr": 0,
+      "n_outliers_zscore_3": 81,
+      "min_outlier_val": 32.35,
+      "max_outlier_val": 40.0
+    },
+    "Anxiety_Level_During_Exams": {
+      "factor_name": "Nível de Ansiedade (Fator C)",
+      "q1": 3.0,
+      "q3": 6.0,
+      "iqr": 3.0,
+      "tukey_lower_bound": -1.5,
+      "tukey_upper_bound": 10.5,
+      "n_outliers_tukey": 0,
+      "percent_outliers_tukey": 0.0,
+      "outliers_below_lower": 0,
+      "outliers_above_upper": 0,
+      "n_outliers_extreme_3iqr": 0,
+      "n_outliers_zscore_3": 0,
+      "min_outlier_val": null,
+      "max_outlier_val": null
+    }
+  },
+  "correlation_impact_comparison": {
+    "Traditional_Study_Hours": {
+      "factor": "Estudo Tradicional (Fator A)",
+      "r_original": 0.3849,
+      "p_original": 2.9567323459317585e-116,
+      "r_without_outliers": 0.372,
+      "p_without_outliers": 4.624462734989791e-101,
+      "delta_r": -0.0129
+    },
+    "Weekly_GenAI_Hours": {
+      "factor": "Uso de GenAI (Fator B)",
+      "r_original": -0.0618,
+      "p_original": 0.00040146313612430314,
+      "r_without_outliers": 0.0085,
+      "p_without_outliers": 0.6402103069680024,
+      "delta_r": 0.0702
+    },
+    "Anxiety_Level_During_Exams": {
+      "factor": "Nível de Ansiedade (Fator C)",
+      "r_original": -0.023,
+      "p_original": 0.18853683789553918,
+      "r_without_outliers": -0.0069,
+      "p_without_outliers": 0.7009228620857462,
+      "delta_r": 0.016
+    }
+  },
+  "factorial_treatments_impact_comparison": {
+    "A(+) B(+) C(+)": {
+      "n_orig": 516,
+      "mean_orig": 0.3084,
+      "var_orig": 0.0351,
+      "n_clean": 462,
+      "mean_clean": 0.3037,
+      "var_clean": 0.0303,
+      "mean_difference": -0.0047
+    },
+    "A(+) B(+) C(-)": {
+      "n_orig": 237,
+      "mean_orig": 0.3157,
+      "var_orig": 0.0334,
+      "n_clean": 222,
+      "mean_clean": 0.3213,
+      "var_clean": 0.0265,
+      "mean_difference": 0.0056
+    },
+    "A(+) B(-) C(+)": {
+      "n_orig": 511,
+      "mean_orig": 0.2989,
+      "var_orig": 0.0282,
+      "n_clean": 499,
+      "mean_clean": 0.2947,
+      "var_clean": 0.0268,
+      "mean_difference": -0.0042
+    },
+    "A(+) B(-) C(-)": {
+      "n_orig": 376,
+      "mean_orig": 0.2822,
+      "var_orig": 0.0271,
+      "n_clean": 367,
+      "mean_clean": 0.2755,
+      "var_clean": 0.0239,
+      "mean_difference": -0.0067
+    },
+    "A(-) B(+) C(+)": {
+      "n_orig": 643,
+      "mean_orig": 0.1816,
+      "var_orig": 0.0459,
+      "n_clean": 546,
+      "mean_clean": 0.202,
+      "var_clean": 0.0338,
+      "mean_difference": 0.0204
+    },
+    "A(-) B(+) C(-)": {
+      "n_orig": 244,
+      "mean_orig": 0.2009,
+      "var_orig": 0.0357,
+      "n_clean": 221,
+      "mean_clean": 0.2103,
+      "var_clean": 0.028,
+      "mean_difference": 0.0095
+    },
+    "A(-) B(-) C(+)": {
+      "n_orig": 396,
+      "mean_orig": 0.1717,
+      "var_orig": 0.0285,
+      "n_clean": 392,
+      "mean_clean": 0.1765,
+      "var_clean": 0.0265,
+      "mean_difference": 0.0048
+    },
+    "A(-) B(-) C(-)": {
+      "n_orig": 356,
+      "mean_orig": 0.1726,
+      "var_orig": 0.0289,
+      "n_clean": 352,
+      "mean_clean": 0.1777,
+      "var_clean": 0.0269,
+      "mean_difference": 0.0051
+    }
+  },
+  "genai_outliers_behavioral_profile": {
+    "count": 158,
+    "burnout_high_risk_percent": 92.41,
+    "burnout_high_risk_percent_baseline": 26.53,
+    "mean_anxiety": 5.93,
+    "mean_anxiety_baseline": 4.35,
+    "mean_dependency": 7.71,
+    "mean_dependency_baseline": 3.56,
+    "mean_study_hours": 8.44,
+    "mean_study_hours_baseline": 11.17
+  }
+}

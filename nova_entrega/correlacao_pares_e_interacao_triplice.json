@@ -1,0 +1,34 @@
+{
+  "pair_A_vs_B": {
+    "factors": "Estudo Tradicional (A) vs GenAI (B)",
+    "pearson_r": -0.1706,
+    "p_value": 7.979629618029504e-23,
+    "spearman_rho": -0.1407,
+    "covariance": -8.7079,
+    "visual_classification": "Weak Negative Correlation (Trade-off de Tempo)"
+  },
+  "pair_A_vs_C": {
+    "factors": "Estudo Tradicional (A) vs Ansiedade (C)",
+    "pearson_r": -0.0149,
+    "p_value": 0.39480140922959345,
+    "spearman_rho": -0.0123,
+    "covariance": -0.1752,
+    "visual_classification": "No Correlation (Ortogonal)"
+  },
+  "pair_B_vs_C": {
+    "factors": "GenAI (B) vs Ansiedade (C)",
+    "pearson_r": 0.2953,
+    "p_value": 5.43669261089658e-67,
+    "spearman_rho": 0.2643,
+    "covariance": 6.3542,
+    "visual_classification": "Moderate Positive Correlation"
+  },
+  "interaction_ABC_vs_Y": {
+    "term": "A x B x C vs Delta GPA",
+    "pearson_r": 0.1183,
+    "p_value": 1.095059247905248e-11,
+    "spearman_rho": 0.0972,
+    "covariance": 0.0276,
+    "visual_classification": "Positive Correlation (Sinergia Tríplice Significante)"
+  }
+}

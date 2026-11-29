@@ -1,0 +1,157 @@
+{
+  "subpopulation": "STEM Junior (N = 3279)",
+  "covariance_matrix": {
+    "Traditional_Study_Hours": {
+      "Traditional_Study_Hours": 27.9689,
+      "Weekly_GenAI_Hours": -8.7079,
+      "Anxiety_Level_During_Exams": -0.1752,
+      "GPA_Delta": 0.3933
+    },
+    "Weekly_GenAI_Hours": {
+      "Traditional_Study_Hours": -8.7079,
+      "Weekly_GenAI_Hours": 93.2046,
+      "Anxiety_Level_During_Exams": 6.3542,
+      "GPA_Delta": -0.1152
+    },
+    "Anxiety_Level_During_Exams": {
+      "Traditional_Study_Hours": -0.1752,
+      "Weekly_GenAI_Hours": 6.3542,
+      "Anxiety_Level_During_Exams": 4.967,
+      "GPA_Delta": -0.0099
+    },
+    "GPA_Delta": {
+      "Traditional_Study_Hours": 0.3933,
+      "Weekly_GenAI_Hours": -0.1152,
+      "Anxiety_Level_During_Exams": -0.0099,
+      "GPA_Delta": 0.0373
+    }
+  },
+  "pearson_correlation_matrix": {
+    "Traditional_Study_Hours": {
+      "Traditional_Study_Hours": 1.0,
+      "Weekly_GenAI_Hours": -0.1706,
+      "Anxiety_Level_During_Exams": -0.0149,
+      "GPA_Delta": 0.3849
+    },
+    "Weekly_GenAI_Hours": {
+      "Traditional_Study_Hours": -0.1706,
+      "Weekly_GenAI_Hours": 1.0,
+      "Anxiety_Level_During_Exams": 0.2953,
+      "GPA_Delta": -0.0618
+    },
+    "Anxiety_Level_During_Exams": {
+      "Traditional_Study_Hours": -0.0149,
+      "Weekly_GenAI_Hours": 0.2953,
+      "Anxiety_Level_During_Exams": 1.0,
+      "GPA_Delta": -0.023
+    },
+    "GPA_Delta": {
+      "Traditional_Study_Hours": 0.3849,
+      "Weekly_GenAI_Hours": -0.0618,
+      "Anxiety_Level_During_Exams": -0.023,
+      "GPA_Delta": 1.0
+    }
+  },
+  "spearman_correlation_matrix": {
+    "Traditional_Study_Hours": {
+      "Traditional_Study_Hours": 1.0,
+      "Weekly_GenAI_Hours": -0.1407,
+      "Anxiety_Level_During_Exams": -0.0123,
+      "GPA_Delta": 0.3841
+    },
+    "Weekly_GenAI_Hours": {
+      "Traditional_Study_Hours": -0.1407,
+      "Weekly_GenAI_Hours": 1.0,
+      "Anxiety_Level_During_Exams": 0.2643,
+      "GPA_Delta": 0.0223
+    },
+    "Anxiety_Level_During_Exams": {
+      "Traditional_Study_Hours": -0.0123,
+      "Weekly_GenAI_Hours": 0.2643,
+      "Anxiety_Level_During_Exams": 1.0,
+      "GPA_Delta": -0.0062
+    },
+    "GPA_Delta": {
+      "Traditional_Study_Hours": 0.3841,
+      "Weekly_GenAI_Hours": 0.0223,
+      "Anxiety_Level_During_Exams": -0.0062,
+      "GPA_Delta": 1.0
+    }
+  },
+  "partial_correlation_matrix": {
+    "Traditional_Study_Hours": {
+      "Traditional_Study_Hours": 1.0,
+      "Weekly_GenAI_Hours": -0.1647,
+      "Anxiety_Level_During_Exams": 0.0428,
+      "GPA_Delta": 0.3811
+    },
+    "Weekly_GenAI_Hours": {
+      "Traditional_Study_Hours": -0.1647,
+      "Weekly_GenAI_Hours": 1.0,
+      "Anxiety_Level_During_Exams": 0.2973,
+      "GPA_Delta": 0.0103
+    },
+    "Anxiety_Level_During_Exams": {
+      "Traditional_Study_Hours": 0.0428,
+      "Weekly_GenAI_Hours": 0.2973,
+      "Anxiety_Level_During_Exams": 1.0,
+      "GPA_Delta": -0.0209
+    },
+    "GPA_Delta": {
+      "Traditional_Study_Hours": 0.3811,
+      "Weekly_GenAI_Hours": 0.0103,
+      "Anxiety_Level_During_Exams": -0.0209,
+      "GPA_Delta": 1.0
+    }
+  },
+  "detailed_associations_with_y": {
+    "Traditional_Study_Hours": {
+      "factor_label": "Estudo Tradicional (Fator A)",
+      "covariance_cov_xy": 0.3933,
+      "pearson_r": 0.3849,
+      "pearson_p_value": 2.9567323459317585e-116,
+      "pearson_ci_95": [
+        0.3553,
+        0.4137
+      ],
+      "t_statistic": 23.8716,
+      "r_squared_determination": 0.1481,
+      "variance_explained_percent": 14.81,
+      "spearman_rho": 0.3841,
+      "spearman_p_value": 9.952207455761577e-116,
+      "partial_correlation_r_partial": 0.3811
+    },
+    "Weekly_GenAI_Hours": {
+      "factor_label": "Horas GenAI (Fator B)",
+      "covariance_cov_xy": -0.1152,
+      "pearson_r": -0.0618,
+      "pearson_p_value": 0.00040146313612430314,
+      "pearson_ci_95": [
+        -0.0958,
+        -0.0276
+      ],
+      "t_statistic": -3.5428,
+      "r_squared_determination": 0.0038,
+      "variance_explained_percent": 0.38,
+      "spearman_rho": 0.0223,
+      "spearman_p_value": 0.2021131450930081,
+      "partial_correlation_r_partial": 0.0103
+    },
+    "Anxiety_Level_During_Exams": {
+      "factor_label": "Ansiedade (Fator C)",
+      "covariance_cov_xy": -0.0099,
+      "pearson_r": -0.023,
+      "pearson_p_value": 0.18853683789553918,
+      "pearson_ci_95": [
+        -0.0572,
+        0.0113
+      ],
+      "t_statistic": -1.3152,
+      "r_squared_determination": 0.0005,
+      "variance_explained_percent": 0.05,
+      "spearman_rho": -0.0062,
+      "spearman_p_value": 0.7212009876016795,
+      "partial_correlation_r_partial": -0.0209
+    }
+  }
+}

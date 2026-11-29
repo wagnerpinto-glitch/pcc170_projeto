@@ -1,0 +1,8 @@
+Fonte de Variação,Contraste,Efeito Estimado,Soma de Quadrados (SS),Graus de Liberdade (GL),Quadrado Médio (MS),F Calculado,p-valor,Percentual da Variância (%),Significância (alpha=0.05)
+A (Estudo Tradicional),5.97,0.1492,0.445511,1,0.445511,17.5325,7.888884748530334e-05,18.57,Sim (p < 0.05)
+B (Uso de GenAI),0.814,0.0204,0.008282,1,0.008282,0.3259,0.569834681726887,0.35,Não
+AB (Estudo x GenAI),2.206,0.0551,0.06083,1,0.06083,2.3939,0.1261940061408674,2.54,Não
+C (Ansiedade),0.808,0.0202,0.008161,1,0.008161,0.3212,0.5726755894605224,0.34,Não
+AC (Estudo x Ansiedade),-0.536,-0.0134,0.003591,1,0.003591,0.1413,0.7080710250854275,0.15,Não
+BC (GenAI x Ansiedade),-1.808,-0.0452,0.040861,1,0.040861,1.608,0.20885550697866728,1.7,Não
+ABC (Interação Tríplice),0.452,0.0113,0.002554,1,0.002554,0.1005,0.7521463369550527,0.11,Não
