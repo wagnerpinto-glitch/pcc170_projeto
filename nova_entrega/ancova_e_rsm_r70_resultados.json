@@ -1,0 +1,299 @@
+{
+  "amostra": "r=70 (N=560)",
+  "medias_centragem_rsm": {
+    "Traditional_Study_Hours": 11.0576,
+    "Weekly_GenAI_Hours": 10.2179,
+    "Anxiety_Level_During_Exams": 3.9518
+  },
+  "comparacao_modelos": [
+    {
+      "Modelo": "1. Fatorial 2^3 (Baseline)",
+      "GL_Modelo": 7,
+      "GL_Erro": 552,
+      "SS_Modelo": 2.830036,
+      "SSE": 17.428622,
+      "SST": 20.258658,
+      "MS_Erro": 0.031574,
+      "RMSE": 0.1777,
+      "R2_Pct": 13.97,
+      "R2_Aj_Pct": 12.88,
+      "SSE_Pct": 86.03,
+      "F_Global": 12.8047,
+      "p_Global": 2.746781864955784e-15,
+      "AIC": -337.89,
+      "BIC": -303.27
+    },
+    {
+      "Modelo": "2. ANCOVA-1 (+ Pre_GPA)",
+      "GL_Modelo": 8,
+      "GL_Erro": 551,
+      "SS_Modelo": 3.133302,
+      "SSE": 17.125356,
+      "SST": 20.258658,
+      "MS_Erro": 0.031081,
+      "RMSE": 0.1763,
+      "R2_Pct": 15.47,
+      "R2_Aj_Pct": 14.24,
+      "SSE_Pct": 84.53,
+      "F_Global": 12.6016,
+      "p_Global": 1.1022339780121808e-16,
+      "AIC": -345.72,
+      "BIC": -306.77
+    },
+    {
+      "Modelo": "3. ANCOVA-2 (+ 4 Covariáveis)",
+      "GL_Modelo": 11,
+      "GL_Erro": 548,
+      "SS_Modelo": 4.816495,
+      "SSE": 15.442163,
+      "SST": 20.258658,
+      "MS_Erro": 0.028179,
+      "RMSE": 0.1679,
+      "R2_Pct": 23.77,
+      "R2_Aj_Pct": 22.24,
+      "SSE_Pct": 76.23,
+      "F_Global": 15.5386,
+      "p_Global": 1.5166119303353835e-26,
+      "AIC": -397.66,
+      "BIC": -345.72
+    },
+    {
+      "Modelo": "4. Contínuo Linear + Interações",
+      "GL_Modelo": 7,
+      "GL_Erro": 552,
+      "SS_Modelo": 3.64715,
+      "SSE": 16.611507,
+      "SST": 20.258658,
+      "MS_Erro": 0.030093,
+      "RMSE": 0.1735,
+      "R2_Pct": 18.0,
+      "R2_Aj_Pct": 16.96,
+      "SSE_Pct": 82.0,
+      "F_Global": 17.3135,
+      "p_Global": 8.957465040067083e-21,
+      "AIC": -364.78,
+      "BIC": -330.16
+    },
+    {
+      "Modelo": "5. RSM Quadrática (2ª Ordem)",
+      "GL_Modelo": 9,
+      "GL_Erro": 550,
+      "SS_Modelo": 3.95043,
+      "SSE": 16.308228,
+      "SST": 20.258658,
+      "MS_Erro": 0.029651,
+      "RMSE": 0.1722,
+      "R2_Pct": 19.5,
+      "R2_Aj_Pct": 18.18,
+      "SSE_Pct": 80.5,
+      "F_Global": 14.8033,
+      "p_Global": 1.3074537882420258e-21,
+      "AIC": -371.1,
+      "BIC": -327.82
+    }
+  ],
+  "efeitos_fatorial_vs_ancova": [
+    {
+      "Fonte": "A (Estudo Tradicional)",
+      "Efeito_Fatorial": 0.1309,
+      "SE_Fatorial": 0.015,
+      "p_Fatorial": 0.0,
+      "Efeito_ANCOVA1": 0.1283,
+      "SE_ANCOVA1": 0.0149,
+      "p_ANCOVA1": 0.0,
+      "Efeito_ANCOVA2": 0.1097,
+      "SE_ANCOVA2": 0.0145,
+      "p_ANCOVA2": 0.0
+    },
+    {
+      "Fonte": "B (Uso de GenAI)",
+      "Efeito_Fatorial": 0.0442,
+      "SE_Fatorial": 0.015,
+      "p_Fatorial": 0.003357,
+      "Efeito_ANCOVA1": 0.0418,
+      "SE_ANCOVA1": 0.0149,
+      "p_ANCOVA1": 0.005244,
+      "Efeito_ANCOVA2": 0.0606,
+      "SE_ANCOVA2": 0.0162,
+      "p_ANCOVA2": 0.000209
+    },
+    {
+      "Fonte": "AB (Estudo x GenAI)",
+      "Efeito_Fatorial": 0.0116,
+      "SE_Fatorial": 0.015,
+      "p_Fatorial": 0.438924,
+      "Efeito_ANCOVA1": 0.0107,
+      "SE_ANCOVA1": 0.0149,
+      "p_ANCOVA1": 0.475087,
+      "Efeito_ANCOVA2": 0.0056,
+      "SE_ANCOVA2": 0.0142,
+      "p_ANCOVA2": 0.692557
+    },
+    {
+      "Fonte": "C (Ansiedade)",
+      "Efeito_Fatorial": 0.0017,
+      "SE_Fatorial": 0.015,
+      "p_Fatorial": 0.911608,
+      "Efeito_ANCOVA1": 0.0004,
+      "SE_ANCOVA1": 0.0149,
+      "p_ANCOVA1": 0.978975,
+      "Efeito_ANCOVA2": 0.0181,
+      "SE_ANCOVA2": 0.0148,
+      "p_ANCOVA2": 0.222368
+    },
+    {
+      "Fonte": "AC (Estudo x Ansiedade)",
+      "Efeito_Fatorial": -0.0304,
+      "SE_Fatorial": 0.015,
+      "p_Fatorial": 0.04374,
+      "Efeito_ANCOVA1": -0.0308,
+      "SE_ANCOVA1": 0.0149,
+      "p_ANCOVA1": 0.039003,
+      "Efeito_ANCOVA2": -0.0327,
+      "SE_ANCOVA2": 0.0142,
+      "p_ANCOVA2": 0.021513
+    },
+    {
+      "Fonte": "BC (GenAI x Ansiedade)",
+      "Efeito_Fatorial": 0.0068,
+      "SE_Fatorial": 0.015,
+      "p_Fatorial": 0.650354,
+      "Efeito_ANCOVA1": 0.0078,
+      "SE_ANCOVA1": 0.0149,
+      "p_ANCOVA1": 0.601792,
+      "Efeito_ANCOVA2": 0.0186,
+      "SE_ANCOVA2": 0.0144,
+      "p_ANCOVA2": 0.198217
+    },
+    {
+      "Fonte": "ABC (Interação Tríplice)",
+      "Efeito_Fatorial": -0.0029,
+      "SE_Fatorial": 0.015,
+      "p_Fatorial": 0.847132,
+      "Efeito_ANCOVA1": -0.0025,
+      "SE_ANCOVA1": 0.0149,
+      "p_ANCOVA1": 0.866394,
+      "Efeito_ANCOVA2": -0.0033,
+      "SE_ANCOVA2": 0.0142,
+      "p_ANCOVA2": 0.81695
+    }
+  ],
+  "covariaveis_ancova2": [
+    {
+      "Covariavel": "Pre_Semester_GPA",
+      "Beta": -0.06148,
+      "SE": 0.01513,
+      "t": -4.0628,
+      "p_valor": 5.557098582341858e-05
+    },
+    {
+      "Covariavel": "Skill_Retention_Score",
+      "Beta": 0.00345,
+      "SE": 0.00056,
+      "t": 6.1772,
+      "p_valor": 1.2725156819936116e-09
+    },
+    {
+      "Covariavel": "Tool_Diversity",
+      "Beta": 0.0081,
+      "SE": 0.00599,
+      "t": 1.3524,
+      "p_valor": 0.17680001026818337
+    },
+    {
+      "Covariavel": "Perceived_AI_Dependency",
+      "Beta": -0.01176,
+      "SE": 0.00448,
+      "t": -2.6274,
+      "p_valor": 0.008844100468547321
+    }
+  ],
+  "rsm_quadratica_coeficientes": [
+    {
+      "Termo": "Intercept",
+      "Coeficiente": 0.261262,
+      "SE": 0.012885,
+      "t": 20.2768,
+      "p_valor": 1.114782727891439e-68,
+      "Significativo": "Sim"
+    },
+    {
+      "Termo": "xA",
+      "Coeficiente": 0.015179,
+      "SE": 0.001462,
+      "t": 10.3815,
+      "p_valor": 3.538404811299042e-23,
+      "Significativo": "Sim"
+    },
+    {
+      "Termo": "xB",
+      "Coeficiente": 0.004034,
+      "SE": 0.001167,
+      "t": 3.4565,
+      "p_valor": 0.0005895109252200127,
+      "Significativo": "Sim"
+    },
+    {
+      "Termo": "xC",
+      "Coeficiente": 0.001698,
+      "SE": 0.003817,
+      "t": 0.4448,
+      "p_valor": 0.656616603687031,
+      "Significativo": "Não"
+    },
+    {
+      "Termo": "I(xA ** 2)",
+      "Coeficiente": 0.00015,
+      "SE": 0.000227,
+      "t": 0.6626,
+      "p_valor": 0.5078531484147238,
+      "Significativo": "Não"
+    },
+    {
+      "Termo": "I(xB ** 2)",
+      "Coeficiente": -0.000209,
+      "SE": 6.9e-05,
+      "t": -3.0353,
+      "p_valor": 0.0025169122901542587,
+      "Significativo": "Sim"
+    },
+    {
+      "Termo": "I(xC ** 2)",
+      "Coeficiente": -0.001763,
+      "SE": 0.001439,
+      "t": -1.2247,
+      "p_valor": 0.22120968817422615,
+      "Significativo": "Não"
+    },
+    {
+      "Termo": "xA:xB",
+      "Coeficiente": 0.000485,
+      "SE": 0.000177,
+      "t": 2.7429,
+      "p_valor": 0.00628840857080959,
+      "Significativo": "Sim"
+    },
+    {
+      "Termo": "xA:xC",
+      "Coeficiente": -0.001076,
+      "SE": 0.000703,
+      "t": -1.5302,
+      "p_valor": 0.1265443911395624,
+      "Significativo": "Não"
+    },
+    {
+      "Termo": "xB:xC",
+      "Coeficiente": 0.000305,
+      "SE": 0.000369,
+      "t": 0.828,
+      "p_valor": 0.40803594418048017,
+      "Significativo": "Não"
+    }
+  ],
+  "rsm_ponto_otimo_p5_p95": {
+    "Traditional_Study_Hours": 19.52,
+    "Weekly_GenAI_Hours": 29.42,
+    "Anxiety_Level_During_Exams": 3.51,
+    "Delta_GPA_Previsto": 0.4803
+  }
+}

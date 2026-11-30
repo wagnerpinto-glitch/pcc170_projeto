@@ -1,0 +1,44 @@
+{
+  "A": {
+    "media_efeito": 0.1141,
+    "dp_entre_sementes": 0.0125,
+    "sig_count": 10,
+    "n_seeds": 10
+  },
+  "B": {
+    "media_efeito": 0.0212,
+    "dp_entre_sementes": 0.0184,
+    "sig_count": 4,
+    "n_seeds": 10
+  },
+  "AB": {
+    "media_efeito": 0.0033,
+    "dp_entre_sementes": 0.013,
+    "sig_count": 0,
+    "n_seeds": 10
+  },
+  "C": {
+    "media_efeito": -0.005,
+    "dp_entre_sementes": 0.0143,
+    "sig_count": 1,
+    "n_seeds": 10
+  },
+  "AC": {
+    "media_efeito": -0.0029,
+    "dp_entre_sementes": 0.0186,
+    "sig_count": 1,
+    "n_seeds": 10
+  },
+  "BC": {
+    "media_efeito": -0.0091,
+    "dp_entre_sementes": 0.0187,
+    "sig_count": 2,
+    "n_seeds": 10
+  },
+  "ABC": {
+    "media_efeito": 0.0003,
+    "dp_entre_sementes": 0.0135,
+    "sig_count": 0,
+    "n_seeds": 10
+  }
+}

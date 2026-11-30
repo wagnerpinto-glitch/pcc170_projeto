@@ -1,0 +1,768 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{xcolor}
+
+% ==============================================================================
+% IDENTIDADE VISUAL (Padrão UFOP / DECOM / PPGCC)
+% ==============================================================================
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{ufopnavy}{HTML}{0E2D52}
+\definecolor{ufopblue}{HTML}{1B5E91}
+\definecolor{ufopsky}{HTML}{4A89BD}
+\definecolor{ufopred}{HTML}{B22222}
+\definecolor{ufopredbg}{HTML}{FDF2F2}
+\definecolor{ufopbg}{HTML}{F4F7FA}
+\definecolor{ufopgreen}{HTML}{1E7E34}
+
+\setbeamercolor{palette primary}{bg=ufopnavy, fg=white}
+\setbeamercolor{palette secondary}{bg=ufopblue, fg=white}
+\setbeamercolor{palette tertiary}{bg=ufopsky, fg=white}
+\setbeamercolor{structure}{fg=ufopnavy}
+\setbeamercolor{frametitle}{bg=ufopnavy, fg=white}
+\setbeamercolor{title}{bg=ufopnavy, fg=white}
+
+\setbeamercolor{block title}{bg=ufopblue, fg=white}
+\setbeamercolor{block body}{bg=ufopbg, fg=black}
+
+\setbeamercolor{block title alerted}{bg=ufopred, fg=white}
+\setbeamercolor{block body alerted}{bg=ufopredbg, fg=black}
+
+\setbeamercolor{block title example}{bg=ufopnavy, fg=white}
+\setbeamercolor{block body example}{bg=ufopbg, fg=black}
+
+\setbeamertemplate{blocks}[rounded][shadow=true]
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \hbox{%
+  \begin{beamercolorbox}[wd=.30\paperwidth,ht=2.4ex,dp=1ex,center]{palette primary}%
+    \usebeamerfont{author in head/foot}Wagner T. P. (UFOP - DECOM)
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.40\paperwidth,ht=2.4ex,dp=1ex,center]{palette secondary}%
+    \usebeamerfont{title in head/foot}PCC170 --- Entrega Final: Projeto Fatorial $2^3 r$
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.22\paperwidth,ht=2.4ex,dp=1ex,center]{palette primary}%
+    \usebeamerfont{date in head/foot}30 de novembro de 2026
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.08\paperwidth,ht=2.4ex,dp=1ex,center]{palette primary}%
+    \insertframenumber{} / \inserttotalframenumber
+  \end{beamercolorbox}}%
+  \vskip0pt%
+}
+
+\graphicspath{{../../figures/}}
+
+% ==============================================================================
+% METADADOS DA APRESENTAÇÃO
+% ==============================================================================
+\title[Projeto Fatorial $2^3r$ no Rendimento Acadêmico]{Efeitos do Estudo Tradicional, Uso de GenAI e Ansiedade no Rendimento Acadêmico ($\Delta\text{GPA}$)}
+\subtitle{Entrega Final --- Projeto Fatorial $2^3 \times r$, Bootstrap, Pós-Hoc, ANCOVA e RSM}
+\author{Wagner Tironi Pinto}
+\institute[PPGCC / UFOP]{
+  Programa de Pós-Graduação em Ciência da Computação (PPGCC)\\
+  Universidade Federal de Ouro Preto (UFOP)\\[0.3em]
+  \textit{Disciplina: PCC170 --- Projeto e Análise de Experimentos Computacionais}\\
+  \textit{Prof. Carlos Henrique Gomes Ferreira}
+}
+\date{30 de novembro de 2026}
+
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% SLIDE 1: CAPA
+% ------------------------------------------------------------------------------
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 2: ROTEIRO
+% ------------------------------------------------------------------------------
+\begin{frame}{Roteiro da Apresentação}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Parte I --- Problema, Dados e Método}
+        \begin{enumerate}
+          \item Contextualização, Problema e Hipótese Geral
+          \item Análise Exploratória dos Dados (AED)
+          \item Estrutura Experimental $2^3 \times r$ ($r=10 \to 70$)
+        \end{enumerate}
+      \end{block}
+      \begin{block}{Parte II --- Resultados Fatoriais e Validação}
+        \begin{enumerate}\setcounter{enumi}{3}
+          \item Evolução do Poder Estatístico ($r=30, 50, 70$)
+          \item Efeitos Principais, Pareto e Dispersão ($r=70$)
+          \item Validação Não-Paramétrica: Bootstrap ($B=5000$)
+        \end{enumerate}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Parte III --- Pós-Hoc, Erro e Extensões}
+        \begin{enumerate}\setcounter{enumi}{6}
+          \item ANOVA + Tukey HSD vs. Kruskal-Wallis + Dunn
+          \item Alocação da Variação ($SST$) e Investigação do Erro ($SSE$)
+          \item Reavaliação via ANCOVA e Superfície de Resposta (RSM)
+        \end{enumerate}
+      \end{exampleblock}
+      \begin{block}{Parte IV --- Síntese Final}
+        \begin{enumerate}\setcounter{enumi}{9}
+          \item Discussão da Hipótese, Limitações e Trabalhos Futuros
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 3: CONTEXTUALIZAÇÃO E MOTIVAÇÃO
+% ------------------------------------------------------------------------------
+\begin{frame}{1. Contextualização e Motivação}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{O Paradoxo da IA Generativa no Ensino Superior}
+        \begin{itemize}
+          \item Adoção massiva de ferramentas de GenAI por estudantes de computação e engenharias (STEM).
+          \item \textbf{Questão central:} O tempo dedicado à GenAI substitui ou complementa o estudo tradicional?
+          \item \textbf{Fator emocional:} A ansiedade em exames pode modular o aproveitamento dessas ferramentas.
+        \end{itemize}
+      \end{block}
+      \begin{exampleblock}{População-Alvo}
+        Estudantes de graduação em \textbf{STEM no 3º ano (\textit{Junior})} ($N_{\text{pop}} = 3.279$), fase crítica de consolidação disciplinar.
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Objetivo do Estudo}
+        Quantificar de forma isolada e combinada o efeito das horas de \textbf{Estudo Tradicional}, horas semanais de \textbf{Uso de GenAI} e \textbf{Ansiedade em Exames} sobre o ganho acadêmico ($\Delta\text{GPA}$).
+      \end{block}
+      \begin{block}{Abordagem Experimental (DoE)}
+        \begin{itemize}
+          \item Projeto Fatorial Completo $2^3 \times r$ com ampliação progressiva de réplicas ($r = 10 \to 30 \to 50 \to 70$).
+          \item Validação cruzada por \textbf{Bootstrap ($B=5000$)}, testes pós-hoc, \textbf{ANCOVA} e \textbf{RSM}.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 4: PERGUNTA DE PESQUISA E HIPÓTESE GERAL
+% ------------------------------------------------------------------------------
+\begin{frame}{2. Pergunta de Pesquisa e Hipótese Geral (\textit{A Priori})}
+  \begin{block}{Pergunta Orientadora da Pesquisa}
+    \textit{De que maneira a carga horária de estudo tradicional, o volume de uso semanal de IA Generativa e o nível de ansiedade em exames influenciam, isoladamente e em interação, a variação de desempenho acadêmico ($\Delta\text{GPA}$) em estudantes STEM Junior?}
+  \end{block}
+
+  \begin{exampleblock}{Hipótese Geral Formulada \textit{A Priori}}
+    \textbf{H:} O ganho acadêmico ($\Delta\text{GPA}$) é positivamente impulsionado pelo maior tempo de estudo tradicional e, secundariamente, pelo uso de ferramentas de GenAI, enquanto a ansiedade elevada tende a reduzir ou atenuar esse ganho, podendo gerar interações entre hábitos de estudo, uso tecnológico e estresse avaliativo.
+  \end{exampleblock}
+
+  \begin{alertblock}{Limites Metodológicos do Delineamento}
+    Por se tratar de base observacional pública (\textit{AI Student Impact Dataset}, $N=50.000$), os grupos são formados por amostragem estratificada aleatória dentro das células $2^3$, evidenciando associações estruturadas sem intervenção clínica direta.
+  \end{alertblock}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 5: AED - GRÁFICO DA VARIÁVEL DE RESPOSTA (APENAS IMAGEM)
+% ------------------------------------------------------------------------------
+\begin{frame}{3. Análise Exploratória (AED): Variável de Resposta ($\Delta\text{GPA}$)}
+  \centering
+  \includegraphics[width=0.92\textwidth, height=0.80\textheight, keepaspectratio]{21_pdf_resposta_delta_gpa.png}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 6: AED - EXPLICAÇÃO DA VARIÁVEL DE RESPOSTA
+% ------------------------------------------------------------------------------
+\begin{frame}{3B. Análise Exploratória: Interpretação de $\Delta\text{GPA}$}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Caracterização da Base de Dados}
+        \begin{itemize}
+          \item \textbf{Base completa:} 50.000 estudantes universitários (\textit{AI Student Impact Dataset}).
+          \item \textbf{Integridade:} 0 registros duplicados, 0 campos críticos ausentes, 0 valores fora da faixa de GPA $[0,0;\, 4,0]$.
+          \item \textbf{População-alvo (STEM Junior):} $N_{\text{pop}} = 3.279$ estudantes.
+          \item \textbf{Resposta ($Y$):} $\Delta\text{GPA} = \text{GPA}_{\text{pós}} - \text{GPA}_{\text{pré}}$.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Comportamento da Distribuição}
+        \begin{itemize}
+          \item Distribuição \textbf{unimodal e aproximadamente simétrica}, centrada em torno de $+0,24$ pontos de GPA.
+          \item Presença de dispersão individual expressiva (caudas negativas e positivas), refletindo heterogeneidade entre alunos.
+          \item \textbf{Implicação experimental:} A variabilidade natural exige número robusto de réplicas ($r \ge 30 \text{ a } 70$) para detectar efeitos modestos com precisão.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 7A/7B/7C: AED - GRÁFICOS INDIVIDUAIS DOS 3 FATORES
+% ------------------------------------------------------------------------------
+\begin{frame}{4A. AED: Fator A --- Horas de Estudo Tradicional ($N_{\text{pop}} = 3.279$)}
+  \centering
+  \includegraphics[width=0.92\textwidth, height=0.80\textheight, keepaspectratio]{22_pdf_fator_a_estudo_tradicional.png}
+\end{frame}
+
+\begin{frame}{4B. AED: Fator B --- Horas Semanais de Uso de GenAI ($N_{\text{pop}} = 3.279$)}
+  \centering
+  \includegraphics[width=0.92\textwidth, height=0.80\textheight, keepaspectratio]{23_pdf_fator_b_genai_horas.png}
+\end{frame}
+
+\begin{frame}{4C. AED: Fator C --- Nível de Ansiedade em Exames ($N_{\text{pop}} = 3.279$)}
+  \centering
+  \includegraphics[width=0.92\textwidth, height=0.80\textheight, keepaspectratio]{24_pdf_fator_c_ansiedade.png}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 8: AED - EXPLICAÇÃO DOS FATORES E VIABILIDADE
+% ------------------------------------------------------------------------------
+\begin{frame}{4D. Análise Exploratória: Limiares e Viabilidade Amostral}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{block}{Definição Imparcial dos Cortes (Medianas)}
+        \begin{itemize}
+          \item \textbf{Fator A (`Traditional\_Study\_Hours`):} Mediana $= \mathbf{10,91\text{ h/sem}}$. Distribuição equilibrada de rotina de estudo.
+          \item \textbf{Fator B (`Weekly\_GenAI\_Hours`):} Mediana $= \mathbf{7,46\text{ h/sem}}$. Assimetria à direita com cauda longa de uso intensivo.
+          \item \textbf{Fator C (`Anxiety\_Level\_During\_Exams`):} Mediana $= \mathbf{4,0}$ na escala discreta $[1, 10]$.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{exampleblock}{Viabilidade nas 8 Células ($2^3$)}
+        \begin{itemize}
+          \item A dicotomização na mediana divide os $3.279$ alunos em 8 combinações bem povoadas.
+          \item \textbf{Menor célula:} $n_{\min} = 237$ estudantes ($A^+ B^+ C^-$).
+          \item \textbf{Folga experimental:} Permite sortear com folga até \textbf{$r = 70$ réplicas independentes} por célula ($N = 560$).
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 9: MATERIAIS, MÉTODOS E ESTRUTURA EXPERIMENTAL
+% ------------------------------------------------------------------------------
+\begin{frame}{5. Materiais, Métodos e Estrutura do Projeto Fatorial $2^3 \times r$}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{block}{Fatores, Níveis e Codificação ($\pm 1$)}
+        \scriptsize
+        \begin{tabular}{llcc}
+          \toprule
+          \textbf{Fator} & \textbf{Variável} & \textbf{Nível ($-1$)} & \textbf{Nível ($+1$)} \\
+          \midrule
+          \textbf{A} & `Traditional\_Study\_Hours` & $< 10,91$ h & $\ge 10,91$ h \\
+          \textbf{B} & `Weekly\_GenAI\_Hours` & $< 7,46$ h & $\ge 7,46$ h \\
+          \textbf{C} & `Anxiety\_Level` & $< 4,0$ & $\ge 4,0$ \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+      \begin{exampleblock}{Protocolo de Aleatorização e Réplicas}
+        \begin{itemize}
+          \item Amostragem aleatória estratificada por célula (\texttt{random\_state=123}).
+          \item \textbf{Progressão experimental:} $r = 10$ ($N=80$) $\to r = 30$ ($N=240$) $\to r = 50$ ($N=400$) $\to \mathbf{r = 70}$ ($\mathbf{N=560}$).
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{block}{Ambiente Computacional}
+        \begin{itemize}
+          \item \textbf{Linguagem:} Python 3.12 (\texttt{.venv}).
+          \item \textbf{Bibliotecas:} \texttt{pandas 3.1}, \texttt{numpy 2.5}, \texttt{scipy 1.18}, \texttt{statsmodels 0.15}, \texttt{matplotlib 3.11}, \texttt{seaborn 0.13}.
+          \item \textbf{Métodos:} Matriz ortogonal de Yates, ANOVA, Kruskal-Wallis + Dunn, Tukey HSD, Bootstrap ($B=5000$), ANCOVA e RSM (2ª ordem).
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 10A: ESPAÇO FATORIAL INICIAL (POPULAÇÃO TOTAL STEM JUNIOR N=3.279)
+% ------------------------------------------------------------------------------
+\begin{frame}{5A. Espaço Fatorial Inicial: População Total STEM Junior ($N_{\text{pop}} = 3.279$)}
+  \begin{block}{Distribuição Completa na Coorte Elegível (Total, Média e DP por Célula)}
+    \scriptsize\setlength{\tabcolsep}{4pt}
+    \centering
+    \begin{tabular}{lclccc}
+      \toprule
+      \textbf{Ensaio} & \textbf{Código ($A,B,C$)} & \textbf{Perfil Populacional} & \textbf{$n$} & \textbf{Total ($\sum Y$)} & \textbf{Média $\pm$ DP} \\
+      \midrule
+      \texttt{(1)} & $(-1, -1, -1)$ & Est. Baixo, GenAI Baixo, Ans. Baixa & 356 & 61,4550 & $0,1726 \pm 0,1700$ \\
+      \texttt{a}   & $(+1, -1, -1)$ & Est. Alto, GenAI Baixo, Ans. Baixa  & 376 & 106,1220 & $0,2822 \pm 0,1645$ \\
+      \texttt{b}   & $(-1, +1, -1)$ & Est. Baixo, GenAI Alto, Ans. Baixa  & 244 & 49,0160 & $0,2009 \pm 0,1891$ \\
+      \texttt{ab}  & $(+1, +1, -1)$ & Est. Alto, GenAI Alto, Ans. Baixa   & 237 & 74,8190 & $\mathbf{0,3157 \pm 0,1827}$ \\
+      \texttt{c}   & $(-1, -1, +1)$ & Est. Baixo, GenAI Baixo, Ans. Alta  & 396 & 68,0070 & $\mathbf{0,1717 \pm 0,1688}$ \\
+      \texttt{ac}  & $(+1, -1, +1)$ & Est. Alto, GenAI Baixo, Ans. Alta   & 511 & 152,7600 & $0,2989 \pm 0,1680$ \\
+      \texttt{bc}  & $(-1, +1, +1)$ & Est. Baixo, GenAI Alto, Ans. Alta   & 643 & 116,7960 & $0,1816 \pm 0,2142$ \\
+      \texttt{abc} & $(+1, +1, +1)$ & Est. Alto, GenAI Alto, Ans. Alta    & 516 & \textbf{159,1390} & $0,3084 \pm 0,1872$ \\
+      \midrule
+      \textbf{Total} & --- & \textbf{População STEM Junior Completa} & \textbf{3.279} & \textbf{788,1140} & $\mathbf{0,2404 \pm 0,1932}$ \\
+      \bottomrule
+    \end{tabular}
+  \end{block}
+  \vspace{0.2em}
+  \begin{itemize}
+    \small
+    \item \textbf{Base não balanceada:} $n$ varia de $237$ (\texttt{ab}) a $643$ (\texttt{bc}), motivando o sorteio balanceado ($r=70$).
+    \item \textbf{Padrão inicial:} Células $A^+$ apresentam médias entre $0,282$ e $0,316$; células $A^-$ entre $0,172$ e $0,201$.
+  \end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 10B: ESPAÇO FATORIAL CONSOLIDADO (8 ENSAIOS, r=70)
+% ------------------------------------------------------------------------------
+\begin{frame}{5B. Espaço Fatorial Consolidado: 8 Ensaios ($r = 70$, $N = 560$)}
+  \begin{block}{Matriz de Planejamento $2^3$ na Ordem Padrão de Yates (Total, Média e DP)}
+    \scriptsize\setlength{\tabcolsep}{4pt}
+    \centering
+    \begin{tabular}{lclccc}
+      \toprule
+      \textbf{Ensaio} & \textbf{Código ($A,B,C$)} & \textbf{Perfil Experimental} & \textbf{$n$} & \textbf{Total ($\sum Y$)} & \textbf{Média $\pm$ DP} \\
+      \midrule
+      \texttt{(1)} & $(-1, -1, -1)$ & Est. Baixo, GenAI Baixo, Ans. Baixa & 70 & 10,0820 & $0,1440 \pm 0,1536$ \\
+      \texttt{a}   & $(+1, -1, -1)$ & Est. Alto, GenAI Baixo, Ans. Baixa  & 70 & 20,3550 & $0,2908 \pm 0,1495$ \\
+      \texttt{b}   & $(-1, +1, -1)$ & Est. Baixo, GenAI Alto, Ans. Baixa  & 70 & 11,6850 & $0,1669 \pm 0,2072$ \\
+      \texttt{ab}  & $(+1, +1, -1)$ & Est. Alto, GenAI Alto, Ans. Baixa   & 70 & \textbf{23,9920} & $\mathbf{0,3427 \pm 0,1663}$ \\
+      \texttt{c}   & $(-1, -1, +1)$ & Est. Baixo, GenAI Baixo, Ans. Alta  & 70 & 11,6440 & $0,1663 \pm 0,1703$ \\
+      \texttt{ac}  & $(+1, -1, +1)$ & Est. Alto, GenAI Baixo, Ans. Alta   & 70 & 18,0730 & $0,2582 \pm 0,1712$ \\
+      \texttt{bc}  & $(-1, +1, +1)$ & Est. Baixo, GenAI Alto, Ans. Alta   & 70 & 14,6060 & $0,2087 \pm 0,2026$ \\
+      \texttt{abc} & $(+1, +1, +1)$ & Est. Alto, GenAI Alto, Ans. Alta    & 70 & 22,2580 & $0,3180 \pm 0,1916$ \\
+      \midrule
+      \textbf{Total} & --- & \textbf{8 Combinações Balanceadas} & \textbf{560} & \textbf{132,6950} & \textbf{Média Global: 0,2370} \\
+      \bottomrule
+    \end{tabular}
+  \end{block}
+  \vspace{0.2em}
+  \begin{itemize}
+    \small
+    \item \textbf{Pior cenário:} \texttt{(1)} ($\bar{Y} = 0,1440$): estudo baixo + GenAI baixo + ansiedade baixa.
+    \item \textbf{Melhor cenário:} \texttt{ab} ($\bar{Y} = 0,3427$, $\sum Y = 23,9920$): estudo alto + GenAI alto + ansiedade baixa.
+  \end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 11: EVOLUÇÃO DO PODER - GRÁFICO (APENAS IMAGEM)
+% ------------------------------------------------------------------------------
+\begin{frame}{6. Evolução do Poder Estatístico: $r = 30 \to r = 50 \to r = 70$}
+  \centering
+  \includegraphics[width=0.92\textwidth, height=0.80\textheight, keepaspectratio]{69_comparativo_r30_r50_r70_efeitos_ic95.png}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 11: EVOLUÇÃO DO PODER - EXPLICAÇÃO
+% ------------------------------------------------------------------------------
+\begin{frame}{6B. Evolução do Poder: Precisão e Descobertas Progressivas}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Ganho de Precisão ($SE \propto 1/\sqrt{r}$)}
+        \scriptsize\setlength{\tabcolsep}{3pt}
+        \centering
+        \begin{tabular}{lccc}
+          \toprule
+          \textbf{Métrica} & \textbf{$r=30$} & \textbf{$r=50$} & \textbf{$r=70$} \\
+          \midrule
+          $N$ total & 240 & 400 & \textbf{560} \\
+          $SE_{\text{efeito}}$ & 0,0211 & 0,0173 & \textbf{0,0150} \\
+          IC 95\% & $\pm 0,0416$ & $\pm 0,0340$ & $\mathbf{\pm 0,0295}$ \\
+          $F_{\text{modelo}}$ & 5,88 & 10,42 & \textbf{12,80} \\
+          $p_{\text{modelo}}$ & $2,7\times 10^{-6}$ & $5,1\times 10^{-12}$ & $\mathbf{2,8\times 10^{-15}}$ \\
+          \bottomrule
+        \end{tabular}
+        \vspace{0.4em}
+        \raggedright
+        Redução de \textbf{29\%} no erro padrão e na largura dos intervalos de confiança de $r=30$ para $r=70$.
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{O que Cada Rodada Revelou}
+        \begin{itemize}
+          \item \textbf{$r=10 \to 30$:} Eliminou falsos sinais de interação ($AB, BC$) que eram ruído amostral; manteve apenas \textbf{A} significativo ($p=7{,}2\times 10^{-9}$).
+          \item \textbf{$r=50$ ($N=400$):} Poder suficiente para detectar o efeito modesto de \textbf{B (GenAI)} ($+0,0395$, $p=0{,}023$).
+          \item \textbf{$r=70$ ($N=560$):} Consolida \textbf{B} ($p=0{,}0034$) e revela a interação \textbf{AC (Estudo $\times$ Ansiedade)} ($p=0{,}0437$).
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 12A/12B: EFEITOS PRINCIPAIS E PARETO - GRÁFICOS INDIVIDUAIS
+% ------------------------------------------------------------------------------
+\begin{frame}{7A. Efeitos Principais com IC 95\% ($r = 70$, $N = 560$)}
+  \centering
+  \includegraphics[width=0.92\textwidth, height=0.80\textheight, keepaspectratio]{64_fatorial_r70_efeitos_principais.png}
+\end{frame}
+
+\begin{frame}{7B. Diagrama de Pareto dos Efeitos Padronizados ($|t|$, $r = 70$)}
+  \centering
+  \includegraphics[width=0.92\textwidth, height=0.80\textheight, keepaspectratio]{67_fatorial_r70_pareto_efeitos.png}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 13: TABELA ANOVA r=70 - EXPLICAÇÃO
+% ------------------------------------------------------------------------------
+\begin{frame}{7C. Tabela ANOVA do Projeto Fatorial $2^3 \times 70$ ($N = 560$)}
+  \begin{block}{Decomposição Ortogonal de Yates ($\text{GL}_{\text{erro}} = 552$, $MS_{\text{erro}} = 0,031574$, $SE = 0,0150$)}
+    \scriptsize
+    \centering
+    \begin{tabular}{lcccccl}
+      \toprule
+      \textbf{Fonte de Variação} & \textbf{Efeito} & \textbf{IC 95\%} & \textbf{SS} & \textbf{$F_0$} & \textbf{$p$-valor} & \textbf{Decisão ($\alpha=0,05$)} \\
+      \midrule
+      \textbf{A (Estudo Trad.)} & $\mathbf{+0,1309}$ & $[+0,101;\, +0,160]$ & 2,4001 & \textbf{76,01} & $\mathbf{1,4\times 10^{-16}}$ & \textcolor{ufopgreen}{\textbf{Altamente Sig.}} \\
+      \textbf{B (Uso de GenAI)} & $\mathbf{+0,0442}$ & $[+0,015;\, +0,074]$ & 0,2740 & \textbf{8,68} & $\mathbf{0,0034}$ & \textcolor{ufopgreen}{\textbf{Significativo}} \\
+      \textbf{AC (Estudo $\times$ Ans.)} & $\mathbf{-0,0304}$ & $[-0,060;\, -0,001]$ & 0,1290 & \textbf{4,09} & $\mathbf{0,0437}$ & \textcolor{ufopgreen}{\textbf{Significativo}} \\
+      \midrule
+      AB (Estudo $\times$ GenAI) & $+0,0116$ & $[-0,018;\, +0,041]$ & 0,0189 & 0,60 & 0,4389 & Não Significativo \\
+      BC (GenAI $\times$ Ans.) & $+0,0068$ & $[-0,023;\, +0,036]$ & 0,0065 & 0,21 & 0,6504 & Não Significativo \\
+      ABC (Tríplice) & $-0,0029$ & $[-0,032;\, +0,027]$ & 0,0012 & 0,04 & 0,8471 & Não Significativo \\
+      C (Ansiedade) & $+0,0017$ & $[-0,028;\, +0,031]$ & 0,0004 & 0,01 & 0,9116 & Não Significativo \\
+      \bottomrule
+    \end{tabular}
+  \end{block}
+  \vspace{0.2em}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Leitura dos Gráficos Anteriores}
+        \textbf{Pareto:} A ($|t|=8,72$), B ($|t|=2,95$) e AC ($|t|=2,02$) superam o limiar crítico $t_{\text{crit}} = 1,964$.
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Pressupostos ($r=70$)}
+        \textbf{Levene:} $F = 1,0019$, $p = 0,4288$ (homocedasticidade confirmada). Modelo global: $R^2 = 13,97\%$.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 14: DISPERSÃO DAS 70 RÉPLICAS - GRÁFICO (APENAS IMAGEM)
+% ------------------------------------------------------------------------------
+\begin{frame}{8. Desempenho e Dispersão das 70 Réplicas ($N = 560$)}
+  \centering
+  \includegraphics[width=0.92\textwidth, height=0.80\textheight, keepaspectratio]{68_fatorial_r70_dispersao_replicas_8_tratamentos.png}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 15: DISPERSÃO DAS 70 RÉPLICAS - EXPLICAÇÃO
+% ------------------------------------------------------------------------------
+\begin{frame}{8B. Interpretação dos 8 Tratamentos Experimentais}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{block}{Resumo Numérico por Tratamento ($r = 70$)}
+        \scriptsize
+        \centering
+        \begin{tabular}{lcccc}
+          \toprule
+          \textbf{Trat.} & \textbf{Perfil} & \textbf{Média} & \textbf{Mediana} & \textbf{DP ($s_i$)} \\
+          \midrule
+          \textbf{ab} & $A^+ B^+ C^-$ & \textbf{0,3427} & \textbf{0,3475} & 0,1663 \\
+          \textbf{abc} & $A^+ B^+ C^+$ & \textbf{0,3180} & 0,2985 & 0,1916 \\
+          \textbf{a} & $A^+ B^- C^-$ & 0,2908 & 0,2780 & 0,1495 \\
+          ac & $A^+ B^- C^+$ & 0,2582 & 0,2575 & 0,1712 \\
+          bc & $A^- B^+ C^+$ & 0,2087 & 0,2290 & 0,2026 \\
+          b & $A^- B^+ C^-$ & 0,1669 & 0,1545 & 0,2072 \\
+          c & $A^- B^- C^+$ & 0,1663 & 0,1450 & 0,1703 \\
+          \textbf{(1)} & $A^- B^- C^-$ & \textbf{0,1440} & \textbf{0,1390} & 0,1536 \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{exampleblock}{Leitura dos Padrões}
+        \begin{itemize}
+          \item \textbf{Separação clara por A:} Os 4 tratamentos em azul ($A^+$) superam os 4 em vermelho ($A^-$).
+          \item \textbf{Melhor perfil (`ab`):} Estudo alto + GenAI alto + Baixa ansiedade atinge $+0,3427$ ($+0,1987$ acima da base `(1)`).
+          \item \textbf{Efeito da ansiedade em $A^+$:} `ac` cai para $0,2582$ frente a `a` ($0,2908$) e `ab` ($0,3427$), ilustrando a interação \textbf{AC}.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 16: BOOTSTRAP B=5000 - GRÁFICO (APENAS IMAGEM)
+% ------------------------------------------------------------------------------
+\begin{frame}{9. Validação via Bootstrap Não-Paramétrico ($B = 5000$, $r = 70$)}
+  \centering
+  \includegraphics[width=0.92\textwidth, height=0.80\textheight, keepaspectratio]{70_bootstrap_vs_parametrico_ic95.png}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 17: BOOTSTRAP B=5000 - EXPLICAÇÃO
+% ------------------------------------------------------------------------------
+\begin{frame}{9B. Análise da Validação Bootstrap ($B = 5000$)}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \begin{block}{Paramétrico vs. Bootstrap ($B = 5000$)}
+        \scriptsize
+        \centering
+        \begin{tabular}{lcccc}
+          \toprule
+          \textbf{Termo} & \textbf{IC 95\% Boot.} & \textbf{$p_{\text{param}}$} & \textbf{$p_{\text{boot}}$} & \textbf{Viés} \\
+          \midrule
+          \textbf{A} & $[+0,101; +0,162]$ & $<0,001$ & $<0,001$ & $0,0000$ \\
+          \textbf{B} & $[+0,015; +0,074]$ & 0,0034 & \textbf{0,0028} & $-0,0002$ \\
+          \textbf{AC} & $[-0,060; -0,0012]$ & 0,0437 & \textbf{0,0404} & $0,0000$ \\
+          AB & $[-0,018; +0,042]$ & 0,4389 & 0,4420 & $+0,0001$ \\
+          C & $[-0,027; +0,032]$ & 0,9116 & 0,9108 & $+0,0001$ \\
+          BC & $[-0,022; +0,036]$ & 0,6504 & 0,6656 & $-0,0002$ \\
+          ABC & $[-0,032; +0,025]$ & 0,8471 & 0,8416 & $0,0000$ \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{exampleblock}{Achados da Reamostragem}
+        \begin{itemize}
+          \item \textbf{Concordância 7/7 (100\%):} Nenhuma fonte de variação mudou de decisão estatística.
+          \item \textbf{Viés desprezível:} Máximo de $0,0002$, confirmando estimadores não-enviesados.
+          \item \textbf{SE consistente:} $SE_{\text{boot}} \in [0,0146;\, 0,0152]$ vs. $SE_{\text{param}} = 0,0150$.
+          \item \textbf{AC fortalecido:} $p_{\text{boot}} = 0,0404$ (mais distante de $0,05$ que na ANOVA).
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 18: PÓS-HOC TUKEY vs DUNN - GRÁFICO (APENAS IMAGEM)
+% ------------------------------------------------------------------------------
+\begin{frame}{10. Pós-Hoc: Médias, Medianas Bootstrap e Agrupamentos (CLD)}
+  \centering
+  \includegraphics[width=0.92\textwidth, height=0.80\textheight, keepaspectratio]{78_tratamentos_r70_medias_medianas_cld.png}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 19: PÓS-HOC TUKEY vs DUNN - EXPLICAÇÃO
+% ------------------------------------------------------------------------------
+\begin{frame}{10B. ANOVA + Tukey HSD vs. Kruskal-Wallis + Dunn ($r=70$, Bootstrap)}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Testes Globais + Bootstrap ($B=5000$)}
+        \begin{itemize}
+          \item \textbf{ANOVA One-Way:} $F(7, 552) = 12,80$, $p = 2,75\times 10^{-15}$, $\eta^2 = 0,1397$ ($F_{\text{boot}} \in [8,88;\, 20,33]$).
+          \item \textbf{Kruskal-Wallis:} $H(7) = 85,26$, $p = 1,16\times 10^{-15}$, $\varepsilon^2 = 0,1418$ ($H_{\text{boot}} \in [62,23;\, 123,57]$).
+        \end{itemize}
+      \end{block}
+      \begin{exampleblock}{Agrupamentos (CLD)}
+        Bloco superior (`ab`, `abc`, `a`) distingue-se estatisticamente do bloco inferior (`(1)`, `c`, `b`).
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Comparação dos 28 Pares Pós-Hoc}
+        \begin{itemize}
+          \item \textbf{Tukey HSD:} 13/28 pares significativos.
+          \item \textbf{Dunn (Holm) e Bootstrap (Holm):} 14/28 pares significativos.
+          \item \textbf{Concordância Tukey vs. Dunn:} \textbf{96,43\% (27 de 28 pares)}.
+          \item \textbf{Única divergência (`ac - ab`):} Dunn significativo ($p_{\text{Holm}}=0,0373$) por usar postos (imune ao outlier negativo em `ab`), enquanto Tukey ficou em $p=0,0933$.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 20: ALOCAÇÃO DA VARIAÇÃO SST - GRÁFICO (APENAS IMAGEM)
+% ------------------------------------------------------------------------------
+\begin{frame}{11. Alocação da Variação ($SST$) e Erro Experimental ($SSE$)}
+  \centering
+  \includegraphics[width=0.92\textwidth, height=0.80\textheight, keepaspectratio]{79_alocacao_variacao_sst_r70_barras.png}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 21: ALOCAÇÃO DA VARIAÇÃO SST - EXPLICAÇÃO
+% ------------------------------------------------------------------------------
+\begin{frame}{11B. Investigação do Erro Experimental ($SSE = 86,03\%$)}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Partição de $SST = 20,2587$ ($r=70$, Boot.)}
+        \scriptsize
+        \centering
+        \begin{tabular}{lcc}
+          \toprule
+          \textbf{Fonte} & \textbf{Param. \%} & \textbf{Boot. IC 95\%} \\
+          \midrule
+          \textbf{A (Estudo)} & \textbf{11,85\%} & $[7,47;\, 17,11]\%$ \\
+          \textbf{B (GenAI)} & \textbf{1,35\%} & $[0,15;\, 3,92]\%$ \\
+          \textbf{AC} & \textbf{0,64\%} & $[0,01;\, 2,46]\%$ \\
+          AB+C+BC+ABC & 0,13\% & $[0,00;\, 1,15]\%$ \\
+          \midrule
+          \textbf{Modelo ($R^2$)} & \textbf{13,97\%} & $[10,12;\, 20,50]\%$ \\
+          \textbf{Erro ($SSE$)} & \textbf{86,03\%} & $[79,50;\, 89,88]\%$ \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Por que $SSE = 86,03\%$ e Por que Não Invalida?}
+        \begin{itemize}
+          \item \textbf{~69,7\%} é variabilidade humana intrínseca (mesmo com 12 covariáveis, $R^2_{\max} \approx 30\%$).
+          \item \textbf{~12,3\%} vem de covariáveis fora do $2^3$ (`Skill\_Retention`, `Pre\_GPA`, `AI\_Dependency`).
+          \item \textbf{~4,0\%} decorre da dicotomização na mediana.
+          \item \textbf{Não é problema:} Levene $p=0,429$ e $r=70$ reduziu $SE$ para $0,0150$.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 22: ANCOVA vs RSM - GRÁFICO (APENAS IMAGEM)
+% ------------------------------------------------------------------------------
+\begin{frame}{12. Reavaliação Metodológica: Fatorial $2^3$ vs. ANCOVA vs. RSM}
+  \centering
+  \includegraphics[width=0.92\textwidth, height=0.80\textheight, keepaspectratio]{81_comparativo_r2_mse_fatorial_ancova_rsm.png}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 23: ANCOVA - EXPLICAÇÃO
+% ------------------------------------------------------------------------------
+\begin{frame}{12B. ANCOVA: Redução do Erro e Fortalecimento dos Efeitos}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Ganho de Ajuste ($N = 560$)}
+        \scriptsize\setlength{\tabcolsep}{3pt}
+        \centering
+        \begin{tabular}{lccc}
+          \toprule
+          \textbf{Modelo} & \textbf{$R^2$} & \textbf{$SSE$ \%} & \textbf{$MS_{\text{erro}}$} \\
+          \midrule
+          1. Fatorial $2^3$ & 13,97\% & 86,03\% & 0,031574 \\
+          2. ANCOVA-1 (`+Pre\_GPA`) & 15,47\% & 84,53\% & 0,031081 \\
+          \textbf{3. ANCOVA-2 (+4 Cov.)} & \textbf{23,77\%} & \textbf{76,23\%} & \textbf{0,028179} \\
+          5. RSM Quadrática & 19,50\% & 80,50\% & 0,029651 \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Impacto nos Efeitos Fatoriais (ANCOVA-2)}
+        \begin{itemize}
+          \item Controlando `Pre\_GPA`, `Skill\_Retention`, `Tool\_Diversity` e `AI\_Dependency`, o $SSE$ cai quase \textbf{10 p.p.} ($86,0\% \to 76,2\%$).
+          \item \textbf{Fator A:} $+0,1097$ ($p < 10^{-12}$).
+          \item \textbf{Fator B (GenAI):} Sobe de $+0,0442$ para $\mathbf{+0,0606}$ ($\mathbf{p = 0,0002}$).
+          \item \textbf{Interação AC:} Fortalece para $\mathbf{-0,0327}$ ($\mathbf{p = 0,0215}$).
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 24: RSM CONTORNO - GRÁFICO (APENAS IMAGEM)
+% ------------------------------------------------------------------------------
+\begin{frame}{13. Superfície de Resposta Quadrática (RSM): Estudo vs. GenAI}
+  \centering
+  \includegraphics[width=0.92\textwidth, height=0.80\textheight, keepaspectratio]{83_rsm_superficie_contorno_estudo_vs_genai.png}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 25: RSM CONTORNO - EXPLICAÇÃO
+% ------------------------------------------------------------------------------
+\begin{frame}{13B. Descobertas Não-Lineares da RSM (2ª Ordem)}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{block}{Termos Significativos da RSM ($R^2 = 19,50\%$)}
+        \scriptsize\setlength{\tabcolsep}{2.5pt}
+        \centering
+        \begin{tabular}{lccl}
+          \toprule
+          \textbf{Termo} & \textbf{$\beta$} & \textbf{$p$-valor} & \textbf{Significado} \\
+          \midrule
+          $x_A$ (Estudo) & $+0,0152$ & $<0,0001$ & Ganho linear por hora \\
+          $x_B$ (GenAI) & $+0,0040$ & $0,0006$ & Ganho linear por hora \\
+          \textbf{$x_B^2$ (GenAI$^2$)} & $\mathbf{-0,00021}$ & \textbf{0,0025} & \textbf{Saturação / retornos decresc.} \\
+          \textbf{$x_A \cdot x_B$} & $\mathbf{+0,00049}$ & \textbf{0,0063} & \textbf{Sinergia contínua positiva} \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{exampleblock}{O que a RSM Revelou Além do $2^3$}
+        \begin{itemize}
+          \item \textbf{Saturação em GenAI ($x_B^2 < 0$):} Uso moderado ajuda, mas excesso de horas gera retorno decrescente.
+          \item \textbf{Sinergia contínua ($x_A \cdot x_B > 0$):} Oculta na dicotomização, aparece quando se preserva a escala contínua.
+          \item \textbf{Ótimo ($P_5$--$P_{95}$):} Estudo $= 19,52\text{ h}$, GenAI $= 29,42\text{ h}$, Ansiedade $= 3,51 \implies \Delta\text{GPA} = \mathbf{+0,4803}$.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 26: DISCUSSÃO E AVALIAÇÃO DA HIPÓTESE GERAL
+% ------------------------------------------------------------------------------
+\begin{frame}{14. Discussão e Avaliação da Hipótese Geral}
+  \begin{block}{Confronto Direto: Hipótese Geral vs. Evidências ($r=70$, Bootstrap, ANCOVA e RSM)}
+    \scriptsize
+    \centering
+    \begin{tabular}{lll}
+      \toprule
+      \textbf{Proposição} & \textbf{Veredito} & \textbf{Evidência Empírica Consolidada} \\
+      \midrule
+      Estudo tradicional eleva $\Delta\text{GPA}$ & \textcolor{ufopgreen}{\textbf{Confirmado}} & $+0,1309$ ($p = 1,4\times 10^{-16}$); 84,8\% da variância explicada \\
+      Uso de GenAI eleva $\Delta\text{GPA}$ & \textcolor{ufopgreen}{\textbf{Confirmado (modesto)}} & $+0,0442$ ($p = 0,0034$); saturável ($x_B^2 < 0$, $p = 0,0025$) \\
+      Ansiedade elevada reduz $\Delta\text{GPA}$ & \textcolor{ufopgreen}{\textbf{Condicional (AC)}} & Efeito isolado nulo; atua via interação AC ($-0,0304$, $p = 0,0404$) \\
+      Sinergia Estudo $\times$ GenAI & \textcolor{ufopgreen}{\textbf{Confirmado na RSM}} & Nula no corte binário, mas real na escala contínua ($p = 0,0063$) \\
+      \bottomrule
+    \end{tabular}
+  \end{block}
+  \vspace{0.3em}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Implicação Pedagógica}
+        A GenAI \textbf{não substitui} o estudo tradicional (efeito $\approx 3\times$ menor e com retornos decrescentes), mas o potencializa quando há base de estudo sólida.
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Limitações}
+        Dados observacionais transversais; ~70\% da variância advém de fatores individuais não medidos no dataset.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 27: CONCLUSÕES E TRABALHOS FUTUROS
+% ------------------------------------------------------------------------------
+\begin{frame}{15. Conclusões e Trabalhos Futuros}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Síntese dos Principais Achados}
+        \begin{enumerate}
+          \item \textbf{Poder Experimental:} Ampliar $r=10 \to 70$ eliminou falsos sinais de interação e revelou efeitos reais modestos (B e AC).
+          \item \textbf{Robustez Multi-Método:} Fatorial $2^3$, Bootstrap ($B=5000$), Tukey HSD, Dunn e ANCOVA convergiram para as mesmas conclusões.
+          \item \textbf{Valor do Erro ($SSE = 86\%$):} Justificado pela heterogeneidade humana e dicotomização; compensado por $r=70$ e reduzido via ANCOVA/RSM.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Trabalhos Futuros}
+        \begin{itemize}
+          \item \textbf{Delineamento Longitudinal / RCT:} Aleatorizar intervenções pedagógicas reais de estudo guiado + GenAI.
+          \item \textbf{Modelos Hierárquicos (Multinível):} Incorporar subáreas STEM (Engenharias vs. Computação) e políticas institucionais como efeitos aleatórios.
+          \item \textbf{Otimização Multiobjetivo:} Maximizar $\Delta\text{GPA}$ e \textit{Skill Retention} minimizando \textit{AI Dependency}.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.6em}
+  \centering
+  \textbf{\color{ufopnavy}Obrigado! Perguntas e Discussão.}
+\end{frame}
+
+\end{document}
