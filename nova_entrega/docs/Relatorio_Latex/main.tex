@@ -142,16 +142,16 @@ Utilizou-se a base pública \textit{Impact of AI on Students} (\texttt{ai\_stude
 \caption{Dicionário operacional das variáveis utilizadas no experimento e nas extensões.}
 \label{tab:dicionario}
 {\small
-\begin{tabular}{p{0.22\textwidth}p{0.28\textwidth}p{0.42\textwidth}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}@{}}
 \toprule
 \textbf{Papel} & \textbf{Variável no Dataset} & \textbf{Definição / Codificação} \\
 \midrule
-Unidade Experimental & \texttt{Student\_ID} & Estudante individual STEM Junior ($N_{\text{pop}} = 3.279$). \\
-Resposta ($Y$) & \texttt{GPA\_Delta} & $\text{Post\_Semester\_GPA} - \text{Pre\_Semester\_GPA}$. \\
-Fator $A$ & \texttt{Traditional\_Study\_Hours} & $(-1) < 10,91\text{ h/sem}$; $(+1) \ge 10,91\text{ h/sem}$. \\
-Fator $B$ & \texttt{Weekly\_GenAI\_Hours} & $(-1) < 7,46\text{ h/sem}$; $(+1) \ge 7,46\text{ h/sem}$. \\
-Fator $C$ & \texttt{Anxiety\_Level\_During\_Exams} & $(-1) < 4,0$; $(+1) \ge 4,0$. \\
-Covariáveis (ANCOVA) & \texttt{Pre\_Semester\_GPA}, \texttt{Skill\_Retention\_Score}, \texttt{Tool\_Diversity}, \texttt{Perceived\_AI\_Dependency} & Variáveis de controle pré-semestre e perfil de retenção/dependência tecnológica centradas na média. \\
+Unidade Experimental & {\footnotesize\texttt{Student\_ID}} & Estudante individual STEM Junior ($N_{\text{pop}} = 3.279$). \\
+Resposta ($Y$) & {\footnotesize\texttt{GPA\_Delta}} & $\text{Post\_Semester\_GPA} -$\newline $\text{Pre\_Semester\_GPA}$. \\
+Fator $A$ & {\footnotesize\texttt{Traditional\_Study\_Hours}} & $(-1) < 10,91\text{ h/sem}$; $(+1) \ge 10,91\text{ h/sem}$. \\
+Fator $B$ & {\footnotesize\texttt{Weekly\_GenAI\_Hours}} & $(-1) < 7,46\text{ h/sem}$; $(+1) \ge 7,46\text{ h/sem}$. \\
+Fator $C$ & {\footnotesize\texttt{Anxiety\_Level\_During\_Exams}} & $(-1) < 4,0$; $(+1) \ge 4,0$. \\
+Covariáveis (ANCOVA) & {\footnotesize\texttt{Pre\_Semester\_GPA}, \texttt{Skill\_Retention\_Score}, \texttt{Tool\_Diversity}, \texttt{Perceived\_AI\_Dependency}} & Variáveis de controle pré-semestre e perfil de retenção/dependência tecnológica centradas na média. \\
 \bottomrule
 \end{tabular}
 }
@@ -164,11 +164,13 @@ Todo o processamento estatístico e a geração gráfica foram implementados em 
 O experimento adotou um \textbf{Projeto Fatorial Completo $2^3 \times r$} na ordem padrão de Yates, conforme formalizado no material de projetos fatoriais da disciplina \cite{ferreira2026pcc170_aula7,ferreira2026pcc170_aula2}. Para avaliar o impacto do poder estatístico sobre a detecção de efeitos reais versus ruído amostral \cite{ferreira2026pcc170_aula6}, conduziram-se quatro rodadas independentes com amostragem aleatória estratificada por célula (\texttt{random\_state=123}): $r = 10$ ($N=80$), $r = 30$ ($N=240$), $r = 50$ ($N=400$) e $r = 70$ ($N=560$). Adicionalmente, executou-se uma verificação de estabilidade multi-semente com $10$ sementes aleatórias distintas (\texttt{123, 456, 789, 101, 202, 303, 404, 505, 606, 707}) para $r = 70$.
 
 Pelo método dos contrastes ortogonais de Yates e alocação da variação \cite{ferreira2026pcc170_aula7}, com matriz de sinais $X_{8 \times 8}$, os efeitos, somas de quadrados e erros padrão para $r = 70$ são obtidos por:
+{\footnotesize
 \[
 \text{Efeito}_j = \frac{\text{Contraste}_j}{4r} = \frac{\text{Contraste}_j}{280}, \quad
 SS_j = \frac{\text{Contraste}_j^2}{8r} = \frac{\text{Contraste}_j^2}{560}, \quad
 SE_{\text{efeito}} = \sqrt{\frac{MS_{\text{erro}}}{2r}}.
 \]
+}
 
 \subsection{Protocolo de Validação, Pós-Hoc e Extensões}
 

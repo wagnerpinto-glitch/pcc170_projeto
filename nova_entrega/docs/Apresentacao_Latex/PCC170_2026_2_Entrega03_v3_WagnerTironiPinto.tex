@@ -64,7 +64,7 @@
 \graphicspath{{../../figures/}}
 
 \title[Projeto Fatorial $2^3r$ no Rendimento Acadêmico]{Efeitos do Estudo Tradicional, Uso de GenAI e Ansiedade no Rendimento Acadêmico ($\Delta\text{GPA}$)}
-\subtitle{Entrega Final (v3) --- Apresentação Orientada a Gráficos ($2^3 \times r$, Bootstrap, Pós-Hoc, ANCOVA e RSM)}
+\subtitle{Entrega Final --- Apresentação Orientada a Gráficos ($2^3 \times r$, Bootstrap, Pós-Hoc, ANCOVA e RSM)}
 \author{Wagner Tironi Pinto}
 \institute[PPGCC / UFOP]{
   Programa de Pós-Graduação em Ciência da Computação (PPGCC)\\
@@ -93,7 +93,7 @@
       \begin{block}{Problema e População-Alvo}
         \begin{itemize}
           \item Uso crescente de GenAI no ensino superior em STEM.
-          \item \textbf{Questão:} GenAI complementa ou substitui o estudo tradicional? E qual o papel da ansiedade?
+          \item \textbf{Questão:} O uso de GenAI complementa ou substitui o estudo tradicional? E qual o papel da ansiedade?
           \item \textbf{Coorte:} Estudantes \textbf{STEM Junior} ($N_{\text{pop}} = 3.279$).
         \end{itemize}
       \end{block}
@@ -106,7 +106,7 @@
   \end{columns}
   \vspace{0.3em}
   \begin{block}{Objetivo}
-    Quantificar efeitos principais e interações sobre $\Delta\text{GPA}$ via Projeto Fatorial $2^3 \times r$ (Ferreira, 2026 -- PCC170, Aulas 1--7), validado por Bootstrap ($B=5000$), Tukey/Dunn, ANCOVA e RSM.
+    Quantificar os efeitos principais e as interações sobre $\Delta\text{GPA}$ via Projeto Fatorial $2^3 \times r$, validado por Bootstrap ($B=5000$), Tukey/Dunn, ANCOVA e RSM.
   \end{block}
 \end{frame}
 
@@ -349,12 +349,12 @@
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
       \begin{exampleblock}{Síntese Prática}
-        \scriptsize GenAI não substitui o estudo tradicional (efeito $\approx 3\times$ menor e saturável), mas potencializa o ganho quando há base sólida.
+        \scriptsize O uso de GenAI não substitui o estudo tradicional (efeito $\approx 3\times$ menor e saturável), mas potencializa o ganho quando há base sólida.
       \end{exampleblock}
     \end{column}
     \begin{column}{0.48\textwidth}
       \begin{alertblock}{Limitações do Estudo}
-        \scriptsize Dados observacionais transversais (sem intervenção clínica aleatorizada); ~70\% da variância advém de fatores individuais não observados.
+        \scriptsize Dados observacionais transversais (sem intervenção clínica aleatorizada); ~70\% da variância é originada de fatores individuais não observados.
       \end{alertblock}
     \end{column}
   \end{columns}
@@ -370,7 +370,7 @@
         \begin{enumerate}
           \item \textbf{Estudo Tradicional (A)} é o pilar dominante e universal ($10/10$ sementes).
           \item \textbf{GenAI (B)} gera ganho real modesto e com saturação ($x_B^2 < 0$).
-          \item \textbf{Robustez:} Fatorial, Bootstrap, Tukey, Dunn e ANCOVA convergem.
+          %\item \textbf{Robustez:} Fatorial, Bootstrap, Tukey, Dunn e ANCOVA convergem.
         \end{enumerate}
       \end{block}
     \end{column}

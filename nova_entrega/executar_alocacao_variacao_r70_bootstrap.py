@@ -172,14 +172,9 @@ ax.barh(y_idx - 0.16, df_p79['Alocacao_Boot_Media_Pct'], height=0.32, color='#ff
         ],
         capsize=4, label='Bootstrap ($B=5000$) Média + IC 95%')
 
-for i, row in df_p79.iterrows():
-    ax.text(max(row['Alocacao_SST_Param_Pct'], row['Alocacao_Boot_IC95_Hi_Pct']) + 1.2, i,
-            f"Param: {row['Alocacao_SST_Param_Pct']:.2f}% | Boot: {row['Alocacao_Boot_Media_Pct']:.2f}% [{row['Alocacao_Boot_IC95_Lo_Pct']:.1f}–{row['Alocacao_Boot_IC95_Hi_Pct']:.1f}%]",
-            va='center', fontsize=8.5, weight='bold')
-
 ax.set_yticks(y_idx)
 ax.set_yticklabels(df_p79['Fonte_de_Variacao'], fontsize=10)
-ax.set_xlim(0, 122)
+ax.set_xlim(0, 100)
 ax.set_xlabel('Alocação da Variação Total (% de $SST$)', fontsize=11)
 ax.set_title('79. Alocação da Variação ($SST$) e Erro Experimental ($SSE$) — $r = 70$ com Bootstrap ($B = 5000$)',
              fontsize=12.5, weight='bold', pad=15)

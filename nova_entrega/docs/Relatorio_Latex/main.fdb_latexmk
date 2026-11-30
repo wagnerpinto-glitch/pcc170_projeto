@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1795999683.00719 "main.aux" "main.bbl" "main" 1795999691.05174 0
+["bibtex main"] 1796035616.41498 "main.aux" "main.bbl" "main" 1796035624.7549 0
   "./refs.bib" 1795996364.47585 14234 6600691007fe6b5ed96007607a3d1f0d ""
   "/usr/share/texlive/texmf-dist/bibtex/bst/base/plain.bst" 1292289607 20613 bd3fbfa9f64872b81ac57a0dd2ed855f ""
-  "main.aux" 1795999690.79 14727 41eec41848e5fd0fe83b59e67dd2f458 "pdflatex"
+  "main.aux" 1796035624.49332 14727 87945821a33585fd74163b4cb40f3abc "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1795999683.08744 "/home/wagner/pcc170/nova_entrega/docs/Relatorio_Latex/main.tex" "main.pdf" "main" 1795999691.05192 0
+["pdflatex"] 1796035616.49395 "/home/wagner/pcc170/nova_entrega/docs/Relatorio_Latex/main.tex" "main.pdf" "main" 1796035624.75508 0
   "/etc/texmf/web2c/texmf.cnf" 1794146382.12165 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/home/wagner/pcc170/nova_entrega/docs/Relatorio_Latex/main.tex" 1795999674.59224 38150 8be593b3b0016658fd28b8ff28982f56 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -234,20 +234,20 @@
   "figuras/70_bootstrap_vs_parametrico_ic95.png" 1795999493.98932 210482 ee5ac9dde4d0ec1b06ba5198d9eb0d69 ""
   "figuras/71_bootstrap_distribuicoes_7_efeitos.png" 1795998515.3577 807100 7eff0938a8452044e7347088484889eb ""
   "figuras/75_anova_tukey_hsd_28_pares.png" 1795999494.53224 231818 21a5aece25039ce2b0620a05200156ea ""
-  "figuras/78_tratamentos_r70_medias_medianas_cld.png" 1795999494.97382 208683 0f9485f9fc32fecb28d93c3a458aaddd ""
-  "figuras/79_alocacao_variacao_sst_r70_barras.png" 1795999495.52523 302448 a5556abae4a71527d45af77df7d2f0bf ""
+  "figuras/78_tratamentos_r70_medias_medianas_cld.png" 1796035607.58699 241096 57bb967426fe708488ee1b653816554e ""
+  "figuras/79_alocacao_variacao_sst_r70_barras.png" 1796035608.45597 401707 0d63022ba212bd93fa0a6fcc11419c65 ""
   "figuras/80_alocacao_variacao_bootstrap_sse_vs_modelo.png" 1795999496.67103 280902 8fd71a57f390741dfb077b832b657f8f ""
-  "figuras/81_comparativo_r2_mse_fatorial_ancova_rsm.png" 1795999497.12552 280209 dc92527815218c4651be95c1817ca32f ""
-  "figuras/83_rsm_superficie_contorno_estudo_vs_genai.png" 1795999497.65689 422738 ec23fb83ae490a41d7921440d3e818d8 ""
+  "figuras/81_comparativo_r2_mse_fatorial_ancova_rsm.png" 1796035609.23562 332266 5f099dac2b9af4f4435b78122a3978b2 ""
+  "figuras/83_rsm_superficie_contorno_estudo_vs_genai.png" 1796035609.91324 422727 85a9faf4ebdaffdd71d7d6d62761ae11 ""
   "figuras/84_rsm_curva_marginal_estudo.png" 1795999497.98983 202150 71828afb99581db04b7b65b24c496267 ""
   "figuras/85_fatorial_r70_interacao_a_vs_c.png" 1795999493.18948 186546 d476a4c1336d0307389a8533656d5804 ""
-  "main.aux" 1795999690.79 14727 41eec41848e5fd0fe83b59e67dd2f458 "pdflatex"
-  "main.bbl" 1795999683.08011 2345 a7c269ac8c494185f8da80e2df76b6ad "bibtex main"
-  "main.lof" 1795999690.79273 3244 9b392d55039964f3813f910b9bfc74c1 "pdflatex"
-  "main.lot" 1795999690.79273 1351 35341e74593a0a9b7a60c10ea8f44f77 "pdflatex"
-  "main.out" 1795999690.791 6103 f8807fc80365b876a5ee438179b555a0 "pdflatex"
+  "main.aux" 1796035624.49332 14727 87945821a33585fd74163b4cb40f3abc "pdflatex"
+  "main.bbl" 1796035616.48605 2345 a7c269ac8c494185f8da80e2df76b6ad "bibtex main"
+  "main.lof" 1796035624.49563 3244 f8d16fc778618fc48a4194e0f11c1742 "pdflatex"
+  "main.lot" 1796035624.49563 1351 35341e74593a0a9b7a60c10ea8f44f77 "pdflatex"
+  "main.out" 1796035624.49532 6103 f8807fc80365b876a5ee438179b555a0 "pdflatex"
   "main.tex" 1795999674.59224 38150 8be593b3b0016658fd28b8ff28982f56 ""
-  "main.toc" 1795999690.79273 2512 fc9b011855eb9e77a26eb4f834c1ac5b "pdflatex"
+  "main.toc" 1796035624.49563 2512 ee94c3dde7021153978a1f810eec638b "pdflatex"
   "setup.tex" 1795379511.29928 2749 d5921fffc85b78dfe5ff1bb8369d8aef ""
   (generated)
   "main.aux"

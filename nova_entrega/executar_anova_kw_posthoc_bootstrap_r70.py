@@ -437,7 +437,7 @@ plt.savefig(os.path.join(IMG_DIR, '77_comparativo_tukey_vs_dunn_vs_bootstrap_28_
 plt.close(fig)
 print("Gerado: 77_comparativo_tukey_vs_dunn_vs_bootstrap_28_pares.png")
 
-# GRÁFICO 78: Médias e Medianas com IC 95% Bootstrap + Letras CLD (Tukey / Dunn)
+# GRÁFICO 78: Médias e Medianas com IC 95% Bootstrap
 df_t_ord = df_treat_sum.sort_values('Media', ascending=True).reset_index(drop=True)
 fig, ax = plt.subplots(figsize=(10.5, 6))
 y_t = np.arange(len(df_t_ord))
@@ -455,16 +455,11 @@ ax.errorbar(
     label='Mediana + IC 95% Bootstrap ($B=5000$)'
 )
 
-for idx, row in df_t_ord.iterrows():
-    x_txt = max(row['Media_Boot_IC95_Hi'], row['Mediana_Boot_IC95_Hi']) + 0.008
-    ax.text(x_txt, idx, f"Tukey: [{row['CLD_Tukey']}] | Dunn: [{row['CLD_Dunn_Holm']}]",
-            va='center', fontsize=8.5, weight='bold', color='#333333')
-
 ax.set_yticks(y_t)
 ax.set_yticklabels(df_t_ord['Tratamento'], fontsize=10.5, weight='bold')
-ax.set_xlim(0.05, df_t_ord['Media_Boot_IC95_Hi'].max() + 0.14)
+ax.set_xlim(0.05, max(df_t_ord['Media_Boot_IC95_Hi'].max(), df_t_ord['Mediana_Boot_IC95_Hi'].max()) + 0.02)
 ax.set_xlabel('$\\Delta$GPA Estimado com IC 95% Bootstrap ($B = 5000$)', fontsize=11)
-ax.set_title('78. Médias, Medianas Bootstrap e Agrupamentos Pós-Hoc (CLD) — $r = 70$',
+ax.set_title('78. Médias e Medianas com IC 95% Bootstrap — $r = 70$',
              fontsize=12.5, weight='bold', pad=15)
 ax.legend(title='Estimadores ($B=5000$)', bbox_to_anchor=(1.03, 1), loc='upper left', frameon=True)
 plt.savefig(os.path.join(IMG_DIR, '78_tratamentos_r70_medias_medianas_cld.png'), dpi=300, bbox_inches='tight')

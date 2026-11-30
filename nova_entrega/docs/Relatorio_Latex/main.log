@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.8)  29 NOV 2026 21:48
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.8)  30 NOV 2026 07:46
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -940,11 +940,11 @@ File: figuras/75_anova_tukey_hsd_28_pares.png Graphic file (type png)
 <use figuras/75_anova_tukey_hsd_28_pares.png>
 Package pdftex.def Info: figuras/75_anova_tukey_hsd_28_pares.png  used on input line 360.
 (pdftex.def)             Requested size: 375.57846pt x 355.50403pt.
-<figuras/78_tratamentos_r70_medias_medianas_cld.png, id=389, 615.2586pt x 409.2891pt>
+<figuras/78_tratamentos_r70_medias_medianas_cld.png, id=389, 625.6173pt x 584.9052pt>
 File: figuras/78_tratamentos_r70_medias_medianas_cld.png Graphic file (type png)
 <use figuras/78_tratamentos_r70_medias_medianas_cld.png>
 Package pdftex.def Info: figuras/78_tratamentos_r70_medias_medianas_cld.png  used on input line 367.
-(pdftex.def)             Requested size: 375.57846pt x 249.84709pt.
+(pdftex.def)             Requested size: 375.57846pt x 351.14217pt.
  [13 <./figuras/75_anova_tukey_hsd_28_pares.png>]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
@@ -962,12 +962,12 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 372.
 
-<figuras/79_alocacao_variacao_sst_r70_barras.png, id=398, 831.3459pt x 434.5836pt>
+[14 <./figuras/78_tratamentos_r70_medias_medianas_cld.png>]
+<figuras/79_alocacao_variacao_sst_r70_barras.png, id=403, 790.8747pt x 607.5498pt>
 File: figuras/79_alocacao_variacao_sst_r70_barras.png Graphic file (type png)
 <use figuras/79_alocacao_variacao_sst_r70_barras.png>
 Package pdftex.def Info: figuras/79_alocacao_variacao_sst_r70_barras.png  used on input line 404.
-(pdftex.def)             Requested size: 375.57846pt x 196.33003pt.
-[14 <./figuras/78_tratamentos_r70_medias_medianas_cld.png>]
+(pdftex.def)             Requested size: 375.57846pt x 288.52426pt.
 <figuras/80_alocacao_variacao_bootstrap_sse_vs_modelo.png, id=404, 626.5809pt x 408.0846pt>
 File: figuras/80_alocacao_variacao_bootstrap_sse_vs_modelo.png Graphic file (type png)
 <use figuras/80_alocacao_variacao_bootstrap_sse_vs_modelo.png>
@@ -979,18 +979,18 @@ File: figuras/81_comparativo_r2_mse_fatorial_ancova_rsm.png Graphic file (type p
 <use figuras/81_comparativo_r2_mse_fatorial_ancova_rsm.png>
 Package pdftex.def Info: figuras/81_comparativo_r2_mse_fatorial_ancova_rsm.png  used on input line 445.
 (pdftex.def)             Requested size: 375.57846pt x 206.88953pt.
-<figuras/83_rsm_superficie_contorno_estudo_vs_genai.png, id=417, 578.16pt x 475.5366pt>
+ [16 <./figuras/81_comparativo_r2_mse_fatorial_ancova_rsm.png>]
+<figuras/83_rsm_superficie_contorno_estudo_vs_genai.png, id=424, 578.16pt x 475.5366pt>
 File: figuras/83_rsm_superficie_contorno_estudo_vs_genai.png Graphic file (type png)
 <use figuras/83_rsm_superficie_contorno_estudo_vs_genai.png>
 Package pdftex.def Info: figuras/83_rsm_superficie_contorno_estudo_vs_genai.png  used on input line 465.
 (pdftex.def)             Requested size: 375.57846pt x 308.91371pt.
- [16 <./figuras/81_comparativo_r2_mse_fatorial_ancova_rsm.png>]
 <figuras/84_rsm_curva_marginal_estudo.png, id=425, 591.1686pt x 399.1713pt>
 File: figuras/84_rsm_curva_marginal_estudo.png Graphic file (type png)
 <use figuras/84_rsm_curva_marginal_estudo.png>
 Package pdftex.def Info: figuras/84_rsm_curva_marginal_estudo.png  used on input line 472.
 (pdftex.def)             Requested size: 375.57846pt x 253.59886pt.
- [17 <./figuras/83_rsm_superficie_contorno_estudo_vs_genai.png> <./figuras/84_rsm_curva_marginal_estudo.png>] [18] (./main.bbl) [19
+ [17 <./figuras/83_rsm_superficie_contorno_estudo_vs_genai.png>] [18 <./figuras/84_rsm_curva_marginal_estudo.png>] [19] (./main.bbl) [20
 
 ] (./main.aux)
  ***********
@@ -1001,18 +1001,18 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: F8807FC80365B876A5EE438179B555A0;6103.
  ) 
 Here is how much of TeX's memory you used:
- 24438 strings out of 474222
- 455184 string characters out of 5748733
+ 24439 strings out of 474222
+ 455191 string characters out of 5748733
  1946975 words of memory out of 5000000
  46168 multiletter control sequences out of 15000+600000
  687125 words of font info for 106 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  88i,15n,96p,2362b,593s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx6.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx8.pfb></usr/share/texmf/fonts/type1/public/lm/lmbxi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmex10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi12.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr12.pfb></usr/share/texmf/fonts/type1/public/lm/lmr17.pfb></usr/share/texmf/fonts/type1/public/lm/lmr6.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmri12.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy6.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/public/lm/lmtk10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt12.pfb>
-Output written on main.pdf (23 pages, 4491569 bytes).
+Output written on main.pdf (24 pages, 4634733 bytes).
 PDF statistics:
- 580 PDF objects out of 1000 (max. 8388607)
- 463 compressed objects within 5 object streams
- 97 named destinations out of 1000 (max. 500000)
+ 584 PDF objects out of 1000 (max. 8388607)
+ 466 compressed objects within 5 object streams
+ 98 named destinations out of 1000 (max. 500000)
  295 words of extra memory for PDF output out of 10000 (max. 10000000)
 

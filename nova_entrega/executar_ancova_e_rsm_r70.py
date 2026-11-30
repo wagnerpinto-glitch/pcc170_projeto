@@ -24,7 +24,9 @@ import statsmodels.formula.api as smf
 from scipy.optimize import minimize
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
+import matplotlib.patheffects as patheffects
 import seaborn as sns
+from layout_figuras_r70 import rotulos_barras_ajustados, margem_ponto, afastar_rotulos_contorno
 
 os.environ['MPLCONFIGDIR'] = '/tmp/mplconfig'
 os.makedirs('/tmp/mplconfig', exist_ok=True)
@@ -222,18 +224,16 @@ with open(os.path.join(OUTPUT_DIR, 'ancova_e_rsm_r70_resultados.json'), 'w', enc
 # GRÁFICO 81: R² vs Erro Experimental (SSE %) entre os 5 Modelos
 fig, ax = plt.subplots(figsize=(10.5, 5.8))
 y_m = np.arange(len(df_models))[::-1]
-ax.barh(y_m, df_models['R2_Pct'], color='#2171b5', edgecolor='black', height=0.55, label='Variância Explicada ($R^2$ %)')
-ax.barh(y_m, df_models['SSE_Pct'], left=df_models['R2_Pct'], color='#fcbba1', edgecolor='black', height=0.55, label='Erro Experimental ($SSE$ %)')
-
-for idx, row in df_models.iterrows():
-    yi = len(df_models) - 1 - idx
-    ax.text(row['R2_Pct'] / 2, yi, f"{row['R2_Pct']:.1f}%", va='center', ha='center', color='white', weight='bold', fontsize=9)
-    ax.text(row['R2_Pct'] + row['SSE_Pct'] / 2, yi, f"SSE: {row['SSE_Pct']:.1f}% ($MS_{{erro}}={row['MS_Erro']:.4f}$)",
-            va='center', ha='center', color='#67000d', weight='bold', fontsize=8.8)
+barras_r2 = ax.barh(y_m, df_models['R2_Pct'], color='#2171b5', edgecolor='black', height=0.55, label='Variância Explicada ($R^2$ %)')
+barras_sse = ax.barh(y_m, df_models['SSE_Pct'], left=df_models['R2_Pct'], color='#fcbba1', edgecolor='black', height=0.55, label='Erro Experimental ($SSE$ %)')
 
 ax.set_yticks(y_m)
 ax.set_yticklabels(df_models['Modelo'], fontsize=10)
 ax.set_xlim(0, 100)
+rotulos_barras_ajustados(ax, barras_r2, [f"{v:.1f}%" for v in df_models['R2_Pct']], 'white')
+rotulos_barras_ajustados(ax, barras_sse,
+                         [f"SSE: {r['SSE_Pct']:.1f}% ($MS_{{erro}}={r['MS_Erro']:.4f}$)" for _, r in df_models.iterrows()],
+                         '#67000d')
 ax.set_xlabel('Percentual da Variação Total (% de $SST$)', fontsize=11)
 ax.set_title('81. Redução do Erro Experimental ($SSE$): Fatorial $2^3$ vs. ANCOVA vs. RSM ($r = 70$)',
              fontsize=12.5, weight='bold', pad=15)
@@ -279,14 +279,19 @@ for i in range(SS_g.shape[0]):
         Z_pred[i, j] = pred_rsm([SS_g[i, j] - mean_study, GG_g[i, j] - mean_genai, xc_med])
 
 fig, ax = plt.subplots(figsize=(9.5, 6.8))
-cf = ax.contourf(SS_g, GG_g, Z_pred, levels=16, cmap='YlGnBu')
+levels = np.linspace(Z_pred.min(), Z_pred.max(), 13)
+cf = ax.contourf(SS_g, GG_g, Z_pred, levels=levels, cmap='viridis_r')
 cs = ax.contour(SS_g, GG_g, Z_pred, levels=10, colors='black', linewidths=0.7, alpha=0.6)
-ax.clabel(cs, inline=True, fontsize=8, fmt='%.3f')
-cbar = plt.colorbar(cf, ax=ax)
+rotulos_contorno = ax.clabel(cs, inline=True, fontsize=8, fmt='%.3f')
+for rotulo in rotulos_contorno:
+    rotulo.set_path_effects([patheffects.withStroke(linewidth=2.5, foreground='white')])
+cbar = plt.colorbar(cf, ax=ax, ticks=levels[::2], format='%.3f')
 cbar.set_label('$\\Delta$GPA Previsto (RSM Quadrática)', fontsize=10.5)
 
 ax.scatter(opt_study, opt_genai, color='#d62728', s=140, marker='*', edgecolors='black', zorder=6,
            label=f'Ótimo P5–P95 ({opt_study:.1f}h Estudo, {opt_genai:.1f}h GenAI → {opt_gpa_delta:+.3f})')
+margem_ponto(ax, opt_study, opt_genai)
+afastar_rotulos_contorno(ax, rotulos_contorno, opt_study, opt_genai, 140)
 ax.axvline(df['Traditional_Study_Hours'].median(), color='white', ls='--', lw=1.2, alpha=0.8, label='Mediana Estudo (10,91h)')
 ax.axhline(df['Weekly_GenAI_Hours'].median(), color='white', ls=':', lw=1.2, alpha=0.8, label='Mediana GenAI (7,46h)')
 

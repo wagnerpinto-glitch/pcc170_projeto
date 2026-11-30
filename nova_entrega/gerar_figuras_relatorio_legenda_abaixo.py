@@ -17,7 +17,9 @@ import statsmodels.formula.api as smf
 import matplotlib.pyplot as plt
 import matplotlib.lines as mlines
 import matplotlib.patches as mpatches
+import matplotlib.patheffects as patheffects
 import seaborn as sns
+from layout_figuras_r70 import rotulos_barras_ajustados, margem_ponto, afastar_rotulos_contorno
 
 os.environ['MPLCONFIGDIR'] = '/tmp/mplconfig'
 os.makedirs('/tmp/mplconfig', exist_ok=True)
@@ -261,7 +263,7 @@ h75.extend([mpatches.Patch(color='#2171b5', label='Significativo (13 pares)'),
 ax.legend(handles=h75, bbox_to_anchor=(0.5, -0.09), loc='upper center', ncol=3, frameon=True)
 save_rel(fig, '75_anova_tukey_hsd_28_pares.png')
 
-# ── 9) 78: Médias, Medianas e CLD (legenda abaixo) ───────────────────────────
+# ── 9) 78: Médias e Medianas (legenda abaixo) ───────────────────────────────
 df_t = pd.DataFrame(posthoc_r70['tratamentos']).sort_values('Media', ascending=True).reset_index(drop=True)
 fig, ax = plt.subplots(figsize=(10.2, 5.4))
 y_t = np.arange(len(df_t))
@@ -269,14 +271,11 @@ ax.errorbar(df_t['Media'], y_t+0.14, xerr=[df_t['Media']-df_t['Media_Boot_IC95_L
             fmt='o', color='#1f77b4', capsize=4.5, ms=6.5, lw=1.8, label='Média + IC 95% Bootstrap ($B=5000$)')
 ax.errorbar(df_t['Mediana'], y_t-0.14, xerr=[df_t['Mediana']-df_t['Mediana_Boot_IC95_Lo'], df_t['Mediana_Boot_IC95_Hi']-df_t['Mediana']],
             fmt='s', color='#2ca02c', capsize=4.5, ms=6, lw=1.8, label='Mediana + IC 95% Bootstrap ($B=5000$)')
-for idx, row in df_t.iterrows():
-    x_txt = max(row['Media_Boot_IC95_Hi'], row['Mediana_Boot_IC95_Hi']) + 0.008
-    ax.text(x_txt, idx, f"Tukey: [{row['CLD_Tukey']}] | Dunn: [{row['CLD_Dunn_Holm']}]", va='center', fontsize=8.5, weight='bold')
 ax.set_yticks(y_t)
 ax.set_yticklabels(df_t['Tratamento'], fontsize=10, weight='bold')
-ax.set_xlim(0.05, df_t['Media_Boot_IC95_Hi'].max() + 0.14)
+ax.set_xlim(0.05, max(df_t['Media_Boot_IC95_Hi'].max(), df_t['Mediana_Boot_IC95_Hi'].max()) + 0.02)
 ax.set_xlabel('$\\Delta$GPA Estimado com IC 95% Bootstrap ($B=5000$)')
-ax.set_title('78. Médias, Medianas Bootstrap e Agrupamentos Pós-Hoc (CLD) — $r=70$', fontsize=12.5, weight='bold', pad=12)
+ax.set_title('78. Médias e Medianas com IC 95% Bootstrap — $r=70$', fontsize=12.5, weight='bold', pad=12)
 ax.legend(bbox_to_anchor=(0.5, -0.15), loc='upper center', ncol=2, frameon=True)
 save_rel(fig, '78_tratamentos_r70_medias_medianas_cld.png')
 
@@ -289,13 +288,9 @@ ax.barh(y_79+0.16, df_p79['Alocacao_SST_Param_Pct'], height=0.32, color='#1f77b4
 ax.barh(y_79-0.16, df_p79['Alocacao_Boot_Media_Pct'], height=0.32, color='#ff7f0e', edgecolor='black', alpha=0.85,
         xerr=[df_p79['Alocacao_Boot_Media_Pct']-df_p79['Alocacao_Boot_IC95_Lo_Pct'], df_p79['Alocacao_Boot_IC95_Hi_Pct']-df_p79['Alocacao_Boot_Media_Pct']],
         capsize=4, label='Bootstrap ($B=5000$) Média + IC 95%')
-for i, row in df_p79.iterrows():
-    ax.text(max(row['Alocacao_SST_Param_Pct'], row['Alocacao_Boot_IC95_Hi_Pct'])+1.2, i,
-            f"Param: {row['Alocacao_SST_Param_Pct']:.2f}% | Boot: {row['Alocacao_Boot_Media_Pct']:.2f}% [{row['Alocacao_Boot_IC95_Lo_Pct']:.1f}–{row['Alocacao_Boot_IC95_Hi_Pct']:.1f}%]",
-            va='center', fontsize=8.3, weight='bold')
 ax.set_yticks(y_79)
 ax.set_yticklabels(df_p79['Fonte_de_Variacao'], fontsize=9.5)
-ax.set_xlim(0, 124)
+ax.set_xlim(0, 100)
 ax.set_xlabel('Alocação da Variação Total (% de $SST$)')
 ax.set_title('79. Alocação da Variação ($SST$) e Erro Experimental ($SSE$) — $r=70$', fontsize=12.5, weight='bold', pad=12)
 ax.legend(bbox_to_anchor=(0.5, -0.15), loc='upper center', ncol=2, frameon=True)
@@ -331,15 +326,15 @@ save_rel(fig, '80_alocacao_variacao_bootstrap_sse_vs_modelo.png')
 df_m = pd.DataFrame(ancova_rsm['comparacao_modelos'])
 fig, ax = plt.subplots(figsize=(10, 5.4))
 y_m = np.arange(len(df_m))[::-1]
-ax.barh(y_m, df_m['R2_Pct'], color='#2171b5', edgecolor='black', height=0.55, label='Variância Explicada ($R^2$ %)')
-ax.barh(y_m, df_m['SSE_Pct'], left=df_m['R2_Pct'], color='#fcbba1', edgecolor='black', height=0.55, label='Erro Experimental ($SSE$ %)')
-for idx, row in df_m.iterrows():
-    yi = len(df_m)-1-idx
-    ax.text(row['R2_Pct']/2, yi, f"{row['R2_Pct']:.1f}%", va='center', ha='center', color='white', weight='bold', fontsize=9)
-    ax.text(row['R2_Pct']+row['SSE_Pct']/2, yi, f"SSE: {row['SSE_Pct']:.1f}% ($MS_{{erro}}={row['MS_Erro']:.4f}$)", va='center', ha='center', color='#67000d', weight='bold', fontsize=8.5)
+barras_r2 = ax.barh(y_m, df_m['R2_Pct'], color='#2171b5', edgecolor='black', height=0.55, label='Variância Explicada ($R^2$ %)')
+barras_sse = ax.barh(y_m, df_m['SSE_Pct'], left=df_m['R2_Pct'], color='#fcbba1', edgecolor='black', height=0.55, label='Erro Experimental ($SSE$ %)')
 ax.set_yticks(y_m)
 ax.set_yticklabels(df_m['Modelo'], fontsize=9.5)
 ax.set_xlim(0, 100)
+rotulos_barras_ajustados(ax, barras_r2, [f"{v:.1f}%" for v in df_m['R2_Pct']], 'white')
+rotulos_barras_ajustados(ax, barras_sse,
+                         [f"SSE: {r['SSE_Pct']:.1f}% ($MS_{{erro}}={r['MS_Erro']:.4f}$)" for _, r in df_m.iterrows()],
+                         '#67000d')
 ax.set_xlabel('Percentual da Variação Total (% de $SST$)')
 ax.set_title('81. Redução do Erro Experimental ($SSE$): Fatorial $2^3$ vs. ANCOVA vs. RSM ($r=70$)', fontsize=12.5, weight='bold', pad=12)
 ax.legend(bbox_to_anchor=(0.5, -0.15), loc='upper center', ncol=2, frameon=True)
@@ -364,12 +359,17 @@ Z_p = (b_q['Intercept'] + b_q['xA']*(SS_g-m_s) + b_q['xB']*(GG_g-m_g) + b_q['xC'
 opt = ancova_rsm['rsm_ponto_otimo_p5_p95']
 
 fig, ax = plt.subplots(figsize=(9.2, 6.2))
-cf = ax.contourf(SS_g, GG_g, Z_p, levels=16, cmap='YlGnBu')
+levels = np.linspace(Z_p.min(), Z_p.max(), 13)
+cf = ax.contourf(SS_g, GG_g, Z_p, levels=levels, cmap='viridis_r')
 cs = ax.contour(SS_g, GG_g, Z_p, levels=10, colors='black', linewidths=0.7, alpha=0.6)
-ax.clabel(cs, inline=True, fontsize=8, fmt='%.3f')
-plt.colorbar(cf, ax=ax).set_label('$\\Delta$GPA Previsto (RSM Quadrática)')
-ax.scatter(opt['Traditional_Study_Hours'], opt['Weekly_GenAI_Hours'], color='#d62728', s=130, marker='*', edgecolors='black', zorder=6, clip_on=False,
+rotulos_contorno = ax.clabel(cs, inline=True, fontsize=8, fmt='%.3f')
+for rotulo in rotulos_contorno:
+    rotulo.set_path_effects([patheffects.withStroke(linewidth=2.5, foreground='white')])
+plt.colorbar(cf, ax=ax, ticks=levels[::2], format='%.3f').set_label('$\\Delta$GPA Previsto (RSM Quadrática)')
+ax.scatter(opt['Traditional_Study_Hours'], opt['Weekly_GenAI_Hours'], color='#d62728', s=130, marker='*', edgecolors='black', zorder=6,
            label=f"Ótimo P5–P95 ({opt['Traditional_Study_Hours']:.1f}h Est., {opt['Weekly_GenAI_Hours']:.1f}h IA → {opt['Delta_GPA_Previsto']:+.3f})")
+margem_ponto(ax, opt['Traditional_Study_Hours'], opt['Weekly_GenAI_Hours'])
+afastar_rotulos_contorno(ax, rotulos_contorno, opt['Traditional_Study_Hours'], opt['Weekly_GenAI_Hours'], 130)
 ax.axvline(med_A, color='#d62728', ls='--', lw=1.2, label=f'Mediana Estudo ({med_A:.2f}h)')
 ax.axhline(med_B, color='#d62728', ls=':', lw=1.2, label=f'Mediana GenAI ({med_B:.2f}h)')
 ax.set_xlabel('Horas Semanais de Estudo Tradicional')
