@@ -1,0 +1,4 @@
+Modelo,GL_modelo,GL_erro,R2_pct,R2_aj_pct,SSE_pct,MS_erro,AIC
+1. Fatorial sem bloco,7,552,13.97,12.88,86.03,0.031574,-337.89
+2. Fatorial com 5 blocos por caso de uso,11,548,17.78,16.13,82.22,0.030396,-355.24
+3. Blocos + 4 covariaveis,15,544,27.16,25.15,72.84,0.027126,-415.08

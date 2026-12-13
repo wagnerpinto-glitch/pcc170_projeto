@@ -1,0 +1,2 @@
+Criterio,Efeito_A_completo,IC90_A_inferior,IC90_A_superior,p_valor_A,Efeito_A_min_loo,Efeito_A_max_loo,Estavel_em_todos_os_blocos
+A positivo e estatisticamente sustentado,0.110366,0.086924,0.133808,4.3125062304833954e-14,0.099441,0.111796,True
