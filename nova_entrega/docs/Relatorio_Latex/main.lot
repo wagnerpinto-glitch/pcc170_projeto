@@ -1,9 +1,7 @@
 \babel@toc {brazilian}{}\relax 
-\contentsline {table}{\numberline {1}{\ignorespaces Espaço fatorial inicial completo na coorte STEM Junior ($N_{\text {pop}} = 3.279$).}}{5}{table.caption.9}%
-\contentsline {table}{\numberline {2}{\ignorespaces Dicionário operacional das variáveis utilizadas no experimento e nas extensões.}}{6}{table.caption.10}%
-\contentsline {table}{\numberline {3}{\ignorespaces Comparativo histórico da evolução amostral no projeto fatorial $2^3 \times r$.}}{7}{table.caption.11}%
-\contentsline {table}{\numberline {4}{\ignorespaces Espaço fatorial experimental consolidado para $r = 70$ réplicas por célula ($N = 560$).}}{8}{table.caption.13}%
-\contentsline {table}{\numberline {5}{\ignorespaces Tabela ANOVA completa do projeto fatorial $2^3 \times 70$ ($N = 560$, $MS_{\text {erro}} = 0,031574$).}}{9}{table.caption.14}%
-\contentsline {table}{\numberline {6}{\ignorespaces Comparativo Paramétrico vs.\ Bootstrap ($B = 5000$) para $r = 70$ ($N = 560$).}}{11}{table.caption.19}%
-\contentsline {table}{\numberline {7}{\ignorespaces Alocação da variação total ($SST$) e erro experimental ($SSE$) em $r = 70$ com Bootstrap ($B = 5000$).}}{14}{table.caption.24}%
-\contentsline {table}{\numberline {8}{\ignorespaces Comparação global de ajuste entre Fatorial $2^3$, ANCOVA e RSM ($N = 560$).}}{16}{table.caption.27}%
+\contentsline {table}{\numberline {1}{\ignorespaces Fatores e níveis definidos a partir das medianas da coorte STEM/Júnior.}}{5}{table.caption.9}%
+\contentsline {table}{\numberline {2}{\ignorespaces Médias observadas de $\Delta \text {GPA}$ nas oito combinações fatoriais, com 70 observações por combinação.}}{6}{table.caption.10}%
+\contentsline {table}{\numberline {3}{\ignorespaces Tamanho dos blocos naturais por caso de uso principal da IA.}}{6}{table.caption.11}%
+\contentsline {table}{\numberline {4}{\ignorespaces Efeitos fatoriais ajustados pelos blocos naturais.}}{7}{table.caption.12}%
+\contentsline {table}{\numberline {5}{\ignorespaces Comparação descritiva dos modelos fatoriais sem e com blocos.}}{8}{table.caption.14}%
+\contentsline {table}{\numberline {6}{\ignorespaces Testes de diagnóstico dos resíduos do modelo fatorial com blocos.}}{10}{table.caption.17}%

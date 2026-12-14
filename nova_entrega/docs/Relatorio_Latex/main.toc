@@ -1,25 +1,21 @@
 \babel@toc {brazilian}{}\relax 
 \contentsline {section}{Resumo}{1}{section*.4}%
 \contentsline {section}{\numberline {1}Introdução}{2}{section.1}%
-\contentsline {subsection}{\numberline {1.1}Definição do Problema e Objetivo}{2}{subsection.1.1}%
-\contentsline {subsection}{\numberline {1.2}Hipótese Geral do Estudo (\textit {A Priori})}{2}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.1}Problema e objetivo}{2}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Hipótese geral}{2}{subsection.1.2}%
 \contentsline {section}{\numberline {2}Análise Exploratória dos Dados (AED)}{2}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Caracterização da Variável de Resposta ($\Delta \text {GPA}$)}{3}{subsection.2.1}%
-\contentsline {subsection}{\numberline {2.2}Caracterização dos Três Fatores e Viabilidade Amostral}{3}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.1}Variável de resposta}{2}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Caracterização dos fatores}{3}{subsection.2.2}%
 \contentsline {section}{\numberline {3}Materiais e Métodos}{5}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Fonte de Dados, Auditoria e Variáveis}{5}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Ambiente Computacional e Delineamento Fatorial $2^3 \times r$}{6}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}Protocolo de Validação, Pós-Hoc e Extensões}{6}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.1}Fonte, unidade observacional e ambiente}{5}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Fatores e combinações}{5}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Blocagem e limitações do delineamento}{6}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Modelo estatístico e diagnósticos}{7}{subsection.3.4}%
 \contentsline {section}{\numberline {4}Resultados Experimentais}{7}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Evolução do Poder Estatístico ($r = 10 \to 30 \to 50 \to 70$)}{7}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Resultados do Projeto Fatorial $2^3 \times 70$ ($N = 560$)}{8}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}Validação via Bootstrap Não-Paramétrico ($B = 5000$)}{11}{subsection.4.3}%
-\contentsline {subsection}{\numberline {4.4}ANOVA + Tukey HSD vs.\ Kruskal-Wallis + Dunn com Bootstrap}{13}{subsection.4.4}%
-\contentsline {subsection}{\numberline {4.5}Alocação da Variação ($SST$) e Investigação do Erro Experimental ($SSE$)}{14}{subsection.4.5}%
-\contentsline {section}{\numberline {5}Caracterização e Análises Finais: ANCOVA e RSM}{16}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Reavaliação na ANCOVA}{16}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}Superfície de Resposta Quadrática (RSM de 2ª Ordem)}{16}{subsection.5.2}%
-\contentsline {section}{\numberline {6}Discussão}{18}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Avaliação da Hipótese Geral}{18}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Limitações do Estudo}{18}{subsection.6.2}%
-\contentsline {section}{\numberline {7}Conclusões e Trabalhos Futuros}{19}{section.7}%
+\contentsline {subsection}{\numberline {4.1}Ajuste do modelo e efeitos fatoriais}{7}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Contribuição da blocagem}{8}{subsection.4.2}%
+\contentsline {section}{\numberline {5}Diagnósticos dos Resíduos}{9}{section.5}%
+\contentsline {section}{\numberline {6}Discussão e Caracterização Final}{13}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Interpretação e aplicação}{13}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Limitações e requisitos experimentais}{13}{subsection.6.2}%
+\contentsline {section}{\numberline {7}Conclusões e Trabalhos Futuros}{14}{section.7}%

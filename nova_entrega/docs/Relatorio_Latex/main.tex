@@ -5,10 +5,11 @@
 \usepackage{textcomp}
 
 \input{setup}
+\usepackage{bookmark}
 \graphicspath{{figuras/}}
 \captionsetup{font=small,labelfont=bf}
 \hypersetup{
-    pdftitle={Efeitos do Estudo Tradicional, Uso de GenAI e Ansiedade no Rendimento Acadêmico (Delta GPA)},
+    pdftitle={Estudo tradicional, uso de GenAI e ansiedade no rendimento academico},
     pdfauthor={Wagner Tironi Pinto}
 }
 \setlength{\emergencystretch}{2em}
@@ -18,488 +19,341 @@
 
 \CAPA
   {Efeitos do Estudo Tradicional, Uso de GenAI e Ansiedade no Rendimento Acadêmico ($\Delta\text{GPA}$)}
-  {Relatório Final --- Projeto Fatorial $2^3 \times r$}
+  {Relatório Final --- Projeto e Análise de Experimentos}
   {Wagner Tironi Pinto}
   {Carlos Henrique Gomes Ferreira}
 
 \section*{Resumo}
 \addcontentsline{toc}{section}{Resumo}
 
-Este relatório apresenta o desenvolvimento completo do experimento fatorial $2^3 \times r$ aplicado à investigação dos fatores associados à variação de rendimento acadêmico ($\Delta\text{GPA} = \text{GPA}_{\text{pós}} - \text{GPA}_{\text{pré}}$) em estudantes universitários da área STEM no 3º ano (\textit{Junior}), a partir do conjunto de dados público \textit{Impact of AI on Students} ($N = 50.000$; coorte elegível $N_{\text{pop}} = 3.279$). Foram avaliados três fatores definidos objetivamente pelas medianas populacionais: Tempo de Estudo Tradicional ($A$: $<10,91$ vs.\ $\ge 10,91\text{ h/sem}$), Uso Semanal de IA Generativa ($B$: $<7,46$ vs.\ $\ge 7,46\text{ h/sem}$) e Nível de Ansiedade em Exames ($C$: $<4,0$ vs.\ $\ge 4,0$). Conduziu-se uma ampliação progressiva de réplicas independentes por célula ($r = 10 \to 30 \to 50 \to 70$, atingindo $N = 560$ ensaios), reduzindo o erro padrão dos efeitos em $29\%$ ($0,0211 \to 0,0150$). Na rodada principal ($r = 70$), a ANOVA ortogonal de Yates identificou efeito dominante do Estudo Tradicional ($+0,1309$, $F = 76,01$, $p = 1,41 \times 10^{-16}$), efeito modesto porém significativo do Uso de GenAI ($+0,0442$, $F = 8,68$, $p = 0,0034$) e interação Estudo $\times$ Ansiedade ($-0,0304$, $F = 4,09$, $p = 0,0437$). A validação via Bootstrap não-paramétrico ($B = 5000$) obteve concordância de $100\%$ ($7/7$ termos) com viés máximo de $0,0002$. Os testes globais ANOVA One-Way ($F = 12,80$, $\eta^2 = 0,1397$) e Kruskal-Wallis ($H = 85,26$, $\varepsilon^2 = 0,1418$), bem como seus respectivos pós-hoc (Tukey HSD e Dunn com ajuste de Holm), concordaram em $96,43\%$ dos $28$ pares. A decomposição da Soma de Quadrados Total ($SST = 20,2587$) revelou $86,03\%$ de erro experimental ($SSE$), explicado empiricamente pela heterogeneidade humana intrínseca ($\approx 69,7\%$), covariáveis omitidas ($\approx 12,3\%$) e dicotomização ($\approx 4,0\%$). Na etapa de caracterização e aplicação final, a ANCOVA elevou o $R^2$ para $23,77\%$ ($SSE = 76,23\%$) e a Superfície de Resposta Quadrática (RSM, $R^2 = 19,50\%$) revelou saturação no uso de GenAI ($x_B^2 = -0,000209$, $p = 0,0025$) e sinergia contínua Estudo $\times$ GenAI ($x_A \cdot x_B = +0,000485$, $p = 0,0063$).
+Este estudo caracteriza a associação entre o estudo tradicional, o uso de inteligência artificial generativa (GenAI), a ansiedade em exames e a variação do desempenho acadêmico em estudantes STEM do terceiro ano. A resposta foi definida como $\Delta\text{GPA} = \text{GPA}_{\text{pós}} - \text{GPA}_{\text{pré}}$. Foram analisadas oito combinações de um arranjo fatorial $2^3$, com 70 observações por combinação ($N=560$), incluindo o caso de uso principal da IA (\texttt{Primary\_Use\_Case}) como bloco observacional. O modelo com blocos apresentou $R^2=17,78\%$ e MSE residual de $0,030396$, 3,73\% menor que o modelo fatorial sem blocos. O teste conjunto dos sete termos fatoriais, ajustado pelos blocos, foi significativo, $F(7,548)=13,095$, $p<0,001$. Os efeitos ajustados de estudo tradicional e uso de GenAI foram positivos; ansiedade e as interações não atingiram significância de 5\%. Os diagnósticos apontaram desvio da normalidade e resultado limítrofe no teste de Breusch--Pagan. Como os dados são observacionais, não houve atribuição aleatória nem ordem experimental registrada. Assim, os resultados são associações entre grupos, não efeitos causais, e as 70 observações por combinação não comprovam 70 réplicas experimentais independentes.
 
-\noindent\textbf{Palavras-chave:} Projeto Fatorial $2^3r$; IA Generativa; $\Delta\text{GPA}$; Bootstrap; Tukey HSD; Kruskal-Wallis; Dunn; ANCOVA; Superfície de Resposta (RSM).
+\noindent\textbf{Palavras-chave:} desempenho acadêmico; estudo tradicional; ansiedade em exames; uso de GenAI; planejamento fatorial; arranjo $2^3$; blocagem; análise de resíduos; dados observacionais.
 
 \clearpage
 
-% ==============================================================================
 \section{Introdução}
-% ==============================================================================
 
-A adoção acelerada de ferramentas de Inteligência Artificial Generativa (GenAI) no ensino superior tem motivado estudos sobre apoio à aprendizagem, riscos de dependência e proteção dos direitos dos aprendizes \cite{unesco2024aieducation,carvalho2025inteligencia}. Embora essas ferramentas ofereçam suporte sob demanda para revisão conceitual, depuração de código e síntese de conteúdo, persiste um dilema pedagógico central: o tempo investido em GenAI atua como complemento produtivo ao estudo tradicional ou reduz o engajamento cognitivo individual? Adicionalmente, fatores emocionais como a ansiedade avaliativa podem modular a eficiência com que o estudante converte horas de dedicação em ganho real de desempenho.
+O uso de ferramentas de GenAI no ensino superior motiva investigar como o desempenho acadêmico se associa ao tempo de estudo tradicional, à intensidade de uso dessas ferramentas e à ansiedade em exames. Neste trabalho, essas variáveis são organizadas como três fatores em dois níveis, conforme a estrutura de um planejamento fatorial completo \cite{ferreira2026pcc170_aula4,ferreira2026pcc170_aula7}.
 
-\subsection{Definição do Problema e Objetivo}
+\subsection{Problema e objetivo}
 
-Este estudo investiga de forma sistemática e quantitativa como três dimensões comportamentais --- carga horária semanal de estudo tradicional, volume semanal de utilização de ferramentas de GenAI e nível de ansiedade em exames --- afetam, isoladamente e em interação, a variação de desempenho acadêmico semestral ($\Delta\text{GPA}$) em estudantes STEM no 3º ano (\textit{Junior}), seguindo os fundamentos de experimentação computacional da disciplina PCC170 \cite{ferreira2026pcc170_aula1,ferreira2026pcc170_aula2}.
+O objetivo é analisar, para a amostra de 70 observações por combinação, as associações dos efeitos principais e das interações com a variação do GPA, considerando o caso de uso principal da IA como bloco natural. A hipótese de trabalho é que maior estudo tradicional esteja associado a maior variação do GPA; a associação do uso de GenAI pode ser adicional, e a ansiedade pode estar associada à resposta ou modificar as demais relações.
 
-O objetivo principal é aplicar a metodologia formal de Projeto e Análise de Experimentos Computacionais da disciplina PCC170 \cite{ferreira2026pcc170_ementa,ferreira2026pcc170_aula4} por meio de um arranjo fatorial completo $2^3 \times r$ \cite{ferreira2026pcc170_aula7}, avaliando a estabilidade das inferências sob ampliação amostral ($r = 10 \to 30 \to 50 \to 70$), validando os resultados por reamostragem Bootstrap e comparação entre experimentos \cite{ferreira2026pcc170_aula5,ferreira2026pcc170_aula6}, decompondo a variação total ($SST$) e estendendo a análise para modelagem com covariáveis (ANCOVA) e Superfície de Resposta (RSM).
+Essa formulação é uma hipótese associativa. Os fatores foram medidos nos estudantes, e não atribuídos pelo pesquisador; portanto, o delineamento observado não permite interpretar os contrastes como efeitos causais de tratamentos.
 
-\subsection{Hipótese Geral do Estudo (\textit{A Priori})}
+\subsection{Hipótese geral}
 
-Com base no problema investigado e antes da execução dos testes experimentais, formulou-se a seguinte hipótese geral:
-\begin{tcolorbox}[colback=cyan!6,colframe=black!60,title=Hipótese Geral do Estudo]
-\textbf{H:} O ganho acadêmico semestral ($\Delta\text{GPA}$) é positivamente impulsionado pelo maior tempo dedicado ao estudo tradicional e, secundariamente, pelo uso de ferramentas de GenAI, enquanto níveis elevados de ansiedade em exames tendem a reduzir ou atenuar esse ganho, podendo ocorrer efeitos de interação entre rotina de estudo, uso tecnológico e estresse avaliativo.
+\begin{tcolorbox}[colback=cyan!6,colframe=black!60,title=Hipótese geral do estudo]
+\textbf{H:} Níveis mais altos de estudo tradicional estarão associados a maior $\Delta\text{GPA}$. O uso de GenAI poderá apresentar associação adicional, enquanto a ansiedade em exames poderá estar associada à resposta ou modificar a relação entre os fatores e o desempenho.
 \end{tcolorbox}
 
-% ==============================================================================
 \section{Análise Exploratória dos Dados (AED)}
-% ==============================================================================
 
-Em conformidade com as diretrizes do projeto da disciplina PCC170 \cite{ferreira2026pcc170_aula4}, a Análise Exploratória dos Dados (AED) foi conduzida como etapa descritiva preliminar \cite{ferreira2026pcc170_aula5} sobre a coorte elegível ($N_{\text{pop}} = 3.279$ estudantes STEM Junior), sem antecipar as conclusões inferenciais do projeto fatorial.
+A base completa contém 50.000 registros. A coorte de estudantes STEM do terceiro ano (\textit{Junior}) contém 3.279 observações. As estatísticas descritivas caracterizam essa coorte e antecedem os resultados fatoriais; a análise inferencial apresentada adiante utiliza exclusivamente a amostra com 70 observações por combinação, mantendo a separação entre a AED e a avaliação dos efeitos fatoriais prevista no guia do projeto \cite{ferreira2026pcc170_aula4}.
 
-\subsection{Caracterização da Variável de Resposta ($\Delta\text{GPA}$)}
+\subsection{Variável de resposta}
 
-A variável de resposta foi definida como o ganho líquido semestral de desempenho:
+A resposta foi calculada como:
 \[
-\Delta\text{GPA} = \text{Post\_Semester\_GPA} - \text{Pre\_Semester\_GPA}.
+\Delta\text{GPA}
+= \text{Post\_Semester\_GPA}
+- \text{Pre\_Semester\_GPA}.
 \]
-Na população STEM Junior ($N_{\text{pop}} = 3.279$), observou-se média global $\bar{Y}_{\text{pop}} = 0,2404$, desvio padrão $s = 0,1932$, soma total $\sum Y = 788,1140$, mínimo de $-0,8530$ e máximo de $+0,8850$. A Figura~\ref{fig:aed_resposta} apresenta a função densidade de probabilidade empírica de $\Delta\text{GPA}$, evidenciando comportamento unimodal e aproximadamente simétrico, porém com dispersão individual relevante.
+Na coorte, a média de $\Delta\text{GPA}$ foi $0,2404$, com desvio padrão $0,1932$, mediana $0,2400$, primeiro quartil $0,1230$ e terceiro quartil $0,3650$.
+
+\begin{table}[H]
+\centering
+\caption{Estatísticas descritivas das variáveis de resposta e dos fatores na coorte STEM/Júnior ($N=3.279$).}
+\label{tab:aed_coorte}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Variável} & \textbf{$n$} & \textbf{Média} & \textbf{DP} & \textbf{Mediana} & \textbf{Q1} & \textbf{Q3} \\
+\midrule
+GPA pré & 3.279 & 3,1422 & 0,4843 & 3,2080 & 2,8290 & 3,5170 \\
+GPA pós & 3.279 & 3,3826 & 0,4979 & 3,4670 & 3,0555 & 3,7980 \\
+$\Delta$GPA & 3.279 & 0,2404 & 0,1932 & 0,2400 & 0,1230 & 0,3650 \\
+Estudo tradicional (h/semana) & 3.279 & 11,0380 & 5,2886 & 10,9100 & 7,3300 & 14,4750 \\
+Uso de GenAI (h/semana) & 3.279 & 10,4197 & 9,6543 & 7,4600 & 3,0900 & 14,7400 \\
+Ansiedade em exames (1--10) & 3.279 & 4,4218 & 2,2287 & 4,0000 & 3,0000 & 6,0000 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.88\textwidth]{21_pdf_resposta_delta_gpa.png}
-  \caption{Distribuição da variável de resposta $\Delta\text{GPA}$ na coorte STEM Junior ($N_{\text{pop}} = 3.279$).}
+  \caption{Distribuição da variável de resposta $\Delta\text{GPA}$ na coorte STEM/Júnior ($N=3.279$).}
   \label{fig:aed_resposta}
 \end{figure}
 
-\subsection{Caracterização dos Três Fatores e Viabilidade Amostral}
+\subsection{Caracterização dos fatores}
 
-As Figuras~\ref{fig:aed_fator_a}, \ref{fig:aed_fator_b} e \ref{fig:aed_fator_c} exibem, individualmente, as distribuições empíricas dos três fatores experimentais na coorte STEM Junior, destacando suas respectivas medianas populacionais utilizadas como limiares objetivos de dicotomização:
-\begin{itemize}
-  \item \textbf{Fator A (\texttt{Traditional\_Study\_Hours}):} Mediana $= 10,91\text{ h/sem}$, com distribuição equilibrada em torno do ponto central (Figura~\ref{fig:aed_fator_a}).
-  \item \textbf{Fator B (\texttt{Weekly\_GenAI\_Hours}):} Mediana $= 7,46\text{ h/sem}$, exibindo assimetria à direita com cauda longa de uso intensivo (Figura~\ref{fig:aed_fator_b}).
-  \item \textbf{Fator C (\texttt{Anxiety\_Level\_During\_Exams}):} Mediana $= 4,0$ na escala discreta de $1$ a $10$ (Figura~\ref{fig:aed_fator_c}).
-\end{itemize}
+Os três fatores foram dicotomizados pelos valores medianos da coorte: estudo tradicional, 10,91 horas por semana; uso de GenAI, 7,46 horas por semana; e ansiedade em exames, nível 4 na escala de 1 a 10. As distribuições estão apresentadas nas Figuras~\ref{fig:fator_a}--\ref{fig:fator_c}.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.86\textwidth]{22_pdf_fator_a_estudo_tradicional.png}
-  \caption{Distribuição do Fator A (Horas de Estudo Tradicional) na população STEM Junior.}
-  \label{fig:aed_fator_a}
+  \caption{Distribuição do tempo semanal de estudo tradicional e mediana utilizada para definir o Fator A.}
+  \label{fig:fator_a}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.86\textwidth]{23_pdf_fator_b_genai_horas.png}
-  \caption{Distribuição do Fator B (Horas Semanais de Uso de GenAI) na população STEM Junior.}
-  \label{fig:aed_fator_b}
+  \caption{Distribuição do uso semanal de GenAI e mediana utilizada para definir o Fator B.}
+  \label{fig:fator_b}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.86\textwidth]{24_pdf_fator_c_ansiedade.png}
-  \caption{Distribuição do Fator C (Nível de Ansiedade em Exames) na população STEM Junior.}
-  \label{fig:aed_fator_c}
+  \caption{Distribuição do nível de ansiedade em exames e mediana utilizada para definir o Fator C.}
+  \label{fig:fator_c}
 \end{figure}
 
-A Tabela~\ref{tab:espaco_pop} consolida o espaço fatorial completo da população elegível ($N_{\text{pop}} = 3.279$). Verifica-se que todas as $2^3 = 8$ combinações possuem elevado volume amostral, variando de $n_{\min} = 237$ estudantes na célula \texttt{ab} até $n_{\max} = 643$ estudantes na célula \texttt{bc}. Essa disponibilidade comprova plena viabilidade para sortear amostras balanceadas de até $r = 70$ réplicas independentes por tratamento ($N = 560$).
-
-\begin{table}[H]
-\centering
-\caption{Espaço fatorial inicial completo na coorte STEM Junior ($N_{\text{pop}} = 3.279$).}
-\label{tab:espaco_pop}
-{\small
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lclccc}
-\toprule
-\textbf{Ensaio} & \textbf{Código ($A,B,C$)} & \textbf{Perfil Populacional} & \textbf{$n$} & \textbf{Total ($\sum Y$)} & \textbf{Média $\pm$ DP} \\
-\midrule
-\texttt{(1)} & $(-1, -1, -1)$ & Est. Baixo, GenAI Baixo, Ans. Baixa & 356 & 61,4550 & $0,1726 \pm 0,1700$ \\
-\texttt{a}   & $(+1, -1, -1)$ & Est. Alto, GenAI Baixo, Ans. Baixa  & 376 & 106,1220 & $0,2822 \pm 0,1645$ \\
-\texttt{b}   & $(-1, +1, -1)$ & Est. Baixo, GenAI Alto, Ans. Baixa  & 244 & 49,0160 & $0,2009 \pm 0,1891$ \\
-\texttt{ab}  & $(+1, +1, -1)$ & Est. Alto, GenAI Alto, Ans. Baixa   & 237 & 74,8190 & $0,3157 \pm 0,1827$ \\
-\texttt{c}   & $(-1, -1, +1)$ & Est. Baixo, GenAI Baixo, Ans. Alta  & 396 & 68,0070 & $0,1717 \pm 0,1688$ \\
-\texttt{ac}  & $(+1, -1, +1)$ & Est. Alto, GenAI Baixo, Ans. Alta   & 511 & 152,7600 & $0,2989 \pm 0,1680$ \\
-\texttt{bc}  & $(-1, +1, +1)$ & Est. Baixo, GenAI Alto, Ans. Alta   & 643 & 116,7960 & $0,1816 \pm 0,2142$ \\
-\texttt{abc} & $(+1, +1, +1)$ & Est. Alto, GenAI Alto, Ans. Alta    & 516 & 159,1390 & $0,3084 \pm 0,1872$ \\
-\midrule
-\textbf{Total} & --- & \textbf{Coorte Elegível Completa} & \textbf{3.279} & \textbf{788,1140} & $\mathbf{0,2404 \pm 0,1932}$ \\
-\bottomrule
-\end{tabular}%
-}
-}
-\end{table}
-
-% ==============================================================================
 \section{Materiais e Métodos}
-% ==============================================================================
 
-\subsection{Fonte de Dados, Auditoria e Variáveis}
+\subsection{Fonte, unidade observacional e ambiente}
 
-Utilizou-se a base pública \textit{Impact of AI on Students} (\texttt{ai\_student\_impact\_dataset.csv}), disponibilizada no repositório Kaggle Datasets por Jadon \cite{jadon2025impact} (versão 2026, $50.000$ registros e $16$ colunas originais). A auditoria de integridade constatou zero identificadores (\texttt{Student\_ID}) duplicados, zero campos críticos ausentes (\texttt{NaN}), todos os GPAs contidos em $[0,0;\, 4,0]$, ausência de horas negativas e escala psicométrica de ansiedade válida em $[1, 10]$. A Tabela~\ref{tab:dicionario} sintetiza as variáveis utilizadas no estudo.
+Utilizou-se a base pública \textit{AI Impact on Students}, atribuída a Lavesh Jadon e publicada no Kaggle \cite{jadon2025impact}. A unidade observacional é um estudante distinto, identificado por \texttt{Student\_ID}. Cada registro contém medidas observadas, não uma execução de tratamento atribuída pelo pesquisador. O arquivo utilizado está identificado pelo SHA-256 \texttt{4d911088\allowbreak c4b12d60\allowbreak a450a9acae6b606f\allowbreak 4119ebbb\allowbreak 48679518\allowbreak e427a4fc\allowbreak 00778472}. A versão da base é a 1.0 e não é possível determinar a data de obtenção da base.
+
+O processamento foi realizado em Python 3.12.3, em Linux, utilizando NumPy 2.5.4, pandas 3.1.0, SciPy 1.18.1, statsmodels 0.15.0, Matplotlib 3.11.2 e seaborn 0.13.2.
+
+\subsection{Fatores e combinações}
 
 \begin{table}[H]
 \centering
-\caption{Dicionário operacional das variáveis utilizadas no experimento e nas extensões.}
-\label{tab:dicionario}
-{\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}@{}}
+\caption{Fatores e níveis definidos a partir das medianas da coorte STEM/Júnior.}
+\label{tab:fatores}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{clccc}
 \toprule
-\textbf{Papel} & \textbf{Variável no Dataset} & \textbf{Definição / Codificação} \\
+\textbf{Fator} & \textbf{Variável} & \textbf{Nível baixo ($-$)} & \textbf{Nível alto ($+$)} & \textbf{Corte} \\
 \midrule
-Unidade Experimental & {\footnotesize\texttt{Student\_ID}} & Estudante individual STEM Junior ($N_{\text{pop}} = 3.279$). \\
-Resposta ($Y$) & {\footnotesize\texttt{GPA\_Delta}} & $\text{Post\_Semester\_GPA} -$\newline $\text{Pre\_Semester\_GPA}$. \\
-Fator $A$ & {\footnotesize\texttt{Traditional\_Study\_Hours}} & $(-1) < 10,91\text{ h/sem}$; $(+1) \ge 10,91\text{ h/sem}$. \\
-Fator $B$ & {\footnotesize\texttt{Weekly\_GenAI\_Hours}} & $(-1) < 7,46\text{ h/sem}$; $(+1) \ge 7,46\text{ h/sem}$. \\
-Fator $C$ & {\footnotesize\texttt{Anxiety\_Level\_During\_Exams}} & $(-1) < 4,0$; $(+1) \ge 4,0$. \\
-Covariáveis (ANCOVA) & {\footnotesize\texttt{Pre\_Semester\_GPA}, \texttt{Skill\_Retention\_Score}, \texttt{Tool\_Diversity}, \texttt{Perceived\_AI\_Dependency}} & Variáveis de controle pré-semestre e perfil de retenção/dependência tecnológica centradas na média. \\
+A & Estudo tradicional (h/semana) & $<10,91$ & $\geq 10,91$ & 10,91 \\
+B & Uso de GenAI (h/semana) & $<7,46$ & $\geq 7,46$ & 7,46 \\
+C & Ansiedade em exames (1--10) & $<4,00$ & $\geq 4,00$ & 4,00 \\
 \bottomrule
 \end{tabular}
 }
 \end{table}
 
-\subsection{Ambiente Computacional e Delineamento Fatorial $2^3 \times r$}
+O cruzamento dos três fatores contém $2^3=8$ combinações. O arranjo fatorial completo permite avaliar os efeitos principais e todas as interações entre os três fatores, conforme o conteúdo da disciplina \cite{ferreira2026pcc170_aula7}. A ordem de Yates serve somente para identificar e apresentar os tratamentos; não representa sequência de execução.
 
-Todo o processamento estatístico e a geração gráfica foram implementados em \textbf{Python 3.12} (ambiente virtual \texttt{.venv}), seguindo as práticas computacionais da disciplina \cite{ferreira2026pcc170_aula3} com \texttt{pandas 3.1.0}, \texttt{numpy 2.5.4}, \texttt{scipy 1.18.1}, \texttt{statsmodels 0.15.0}, \texttt{matplotlib 3.11.2} e \texttt{seaborn 0.13.2}.
+\begin{table}[H]
+\centering
+\caption{Médias observadas de $\Delta\text{GPA}$ nas oito combinações fatoriais, com 70 observações por combinação.}
+\label{tab:celulas}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Yates} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{$n$} & \textbf{Média} & \textbf{DP} \\
+\midrule
+\texttt{(1)} & $-$ & $-$ & $-$ & 70 & 0,1440 & 0,1536 \\
+\texttt{a}   & $+$ & $-$ & $-$ & 70 & 0,2908 & 0,1495 \\
+\texttt{b}   & $-$ & $+$ & $-$ & 70 & 0,1669 & 0,2072 \\
+\texttt{ab}  & $+$ & $+$ & $-$ & 70 & 0,3427 & 0,1663 \\
+\texttt{c}   & $-$ & $-$ & $+$ & 70 & 0,1663 & 0,1703 \\
+\texttt{ac}  & $+$ & $-$ & $+$ & 70 & 0,2582 & 0,1712 \\
+\texttt{bc}  & $-$ & $+$ & $+$ & 70 & 0,2087 & 0,2026 \\
+\texttt{abc} & $+$ & $+$ & $+$ & 70 & 0,3180 & 0,1916 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-O experimento adotou um \textbf{Projeto Fatorial Completo $2^3 \times r$} na ordem padrão de Yates, conforme formalizado no material de projetos fatoriais da disciplina \cite{ferreira2026pcc170_aula7,ferreira2026pcc170_aula2}. Para avaliar o impacto do poder estatístico sobre a detecção de efeitos reais versus ruído amostral \cite{ferreira2026pcc170_aula6}, conduziram-se quatro rodadas independentes com amostragem aleatória estratificada por célula (\texttt{random\_state=123}): $r = 10$ ($N=80$), $r = 30$ ($N=240$), $r = 50$ ($N=400$) e $r = 70$ ($N=560$). Adicionalmente, executou-se uma verificação de estabilidade multi-semente com $10$ sementes aleatórias distintas (\texttt{123, 456, 789, 101, 202, 303, 404, 505, 606, 707}) para $r = 70$.
+\subsection{Blocagem e limitações do delineamento}
 
-Pelo método dos contrastes ortogonais de Yates e alocação da variação \cite{ferreira2026pcc170_aula7}, com matriz de sinais $X_{8 \times 8}$, os efeitos, somas de quadrados e erros padrão para $r = 70$ são obtidos por:
-{\footnotesize
+O atributo do \texttt{Primary\_Use\_Case} referente ao uso da GenAI foi incluído como bloco natural observacional. Os cinco blocos e seus tamanhos são apresentados na Tabela~\ref{tab:blocos}. Cada bloco contém as oito combinações fatoriais, mas as contagens por bloco e combinação são desiguais, variando de 4 a 45 observações.
+
+A disciplina apresenta replicação, aleatorização e bloqueio como princípios do planejamento fatorial rigoroso \cite{ferreira2026pcc170_aula7}. Neste conjunto, porém, \texttt{Primary\_Use\_Case} é uma estratificação observada após a coleta, não um bloco definido previamente para controlar uma fonte de variação durante a execução.
+
+\begin{table}[H]
+\centering
+\caption{Tamanho dos blocos naturais por caso de uso principal da IA.}
+\label{tab:blocos}
+\small
+\begin{tabular}{lr}
+\toprule
+\textbf{Bloco (\texttt{Primary\_Use\_Case})} & \textbf{Observações} \\
+\midrule
+\texttt{Copywriting/Drafting} & 71 \\
+\texttt{Debugging/Troubleshooting} & 296 \\
+\texttt{Direct\_Answer\_Generation} & 67 \\
+\texttt{Ideation} & 64 \\
+\texttt{Summarizing\_Reading} & 62 \\
+\midrule
+\textbf{Total} & \textbf{560} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Os fatores A, B e C são características observadas, não condições manipuladas. Os blocos não foram definidos antes de um experimento nem atribuídos aleatoriamente. O guia da disciplina requer pelo menos $r=10$ replicações independentes por combinação, cada qual correspondendo a uma nova execução completa; os 70 registros observacionais por combinação não demonstram esse requisito e não podem ser contabilizados como $r=70$ \cite{ferreira2026pcc170_aula4}. A ordem experimental original não está disponível: o índice das linhas do CSV representa apenas a ordem de processamento da análise e não pode ser interpretado como sequência experimental.
+
+\subsection{Modelo estatístico e diagnósticos}
+
+Foi ajustado por mínimos quadrados o modelo fatorial completo com efeitos fixos para os cinco níveis do bloco:
 \[
-\text{Efeito}_j = \frac{\text{Contraste}_j}{4r} = \frac{\text{Contraste}_j}{280}, \quad
-SS_j = \frac{\text{Contraste}_j^2}{8r} = \frac{\text{Contraste}_j^2}{560}, \quad
-SE_{\text{efeito}} = \sqrt{\frac{MS_{\text{erro}}}{2r}}.
+Y_{ijkl}
+= \mu + \text{Bloco}_i
++ A_j + B_k + C_l
++ (AB)_{jk} + (AC)_{jl} + (BC)_{kl}
++ (ABC)_{jkl} + \varepsilon_{ijkl}.
 \]
-}
+Os sete termos fatoriais foram avaliados conjuntamente, controlando as diferenças entre blocos. Os efeitos são contrastes entre nível alto e nível baixo, ajustados pelos demais termos e pelos blocos. Foram utilizados intervalos de confiança de 95\% e testes bilaterais, com $\alpha=0,05$, em linha com os conceitos de inferência e análise fatorial discutidos nas aulas \cite{ferreira2026pcc170_aula6,ferreira2026pcc170_aula7}.
 
-\subsection{Protocolo de Validação, Pós-Hoc e Extensões}
+Os resíduos foram avaliados por gráficos de resíduos versus ajustados, distribuição por combinação, gráfico Q--Q e testes de Shapiro--Wilk, Levene e Breusch--Pagan \cite{ferreira2026pcc170_aula7,shapiro1965normality,brownforsythe1974variance,breusch1979test}. Todos os diagnósticos correspondem ao modelo fatorial bloqueado, sem covariáveis adicionais.
 
-Para garantir rigor estatístico completo, o fluxo analítico sobre a amostra principal ($r = 70$, $N = 560$) integrou:
-\begin{enumerate}
-  \item \textbf{Diagnóstico de Pressupostos:} Teste de Levene para homocedasticidade e Shapiro-Wilk para normalidade dos resíduos \cite{ferreira2026pcc170_aula5}.
-  \item \textbf{Bootstrap Não-Paramétrico ($B = 5000$):} Reamostragem com reposição dentro de cada uma das $8$ células (\texttt{seed=42}) \cite{ferreira2026pcc170_aula5,ferreira2026pcc170_aula6} para estimar erro padrão, viés, intervalos de confiança percentis de $95\%$ e $p$-valores bilaterais.
-  \item \textbf{Testes Globais e Pós-Hoc:} Confronto entre ANOVA One-Way + Tukey HSD e Kruskal-Wallis + Pós-Hoc de Dunn (com correção de empates e ajuste de Holm-Bonferroni), além de diferenças bootstrap pareadas nos $28$ pares, seguindo os princípios de comparação entre experimentos \cite{ferreira2026pcc170_aula6}.
-  \item \textbf{Alocação da Variação ($SST$):} Partição integral de $SST = SS_{\text{Modelo}} + SSE$ \cite{ferreira2026pcc170_aula7}, com validação Bootstrap de cada percentual de variância.
-  \item \textbf{ANCOVA e Superfície de Resposta (RSM):} Modelagem com covariáveis centradas para redução de $SSE$ e ajuste polinomial contínuo de 2ª ordem para captura de curvaturas e sinergias contínuas \cite{ferreira2026pcc170_aula7}.
-\end{enumerate}
-
-% ==============================================================================
 \section{Resultados Experimentais}
-% ==============================================================================
 
-\subsection{Evolução do Poder Estatístico ($r = 10 \to 30 \to 50 \to 70$)}
+\subsection{Ajuste do modelo e efeitos fatoriais}
 
-A Tabela~\ref{tab:evolucao_r} sintetiza a evolução dos parâmetros globais e das decisões de significância ao ampliar o número de réplicas por célula de $r = 10$ até $r = 70$. Enquanto na rodada inicial ($r = 10$, $N = 80$) aparentes tendências de interação ($AB = +0,0552$, $BC = -0,0452$) eram fruto de ruído amostral, a ampliação para $r = 30$ eliminou esses artefatos. Ao avançar para $r = 50$ ($N = 400$) e $r = 70$ ($N = 560$), a redução de $29\%$ no erro padrão ($0,0211 \to 0,0150$, coerente com $SE \propto 1/\sqrt{r}$) revelou o efeito positivo real do uso de GenAI ($B$) e a interação Estudo $\times$ Ansiedade ($AC$). A Figura~\ref{fig:comp_r30_r50_r70} ilustra o estreitamento progressivo dos intervalos de confiança de $95\%$.
-
-\begin{table}[H]
-\centering
-\caption{Comparativo histórico da evolução amostral no projeto fatorial $2^3 \times r$.}
-\label{tab:evolucao_r}
-{\small
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccc}
-\toprule
-\textbf{Métrica / Termo} & \textbf{$r=10$ ($N=80$)} & \textbf{$r=30$ ($N=240$)} & \textbf{$r=50$ ($N=400$)} & \textbf{$r=70$ ($N=560$)} \\
-\midrule
-$\text{GL}_{\text{erro}}$ & 72 & 232 & 392 & \textbf{552} \\
-$MS_{\text{erro}}$ & 0,025411 & 0,026749 & 0,029918 & \textbf{0,031574} \\
-$SE_{\text{efeito}}$ & 0,0356 & 0,0211 & 0,0173 & \textbf{0,0150} \\
-Margem IC 95\% & $\pm 0,0711$ & $\pm 0,0416$ & $\pm 0,0340$ & $\mathbf{\pm 0,0295}$ \\
-$F_{\text{modelo}}$ ($p$-valor) & 3,20 ($0,0051$) & 5,88 ($2,7\times 10^{-6}$) & 10,42 ($5,1\times 10^{-12}$) & \textbf{12,80 ($2,8\times 10^{-15}$)} \\
-\midrule
-Efeito A ($p$) & $+0,1493$ ($<0,001$) & $+0,1269$ ($<0,001$) & $+0,1384$ ($<0,001$) & $\mathbf{+0,1309}$ ($1,4\times 10^{-16}$) \\
-Efeito B ($p$) & $+0,0204$ ($0,570$) & $+0,0312$ ($0,140$) & $\mathbf{+0,0395}$ ($0,023$) & $\mathbf{+0,0442}$ ($0,0034$) \\
-Efeito AC ($p$) & $-0,0134$ ($0,708$) & $-0,0269$ ($0,204$) & $-0,0295$ ($0,089$) & $\mathbf{-0,0304}$ ($0,0437$) \\
-\bottomrule
-\end{tabular}%
-}
-}
-\end{table}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.90\textwidth]{69_comparativo_r30_r50_r70_efeitos_ic95.png}
-  \caption{Comparativo da evolução das estimativas de efeito e precisão (IC 95\%) entre $r = 30$, $r = 50$ e $r = 70$.}
-  \label{fig:comp_r30_r50_r70}
-\end{figure}
-
-\subsection{Resultados do Projeto Fatorial $2^3 \times 70$ ($N = 560$)}
-
-A Tabela~\ref{tab:espaco_r70} apresenta os resultados consolidados dos $8$ tratamentos na amostra balanceada de $r = 70$ réplicas. O tratamento \texttt{ab} ($A^+ B^+ C^-$) atingiu a maior média ($\bar{Y} = 0,3427$, $\sum Y = 23,9920$), enquanto o tratamento base \texttt{(1)} ($A^- B^- C^-$) apresentou o menor ganho ($\bar{Y} = 0,1440$, $\sum Y = 10,0820$).
+Na amostra de $N=560$, a média de $\Delta\text{GPA}$ foi $0,2370$. O modelo com blocos apresentou $R^2=17,78\%$, $R^2$ ajustado de $16,13\%$, MSE residual de $0,030396$ e RMSE de $0,17435$. O teste conjunto dos sete termos fatoriais, condicionado aos blocos, foi $F(7,548)=13,095$, $p=1,23\times10^{-15}$. Esse resultado indica associação global entre a classificação fatorial e a resposta dentro do modelo; não demonstra causalidade.
 
 \begin{table}[H]
 \centering
-\caption{Espaço fatorial experimental consolidado para $r = 70$ réplicas por célula ($N = 560$).}
-\label{tab:espaco_r70}
-{\small
+\caption{Efeitos fatoriais ajustados pelos blocos naturais.}
+\label{tab:efeitos}
+\scriptsize
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lclccc}
+\begin{tabular}{lrrrl}
 \toprule
-\textbf{Ensaio} & \textbf{Código ($A,B,C$)} & \textbf{Perfil Experimental} & \textbf{$n$} & \textbf{Total ($\sum Y$)} & \textbf{Média $\pm$ DP} \\
+\textbf{Termo} & \textbf{Efeito} & \textbf{IC 95\%} & \textbf{$p$-valor} & \textbf{Conclusão a $\alpha=0,05$} \\
 \midrule
-\texttt{(1)} & $(-1, -1, -1)$ & Est. Baixo, GenAI Baixo, Ans. Baixa & 70 & 10,0820 & $0,1440 \pm 0,1536$ \\
-\texttt{a}   & $(+1, -1, -1)$ & Est. Alto, GenAI Baixo, Ans. Baixa  & 70 & 20,3550 & $0,2908 \pm 0,1495$ \\
-\texttt{b}   & $(-1, +1, -1)$ & Est. Baixo, GenAI Alto, Ans. Baixa  & 70 & 11,6850 & $0,1669 \pm 0,2072$ \\
-\texttt{ab}  & $(+1, +1, -1)$ & Est. Alto, GenAI Alto, Ans. Baixa   & 70 & \textbf{23,9920} & $\mathbf{0,3427 \pm 0,1663}$ \\
-\texttt{c}   & $(-1, -1, +1)$ & Est. Baixo, GenAI Baixo, Ans. Alta  & 70 & 11,6440 & $0,1663 \pm 0,1703$ \\
-\texttt{ac}  & $(+1, -1, +1)$ & Est. Alto, GenAI Baixo, Ans. Alta   & 70 & 18,0730 & $0,2582 \pm 0,1712$ \\
-\texttt{bc}  & $(-1, +1, +1)$ & Est. Baixo, GenAI Alto, Ans. Alta   & 70 & 14,6060 & $0,2087 \pm 0,2026$ \\
-\texttt{abc} & $(+1, +1, +1)$ & Est. Alto, GenAI Alto, Ans. Alta    & 70 & 22,2580 & $0,3180 \pm 0,1916$ \\
-\midrule
-\textbf{Total} & --- & \textbf{8 Combinações Balanceadas} & \textbf{560} & \textbf{132,6950} & \textbf{Média Global: 0,2370} \\
+A -- Estudo tradicional & $+0,1304$ & $[0,1014;\ 0,1594]$ & $<0,001$ & Associação positiva significativa \\
+B -- Uso de GenAI & $+0,0450$ & $[0,0160;\ 0,0740]$ & 0,0024 & Associação positiva significativa \\
+AB -- Estudo $\times$ GenAI & $+0,0073$ & $[-0,0217;\ 0,0363]$ & 0,6204 & Não significativo \\
+C -- Ansiedade & $-0,0036$ & $[-0,0326;\ 0,0255]$ & 0,8094 & Não significativo \\
+AC -- Estudo $\times$ ansiedade & $-0,0288$ & $[-0,0578;\ 0,0003]$ & 0,0523 & Não significativo; limítrofe \\
+BC -- GenAI $\times$ ansiedade & $+0,0030$ & $[-0,0260;\ 0,0319]$ & 0,8414 & Não significativo \\
+ABC -- Interação tripla & $-0,0089$ & $[-0,0380;\ 0,0201]$ & 0,5457 & Não significativo \\
 \bottomrule
 \end{tabular}%
 }
-}
 \end{table}
 
-A Tabela~\ref{tab:anova_r70} detalha a ANOVA do projeto fatorial $2^3 \times 70$. O Fator $A$ (Estudo Tradicional) explica $11,85\%$ de $SST$ ($+0,1309$, $F = 76,01$, $p = 1,41 \times 10^{-16}$), seguido pelo Fator $B$ (Uso de GenAI) com $+0,0442$ ($F = 8,68$, $p = 0,0034$) e pela interação $AC$ ($-0,0304$, $F = 4,09$, $p = 0,0437$). As Figuras~\ref{fig:r70_principais}, \ref{fig:r70_pareto}, \ref{fig:r70_ac} e \ref{fig:r70_dispersao} exibem individualmente os efeitos principais, o diagrama de Pareto ($|t|$), a interação $A \times C$ e a dispersão das $70$ réplicas por tratamento.
-
-\begin{table}[H]
-\centering
-\caption{Tabela ANOVA completa do projeto fatorial $2^3 \times 70$ ($N = 560$, $MS_{\text{erro}} = 0,031574$).}
-\label{tab:anova_r70}
-{\scriptsize
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccl}
-\toprule
-\textbf{Fonte de Variação} & \textbf{Contraste} & \textbf{Efeito (IC 95\%)} & \textbf{SS} & \textbf{$F_0$} & \textbf{$p$-valor} & \textbf{Decisão} \\
-\midrule
-\textbf{A (Estudo Trad.)} & $+36,661$ & $+0,1309$ $[+0,101;\, +0,160]$ & 2,400052 & \textbf{76,0145} & $1,41\times 10^{-16}$ & \textbf{Alt. Sig.} \\
-\textbf{B (Uso de GenAI)} & $+12,387$ & $+0,0442$ $[+0,015;\, +0,074]$ & 0,273996 & \textbf{8,6780} & $0,0034$ & \textbf{Sig.} \\
-\textbf{AC (Estudo $\times$ Ans.)} & $-8,499$ & $-0,0304$ $[-0,060;\, -0,001]$ & 0,128988 & \textbf{4,0853} & $0,0437$ & \textbf{Sig.} \\
-AB (Estudo $\times$ GenAI) & $+3,257$ & $+0,0116$ $[-0,018;\, +0,041]$ & 0,018943 & 0,6000 & 0,4389 & Não Sig. \\
-BC (GenAI $\times$ Ans.) & $+1,907$ & $+0,0068$ $[-0,023;\, +0,036]$ & 0,006494 & 0,2057 & 0,6504 & Não Sig. \\
-ABC (Tríplice) & $-0,811$ & $-0,0029$ $[-0,032;\, +0,027]$ & 0,001175 & 0,0372 & 0,8471 & Não Sig. \\
-C (Ansiedade) & $+0,467$ & $+0,0017$ $[-0,028;\, +0,031]$ & 0,000389 & 0,0123 & 0,9116 & Não Sig. \\
-\midrule
-\textbf{Modelo (GL = 7)} & --- & --- & 2,830036 & \textbf{12,8047} & $2,78\times 10^{-15}$ & $R^2=13,97\%$ \\
-\textbf{Erro ($SSE$, GL = 552)} & --- & --- & 17,428622 & --- & --- & $86,03\%$ de $SST$ \\
-\textbf{Total ($SST$, GL = 559)} & --- & --- & 20,258658 & --- & --- & $100,00\%$ \\
-\bottomrule
-\end{tabular}%
-}
-}
-\end{table}
-
-\textbf{Pressupostos e Estabilidade Multi-Semente:} O teste de Levene confirmou homocedasticidade ($F = 1,0019$, $p = 0,4288$). O teste de Shapiro-Wilk indicou leve desvio nas caudas ($W = 0,9755$, $p = 4,63 \times 10^{-8}$), esperado em $N = 560$, motivando a validação não-paramétrica via Bootstrap e Kruskal-Wallis. Na checagem com $10$ sementes aleatórias independentes ($r = 70$), o Fator $A$ foi significativo em $\mathbf{10/10}$ sementes ($\bar{E} = +0,1141 \pm 0,0125$), o Fator $B$ em $4/10$ sementes ($\bar{E} = +0,0212 \pm 0,0184$) e a interação $AC$ em $1/10$ sementes ($\bar{E} = -0,0029 \pm 0,0186$), evidenciando que $AC$ é um sinal limítrofe dependente da amostra sorteada.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.88\textwidth]{64_fatorial_r70_efeitos_principais.png}
-  \caption{Efeitos principais ($A$, $B$, $C$) com intervalos de confiança de $95\%$ ($r = 70$, $N = 560$).}
-  \label{fig:r70_principais}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.88\textwidth]{67_fatorial_r70_pareto_efeitos.png}
-  \caption{Diagrama de Pareto dos efeitos padronizados ($|t|$) frente ao limiar crítico $t_{0,025;\,552} = 1,964$.}
-  \label{fig:r70_pareto}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.88\textwidth]{85_fatorial_r70_interacao_a_vs_c.png}
-  \caption{Gráfico de interação $A \times C$ (Estudo Tradicional $\times$ Ansiedade) para $r = 70$.}
-  \label{fig:r70_ac}
-\end{figure}
+Condicionalmente ao modelo e aos blocos, o nível alto de estudo tradicional esteve associado a aumento estimado de 0,1304 ponto em $\Delta\text{GPA}$ em relação ao nível baixo. Para o uso de GenAI, a diferença estimada foi $+0,0450$. Esses contrastes são ajustados e associativos. A interação A$\times$C apresentou $p=0,0523$ e intervalo de confiança que inclui zero; portanto, não é estatisticamente significativa ao nível de 5\%, apesar da proximidade do limiar.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.90\textwidth]{68_fatorial_r70_dispersao_replicas_8_tratamentos.png}
-  \caption{Desempenho e dispersão das $70$ réplicas individuais nos $8$ tratamentos ($N = 560$).}
-  \label{fig:r70_dispersao}
+  \caption{Distribuição das 70 observações em cada combinação fatorial. O termo ``réplicas'' presente no título da figura original não significa que essas unidades constituam réplicas experimentais independentes.}
+  \label{fig:dispersao_r70}
 \end{figure}
 
-\subsection{Validação via Bootstrap Não-Paramétrico ($B = 5000$)}
-
-A Tabela~\ref{tab:bootstrap} confronta as estimativas paramétricas da ANOVA com a reamostragem Bootstrap ($B = 5000$, semente $42$). Verificou-se \textbf{concordância de $100\%$ ($7/7$ fontes)}, viés máximo de $0,0002$ e $SE_{\text{boot}} \in [0,0146;\, 0,0152]$ praticamente idêntico ao $SE_{\text{param}} = 0,0150$. A interação $AC$ teve significância reforçada ($p_{\text{boot}} = 0,0404$, IC $[-0,0600;\, -0,0012]$). As Figuras~\ref{fig:boot_ic} e \ref{fig:boot_dist} apresentam a comparação dos ICs e as distribuições empíricas das $5000$ reamostragens.
+\subsection{Contribuição da blocagem}
 
 \begin{table}[H]
 \centering
-\caption{Comparativo Paramétrico vs.\ Bootstrap ($B = 5000$) para $r = 70$ ($N = 560$).}
-\label{tab:bootstrap}
-{\scriptsize
-\begin{tabular}{lcccccc}
+\caption{Comparação descritiva dos modelos fatoriais sem e com blocos.}
+\label{tab:comparacao_blocos}
+\small
+\begin{tabular}{lrr}
 \toprule
-\textbf{Fonte} & \textbf{Efeito} & \textbf{IC 95\% Param.} & \textbf{$p_{\text{param}}$} & \textbf{IC 95\% Boot.} & \textbf{$p_{\text{boot}}$} & \textbf{Viés} \\
+\textbf{Modelo} & \textbf{$R^2$} & \textbf{MSE residual} \\
 \midrule
-\textbf{A} & $+0,1309$ & $[+0,1014;\, +0,1604]$ & $<0,0001$ & $[+0,1010;\, +0,1616]$ & $<0,0001$ & $0,0000$ \\
-\textbf{B} & $+0,0442$ & $[+0,0147;\, +0,0737]$ & $0,0034$ & $[+0,0151;\, +0,0736]$ & $0,0028$ & $-0,0002$ \\
-\textbf{AC} & $-0,0304$ & $[-0,0599;\, -0,0009]$ & $0,0437$ & $[-0,0600;\, -0,0012]$ & $0,0404$ & $0,0000$ \\
-AB & $+0,0116$ & $[-0,0179;\, +0,0411]$ & $0,4389$ & $[-0,0183;\, +0,0416]$ & $0,4420$ & $+0,0001$ \\
-C & $+0,0017$ & $[-0,0278;\, +0,0312]$ & $0,9116$ & $[-0,0273;\, +0,0315]$ & $0,9108$ & $+0,0001$ \\
-BC & $+0,0068$ & $[-0,0227;\, +0,0363]$ & $0,6504$ & $[-0,0221;\, +0,0361]$ & $0,6656$ & $-0,0002$ \\
-ABC & $-0,0029$ & $[-0,0324;\, +0,0266]$ & $0,8471$ & $[-0,0315;\, +0,0254]$ & $0,8416$ & $0,0000$ \\
+Fatorial sem blocos & 13,97\% & 0,031574 \\
+Fatorial com cinco blocos naturais & 17,78\% & 0,030396 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A inclusão dos blocos elevou o $R^2$ em 3,81 pontos percentuais e reduziu o MSE residual em 3,73\%. Essa diferença quantifica a melhora descritiva do ajuste nesta amostra; não é uma estimativa causal nem demonstra redução experimentalmente comprovada do erro. Os tamanhos desiguais dos blocos e das células dentro dos blocos também devem ser considerados.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.94\textwidth]{90_blocagem_heatmap_bloco_tratamento_r70.png}
+  \caption{Médias de $\Delta\text{GPA}$ por combinação fatorial e bloco natural.}
+  \label{fig:heatmap_blocos}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.90\textwidth]{98_variacao_entre_blocos_tratamentos_r70.png}
+  \caption{Variação das médias das combinações fatoriais entre os cinco blocos naturais.}
+  \label{fig:variacao_blocos}
+\end{figure}
+
+\section{Diagnósticos dos Resíduos}
+
+Os diagnósticos da Tabela~\ref{tab:diagnosticos} foram calculados sobre os resíduos do modelo $\texttt{GPA\_Delta} \sim \texttt{Primary\_Use\_Case} + A*B*C$.
+
+\begin{table}[H]
+\centering
+\caption{Testes de diagnóstico dos resíduos do modelo fatorial com blocos.}
+\label{tab:diagnosticos}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrp{0.42\textwidth}}
+\toprule
+\textbf{Diagnóstico} & \textbf{Estatística} & \textbf{$p$-valor} & \textbf{Avaliação} \\
+\midrule
+Shapiro--Wilk & $W=0,9851$ & 0,000017 & Evidência de desvio da normalidade \\
+Levene, por combinação & $F=0,7533$ & 0,6268 & Sem evidência de variâncias diferentes a 5\% \\
+Breusch--Pagan & $LM=3,7807$ & 0,0518 & Limítrofe; não rejeita a 5\%, mas requer cautela \\
 \bottomrule
 \end{tabular}
 }
 \end{table}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.88\textwidth]{70_bootstrap_vs_parametrico_ic95.png}
-  \caption{Comparativo dos intervalos de confiança de $95\%$: Paramétrico (ANOVA) vs.\ Bootstrap ($B = 5000$).}
-  \label{fig:boot_ic}
-\end{figure}
+O teste de Shapiro--Wilk rejeita a hipótese de normalidade dos resíduos. A inspeção do gráfico Q--Q deve ser interpretada em conjunto com essa evidência; não se afirma que os resíduos sejam normais. Levene não detectou diferenças de dispersão entre combinações ao nível de 5\%. O $p$-valor de Breusch--Pagan está muito próximo desse limiar: embora não haja rejeição formal a $\alpha=0,05$, a evidência é limítrofe e não permite afirmar homocedasticidade comprovada. A aula de projetos fatoriais também recomenda examinar independência por resíduos em relação à ordem do experimento; como essa ordem não foi registrada, essa suposição não pôde ser avaliada \cite{ferreira2026pcc170_aula7}. Essas limitações restringem a força das inferências dos testes.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{71_bootstrap_distribuicoes_7_efeitos.png}
-  \caption{Distribuições Bootstrap ($B = 5000$) dos sete efeitos fatoriais estimados em $r = 70$.}
-  \label{fig:boot_dist}
+  \includegraphics[width=0.90\textwidth]{94_residuos_vs_ajustados_blocagem_r70.png}
+  \caption{Resíduos em função dos valores ajustados pelo modelo fatorial com blocos.}
+  \label{fig:residuos_ajustados}
 \end{figure}
-
-\subsection{ANOVA + Tukey HSD vs.\ Kruskal-Wallis + Dunn com Bootstrap}
-
-Os testes globais confirmaram diferenças expressivas entre os $8$ tratamentos tanto na via paramétrica ($F(7, 552) = 12,8047$, $p = 2,75 \times 10^{-15}$, $\eta^2 = 0,1397$, $\omega^2 = 0,1286$; $F_{\text{boot}} \in [8,88;\, 20,33]$) quanto na não-paramétrica ($H(7) = 85,2552$, $p = 1,16 \times 10^{-15}$, $\varepsilon^2 = 0,1418$; $H_{\text{boot}} \in [62,23;\, 123,57]$).
-
-Nos $28$ contrastes pareados, Tukey HSD apontou $13/28$ pares significativos, enquanto Dunn (ajuste de Holm) e Bootstrap pareado (ajuste de Holm) apontaram $14/28$ pares, com \textbf{concordância de $96,43\%$ ($27/28$ pares)} entre Tukey e Dunn. A única divergência ocorreu em \texttt{ac - ab} ($\Delta = -0,0846$): significativo em Dunn ($p_{\text{Holm}} = 0,0373$, por imunidade dos postos ao outlier negativo $-0,369$ em \texttt{ab}) e não significativo em Tukey ($p_{\text{adj}} = 0,0933$). As Figuras~\ref{fig:tukey_28} e \ref{fig:cld_28} apresentam os intervalos de Tukey e os agrupamentos por letras (CLD).
+\clearpage
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.88\textwidth]{75_anova_tukey_hsd_28_pares.png}
-  \caption{Intervalos de confiança de $95\%$ (Tukey HSD) para todos os $28$ pares de tratamentos.}
-  \label{fig:tukey_28}
+  \includegraphics[width=0.90\textwidth]{95_residuos_por_combinacao_fatorial_blocagem_r70.png}
+  \caption{Distribuição dos resíduos nas oito combinações fatoriais.}
+  \label{fig:residuos_combinacao}
 \end{figure}
+\clearpage
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.88\textwidth]{78_tratamentos_r70_medias_medianas_cld.png}
-  \caption{Médias e medianas Bootstrap ($B = 5000$) com agrupamentos pós-hoc (CLD) de Tukey e Dunn.}
-  \label{fig:cld_28}
+  \includegraphics[width=0.84\textwidth]{96_qq_residuos_blocagem_r70.png}
+  \caption{Gráfico Q--Q dos resíduos padronizados do modelo bloqueado.}
+  \label{fig:qq_residuos}
 \end{figure}
+\clearpage
 
-\subsection{Alocação da Variação ($SST$) e Investigação do Erro Experimental ($SSE$)}
+\section{Discussão e Caracterização Final}
 
-A Tabela~\ref{tab:alocacao_sst} apresenta a partição completa de $SST = 20,258658$ validada por Bootstrap ($B = 5000$), ilustrada individualmente nas Figuras~\ref{fig:sst_barras} e \ref{fig:sst_sse_dist}.
+\subsection{Interpretação e aplicação}
 
-\begin{table}[H]
-\centering
-\caption{Alocação da variação total ($SST$) e erro experimental ($SSE$) em $r = 70$ com Bootstrap ($B = 5000$).}
-\label{tab:alocacao_sst}
-{\small
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lccccc}
-\toprule
-\textbf{Fonte de Variação} & \textbf{GL} & \textbf{$SS$ Param.} & \textbf{Alocação (\%)} & \textbf{Boot.\ Média (\%)} & \textbf{Boot.\ IC 95\% (\%)} \\
-\midrule
-\textbf{A (Estudo Tradicional)} & 1 & 2,400052 & \textbf{11,85\%} & 12,00\% & $[7,47;\, 17,11]\%$ \\
-\textbf{B (Uso de GenAI)} & 1 & 0,273996 & \textbf{1,35\%} & 1,53\% & $[0,15;\, 3,92]\%$ \\
-\textbf{AC (Estudo $\times$ Ansiedade)} & 1 & 0,128988 & \textbf{0,64\%} & 0,79\% & $[0,01;\, 2,46]\%$ \\
-Demais termos (AB, BC, ABC, C) & 4 & 0,027001 & 0,13\% & --- & $[0,00;\, 1,15]\%$ \\
-\midrule
-\textbf{Modelo Global (Tratamentos)} & 7 & 2,830036 & \textbf{13,97\%} & 15,06\% & $[10,12;\, 20,50]\%$ \\
-\textbf{Erro Experimental ($SSE$)} & 552 & 17,428622 & \textbf{86,03\%} & 84,94\% & $[79,50;\, 89,88]\%$ \\
-\textbf{Total Corrigido ($SST$)} & 559 & 20,258658 & 100,00\% & 100,00\% & --- \\
-\bottomrule
-\end{tabular}%
-}
-}
-\end{table}
+Os resultados podem orientar a descrição de padrões observados na coorte e a formulação de hipóteses para estudos posteriores sobre desempenho acadêmico e uso de GenAI. Em particular, as associações ajustadas de estudo tradicional e uso de GenAI com $\Delta\text{GPA}$ merecem investigação prospectiva. Os coeficientes deste estudo não devem ser usados para prever o efeito de intervir nas horas de estudo, no uso de GenAI ou na ansiedade, pois os fatores não foram randomizados e podem existir variáveis de confusão.
 
-Uma investigação empírica específica sobre os $86,03\%$ de $SSE$ demonstrou que esse valor é esperado em dados educacionais e não compromete a validade da inferência: (i) $\approx 69,7\%$ correspondem à variabilidade humana intrínseca não medida (mesmo incluindo todas as $12$ covariáveis da base, $R^2_{\max} = 30,32\%$); (ii) $\approx 12,3\%$ decorrem de covariáveis omitidas do arranjo $2^3$ (\texttt{Skill\_Retention\_Score}, $r = +0,2618$; \texttt{Pre\_Semester\_GPA}, $r = -0,1314$; \texttt{Tool\_Diversity}, $r = +0,1290$; \texttt{Perceived\_AI\_Dependency}, $r = -0,1177$); e (iii) $\approx 4,0\%$ advêm da dicotomização dos fatores contínuos na mediana. Como $r = 70$ reduziu $SE$ para $0,0150$ e o teste de Levene confirmou homocedasticidade ($p = 0,4288$), o erro elevado foi plenamente compensado pelo tamanho amostral.
+Não foi identificada evidência estatística de efeito principal de ansiedade nem das interações AB, AC, BC ou ABC ao nível de 5\%. O resultado de AC é limítrofe, mas seu intervalo de confiança inclui zero e seu $p$-valor excede 0,05; não deve ser reportado como efeito confirmado.
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.88\textwidth]{79_alocacao_variacao_sst_r70_barras.png}
-  \caption{Alocação percentual da variação total ($SST$) entre termos fatoriais e erro experimental ($SSE$).}
-  \label{fig:sst_barras}
-\end{figure}
+A blocagem por caso de uso principal adicionou informação descritiva ao modelo: o erro residual foi menor e o $R^2$ foi maior do que no modelo sem blocos. Contudo, os blocos são categorias observadas, não blocos experimentais planejados. A distribuição desbalanceada, com 296 observações em \texttt{Debugging/Troubleshooting} e entre 62 e 71 nas demais categorias, impede interpretar essa diferença como validação de uma estratégia de randomização.
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.88\textwidth]{80_alocacao_variacao_bootstrap_sse_vs_modelo.png}
-  \caption{Distribuições Bootstrap ($B = 5000$) da parcela explicada pelo modelo ($R^2$) versus erro experimental ($SSE/SST$).}
-  \label{fig:sst_sse_dist}
-\end{figure}
+\subsection{Limitações e requisitos experimentais}
 
-% ==============================================================================
-\section{Caracterização e Análises Finais: ANCOVA e RSM}
-% ==============================================================================
-
-Como aplicação final do estudo para redução de erro residual e otimização contínua de rotina acadêmica, avaliaram-se modelos de Análise de Covariância (ANCOVA) e Superfície de Resposta Quadrática (RSM de 2ª ordem) sobre os mesmos $N = 560$ estudantes (Tabela~\ref{tab:ancova_rsm} e Figura~\ref{fig:comp_modelos}).
-
-\begin{table}[H]
-\centering
-\caption{Comparação global de ajuste entre Fatorial $2^3$, ANCOVA e RSM ($N = 560$).}
-\label{tab:ancova_rsm}
-{\small
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccccc}
-\toprule
-\textbf{Modelo} & \textbf{GL (Mod/Erro)} & \textbf{$R^2$ (\%)} & \textbf{$R^2_{\text{aj}}$ (\%)} & \textbf{$SSE$ (\%)} & \textbf{$MS_{\text{erro}}$} & \textbf{AIC} \\
-\midrule
-1. Fatorial $2^3$ (Baseline) & 7 / 552 & 13,97\% & 12,88\% & 86,03\% & 0,031574 & $-337,89$ \\
-2. ANCOVA-1 (+ \texttt{Pre\_GPA}) & 8 / 551 & 15,47\% & 14,24\% & 84,53\% & 0,031081 & $-345,72$ \\
-\textbf{3. ANCOVA-2 (+ 4 Covariáveis)} & 11 / 548 & \textbf{23,77\%} & \textbf{22,24\%} & \textbf{76,23\%} & \textbf{0,028179} & \textbf{$-397,66$} \\
-4. Contínuo Linear + Interações & 7 / 552 & 18,00\% & 16,96\% & 82,00\% & 0,030093 & $-364,78$ \\
-\textbf{5. RSM Quadrática (2ª Ordem)} & 9 / 550 & \textbf{19,50\%} & \textbf{18,18\%} & \textbf{80,50\%} & \textbf{0,029651} & \textbf{$-371,10$} \\
-\bottomrule
-\end{tabular}%
-}
-}
-\end{table}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.88\textwidth]{81_comparativo_r2_mse_fatorial_ancova_rsm.png}
-  \caption{Comparação da variância explicada ($R^2$) e do erro experimental ($SSE$) entre Fatorial $2^3$, ANCOVA e RSM.}
-  \label{fig:comp_modelos}
-\end{figure}
-
-\subsection{Reavaliação na ANCOVA}
-
-Ao controlar pelas quatro covariáveis centradas na ANCOVA-2, o $SSE$ caiu de $86,03\%$ para $76,23\%$ ($MS_{\text{erro}}$ reduzido em $10,8\%$), fortalecendo todos os efeitos significativos: Fator $A = +0,1097$ ($p < 10^{-12}$), Fator $B = +0,0606$ ($p = 0,0002$) e interação $AC = -0,0327$ ($p = 0,0215$).
-
-\subsection{Superfície de Resposta Quadrática (RSM de 2ª Ordem)}
-
-Preservando a escala contínua das variáveis centradas na média ($\bar{x}_A = 11,48\text{ h}$, $\bar{x}_B = 10,08\text{ h}$, $\bar{x}_C = 4,60$), a RSM revelou dois fenômenos não-lineares ocultos pela dicotomização binária:
-\begin{itemize}
-  \item \textbf{Curvatura negativa em GenAI ($x_B^2$):} $\beta_{BB} = -0,000209$ ($t = -3,035$, $p = 0,0025$), comprovando \textbf{retornos decrescentes (saturação)} em cargas horárias excessivas de GenAI.
-  \item \textbf{Sinergia contínua Estudo $\times$ GenAI ($x_A \cdot x_B$):} $\beta_{AB} = +0,000485$ ($t = +2,743$, $p = 0,0063$), demonstrando que o uso de GenAI gera maior retorno acadêmico quando associado a maior volume de estudo tradicional.
-\end{itemize}
-No domínio observado $[P_5, P_{95}]$, a otimização da superfície (Figura~\ref{fig:rsm_contorno}) indica ganho máximo previsto de $\Delta\text{GPA} = +0,4803$ para $19,52\text{ h/sem}$ de estudo tradicional, $29,42\text{ h/sem}$ de GenAI e ansiedade $3,51$. A Figura~\ref{fig:rsm_curva} confirma a resposta essencialmente linear do estudo tradicional ($p = 0,5079$ para $x_A^2$).
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.88\textwidth]{83_rsm_superficie_contorno_estudo_vs_genai.png}
-  \caption{Superfície de resposta (contorno) de $\Delta\text{GPA}$ em função do estudo tradicional e uso de GenAI.}
-  \label{fig:rsm_contorno}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.88\textwidth]{84_rsm_curva_marginal_estudo.png}
-  \caption{Curva marginal quadrática (RSM) do estudo tradicional sobre $\Delta\text{GPA}$ com banda de confiança de $95\%$.}
-  \label{fig:rsm_curva}
-\end{figure}
-
-% ==============================================================================
-\section{Discussão}
-% ==============================================================================
-
-\subsection{Avaliação da Hipótese Geral}
-
-Confrontando a hipótese geral formulada \textit{a priori} com as evidências obtidas em $r = 70$, Bootstrap, Pós-Hoc, ANCOVA e RSM:
 \begin{enumerate}
-  \item \textbf{Estudo Tradicional ($A$):} Plenamente corroborado como principal determinante do ganho acadêmico ($+0,1309$, $10/10$ sementes significativas), atuando de forma robusta em todos os modelos.
-  \item \textbf{Uso de GenAI ($B$):} Corroborado como ganho positivo real, porém modesto ($+0,0442$, cerca de $3\times$ menor que $A$), sujeito à saturação quadrática ($x_B^2 < 0$) e potencializado pelo estudo tradicional ($x_A \cdot x_B > 0$).
-  \item \textbf{Ansiedade ($C$):} O efeito principal isolado não se confirmou ($p = 0,9116$). Embora a interação $AC$ tenha sido significativa na semente $123$ ($p = 0,0404$ no Bootstrap) e fortalecida na ANCOVA-2 ($p = 0,0215$), sua replicabilidade em $10$ sementes ($1/10$) recomenda interpretá-la com cautela como sinal condicional.
+  \item Os fatores são atributos observados e não foram manipulados; não há inferência causal.
+  \item \texttt{Primary\_Use\_Case} é um estrato natural e desbalanceado, não um bloco experimental planejado.
+  \item O guia requer pelo menos 10 réplicas independentes por combinação; os 70 registros por célula são observações de estudantes, não execuções experimentais independentes demonstradas \cite{ferreira2026pcc170_aula4}.
+  \item A normalidade dos resíduos foi rejeitada pelo teste de Shapiro--Wilk; o teste de Breusch--Pagan apresentou resultado limítrofe.
+  \item A ordem original de execução não está registrada. A sequência do CSV é apenas de processamento.
+  \item A versão e a referência primária da base devem ser confirmadas antes da entrega definitiva.
 \end{enumerate}
 
-\subsection{Limitações do Estudo}
+Para atender plenamente ao requisito de replicação experimental, um estudo futuro deverá definir um protocolo ético e viável, especificar unidades experimentais e fatores manipuláveis, planejar blocos antes da coleta, randomizar a ordem de execução e registrar unidade, tratamento, bloco, horário, resposta e eventuais falhas. Não se deve preencher retroativamente a ordem experimental com a ordem das linhas do CSV.
 
-As conclusões devem ser lidas considerando três limitações: (i) trata-se de base observacional transversal pública, sem alocação aleatória de intervenção pedagógica, impedindo inferência causal estrita; (ii) cerca de $70\%$ da variância de $\Delta\text{GPA}$ decorre de fatores individuais não registrados no conjunto de dados; e (iii) a dicotomização pela mediana no arranjo $2^3$ transfere cerca de $4\%$ de variação contínua para o erro residual, limitação superada na extensão via RSM.
-
-% ==============================================================================
 \section{Conclusões e Trabalhos Futuros}
-% ==============================================================================
 
-Este trabalho demonstrou a importância do dimensionamento adequado de réplicas em projetos fatoriais $2^k \times r$: ampliar de $r = 10$ para $r = 70$ eliminou falsos indícios de interação, reduziu o erro padrão em $29\%$ e permitiu quantificar com precisão tanto o papel dominante do estudo tradicional quanto o efeito modesto e saturável da GenAI. A convergência entre ANOVA, Bootstrap ($B = 5000$), Tukey HSD, Kruskal-Wallis, Dunn e ANCOVA confere elevada robustez às conclusões.
+Na análise com 70 observações por combinação, o modelo fatorial com cinco blocos naturais encontrou associação global entre os termos fatoriais e $\Delta\text{GPA}$. Os efeitos ajustados de estudo tradicional e uso de GenAI foram positivos e significativos; os demais termos não atingiram significância de 5\%. A inclusão dos blocos reduziu o MSE residual em 3,73\% em relação ao modelo sem blocos, resultado descritivo e condicionado à amostra observacional.
 
-Como trabalhos futuros, propõe-se: (a) conduzir experimentos longitudinais controlados (RCT) com intervenções reais de estudo guiado combinado à GenAI; (b) ajustar modelos hierárquicos multinível considerando subáreas STEM e políticas institucionais; e (c) formular otimização multiobjetivo que maximize $\Delta\text{GPA}$ e retenção de habilidades minimizando a dependência percebida de IA.
+Os diagnósticos apontaram não normalidade e possível heterogeneidade limítrofe, devendo os testes ser interpretados com cautela. Como não houve randomização, manipulação dos fatores ou registro da ordem de execução, as conclusões são associativas e não demonstram causalidade nem equivalem à conclusão de um experimento controlado com $r=70$ réplicas independentes.
+
+Como trabalhos futuros, recomenda-se confirmar a proveniência da base, discutir com o docente a adequação do estudo observacional ao escopo da disciplina e, se necessário, planejar coleta experimental independente com blocos e ordem aleatorizada.
 
 \clearpage
 \bibliographystyle{plain}

@@ -1,0 +1,228 @@
+{
+  "pipeline_run_id": "dedbdb7b4b804c03961db12f6e3ed2b7",
+  "status": "completed",
+  "started_at_utc": "2026-12-13T17:17:17+00:00",
+  "finished_at_utc": "2026-12-13T17:19:07+00:00",
+  "source_dataset": "/home/wagner/pcc170/csv/ai_student_impact_dataset.csv",
+  "source_dataset_sha256": "4d911088c4b12d60a450a9acae6b606f4119ebbb48679518e427a4fc00778472",
+  "execution_scope": "reproducao_de_analise_observacional",
+  "experimental_run_order_available": false,
+  "sampling_seed_documented_in_existing_scripts": 123,
+  "bootstrap_seed_documented_in_existing_scripts": 42,
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "cpu_count": 12,
+  "package_versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2"
+  },
+  "steps": [
+    {
+      "index": 1,
+      "script": "executar_analise.py",
+      "description": "AED: qualidade, estatísticas e gráficos iniciais (figuras 01-10).",
+      "status": "completed",
+      "started_at_utc": "2026-12-13T17:17:17+00:00",
+      "return_code": 0,
+      "finished_at_utc": "2026-12-13T17:17:24+00:00"
+    },
+    {
+      "index": 2,
+      "script": "estratificacao_delta_gpa.py",
+      "description": "Estratificação descritiva do Delta GPA (figuras 11-15).",
+      "status": "completed",
+      "started_at_utc": "2026-12-13T17:17:24+00:00",
+      "return_code": 0,
+      "finished_at_utc": "2026-12-13T17:17:27+00:00"
+    },
+    {
+      "index": 3,
+      "script": "analise_stem_por_ano.py",
+      "description": "Análise complementar STEM por ano (figuras 16-20).",
+      "status": "completed",
+      "started_at_utc": "2026-12-13T17:17:27+00:00",
+      "return_code": 0,
+      "finished_at_utc": "2026-12-13T17:17:31+00:00"
+    },
+    {
+      "index": 4,
+      "script": "analise_pdf_projeto_fatorial.py",
+      "description": "Distribuições e viabilidade das células fatoriais (figuras 21-28).",
+      "status": "completed",
+      "started_at_utc": "2026-12-13T17:17:31+00:00",
+      "return_code": 0,
+      "finished_at_utc": "2026-12-13T17:17:39+00:00"
+    },
+    {
+      "index": 5,
+      "script": "analise_variancia_amplitude.py",
+      "description": "Variâncias e amplitudes por tratamento (figuras 29-30).",
+      "status": "completed",
+      "started_at_utc": "2026-12-13T17:17:39+00:00",
+      "return_code": 0,
+      "finished_at_utc": "2026-12-13T17:17:42+00:00"
+    },
+    {
+      "index": 6,
+      "script": "analise_covariancia_correlacao.py",
+      "description": "Covariâncias e correlações entre fatores e resposta (figuras 31-34).",
+      "status": "completed",
+      "started_at_utc": "2026-12-13T17:17:42+00:00",
+      "return_code": 0,
+      "finished_at_utc": "2026-12-13T17:17:45+00:00"
+    },
+    {
+      "index": 7,
+      "script": "gerar_graficos_correlacao_fatores.py",
+      "description": "Associações dos fatores com a resposta (figuras 35-37).",
+      "status": "completed",
+      "started_at_utc": "2026-12-13T17:17:45+00:00",
+      "return_code": 0,
+      "finished_at_utc": "2026-12-13T17:17:49+00:00"
+    },
+    {
+      "index": 8,
+      "script": "gerar_graficos_pares_e_interacao.py",
+      "description": "Associações entre fatores e interação exploratória (figuras 38-41).",
+      "status": "completed",
+      "started_at_utc": "2026-12-13T17:17:49+00:00",
+      "return_code": 0,
+      "finished_at_utc": "2026-12-13T17:17:53+00:00"
+    },
+    {
+      "index": 9,
+      "script": "analise_outliers_fatores.py",
+      "description": "Valores extremos e sua influência descritiva (figuras 42-46).",
+      "status": "completed",
+      "started_at_utc": "2026-12-13T17:17:53+00:00",
+      "return_code": 0,
+      "finished_at_utc": "2026-12-13T17:17:56+00:00"
+    },
+    {
+      "index": 10,
+      "script": "executar_projeto_fatorial_2k_r10.py",
+      "description": "Análise fatorial exploratória com 10 observações por célula.",
+      "status": "completed",
+      "started_at_utc": "2026-12-13T17:17:56+00:00",
+      "return_code": 0,
+      "finished_at_utc": "2026-12-13T17:18:01+00:00"
+    },
+    {
+      "index": 11,
+      "script": "executar_projeto_fatorial_2k_r30.py",
+      "description": "Análise fatorial exploratória com 30 observações por célula.",
+      "status": "completed",
+      "started_at_utc": "2026-12-13T17:18:01+00:00",
+      "return_code": 0,
+      "finished_at_utc": "2026-12-13T17:18:06+00:00"
+    },
+    {
+      "index": 12,
+      "script": "executar_projeto_fatorial_2k_r50.py",
+      "description": "Análise fatorial exploratória com 50 observações por célula.",
+      "status": "completed",
+      "started_at_utc": "2026-12-13T17:18:06+00:00",
+      "return_code": 0,
+      "finished_at_utc": "2026-12-13T17:18:11+00:00"
+    },
+    {
+      "index": 13,
+      "script": "executar_projeto_fatorial_2k_r70.py",
+      "description": "Análise fatorial exploratória principal com 70 observações por célula.",
+      "status": "completed",
+      "started_at_utc": "2026-12-13T17:18:11+00:00",
+      "return_code": 0,
+      "finished_at_utc": "2026-12-13T17:18:15+00:00"
+    },
+    {
+      "index": 14,
+      "script": "auditar_comparacao_r30_r50.py",
+      "description": "Auditoria das amostras e comparação dos resultados fatoriais.",
+      "status": "completed",
+      "started_at_utc": "2026-12-13T17:18:15+00:00",
+      "return_code": 0,
+      "finished_at_utc": "2026-12-13T17:18:19+00:00"
+    },
+    {
+      "index": 15,
+      "script": "executar_bootstrap_r70.py",
+      "description": "Incerteza dos efeitos por bootstrap estratificado nas células.",
+      "status": "completed",
+      "started_at_utc": "2026-12-13T17:18:19+00:00",
+      "return_code": 0,
+      "finished_at_utc": "2026-12-13T17:18:26+00:00"
+    },
+    {
+      "index": 16,
+      "script": "executar_anova_kw_posthoc_bootstrap_r70.py",
+      "description": "Comparações globais e pós-hoc dos oito grupos.",
+      "status": "completed",
+      "started_at_utc": "2026-12-13T17:18:26+00:00",
+      "return_code": 0,
+      "finished_at_utc": "2026-12-13T17:18:37+00:00"
+    },
+    {
+      "index": 17,
+      "script": "executar_alocacao_variacao_r70_bootstrap.py",
+      "description": "Partição da variação e incerteza por bootstrap.",
+      "status": "completed",
+      "started_at_utc": "2026-12-13T17:18:37+00:00",
+      "return_code": 0,
+      "finished_at_utc": "2026-12-13T17:18:41+00:00"
+    },
+    {
+      "index": 18,
+      "script": "executar_ancova_e_rsm_r70.py",
+      "description": "Modelos complementares com covariáveis e superfície de resposta.",
+      "status": "completed",
+      "started_at_utc": "2026-12-13T17:18:41+00:00",
+      "return_code": 0,
+      "finished_at_utc": "2026-12-13T17:18:46+00:00"
+    },
+    {
+      "index": 19,
+      "script": "executar_complementos_v2_r70.py",
+      "description": "Interação A x C em análise complementar.",
+      "status": "completed",
+      "started_at_utc": "2026-12-13T17:18:46+00:00",
+      "return_code": 0,
+      "finished_at_utc": "2026-12-13T17:18:49+00:00"
+    },
+    {
+      "index": 20,
+      "script": "executar_blocagem_estabilidade_decisao_r70.py",
+      "description": "Blocos naturais, efeitos ajustados e estabilidade.",
+      "status": "completed",
+      "started_at_utc": "2026-12-13T17:18:49+00:00",
+      "return_code": 0,
+      "finished_at_utc": "2026-12-13T17:18:53+00:00"
+    },
+    {
+      "index": 21,
+      "script": "gerar_diagnosticos_residuos_blocagem_r70.py",
+      "description": "Resíduos, homocedasticidade e limites da ordem dos registros.",
+      "status": "completed",
+      "started_at_utc": "2026-12-13T17:18:53+00:00",
+      "return_code": 0,
+      "finished_at_utc": "2026-12-13T17:18:57+00:00"
+    },
+    {
+      "index": 22,
+      "script": "gerar_figuras_relatorio_legenda_abaixo.py",
+      "description": "Figuras diagramadas para o relatório final em LaTeX.",
+      "status": "completed",
+      "started_at_utc": "2026-12-13T17:18:57+00:00",
+      "return_code": 0,
+      "finished_at_utc": "2026-12-13T17:19:07+00:00"
+    }
+  ],
+  "observation_register": "/home/wagner/pcc170/nova_entrega/execucoes/dedbdb7b4b804c03961db12f6e3ed2b7/registro_observacoes_fatoriais.csv",
+  "observation_count": 560,
+  "observations_per_factorial_cell": 70,
+  "experiment_run_order_column": "empty; the source dataset has no experimental run-order record",
+  "final_report": "/home/wagner/pcc170/nova_entrega/RELATORIO_FINAL_PROJETO_DOE.md"
+}

@@ -1,19 +1,11 @@
 \babel@toc {brazilian}{}\relax 
-\contentsline {figure}{\numberline {1}{\ignorespaces Distribuição da variável de resposta $\Delta \text {GPA}$ na coorte STEM Junior ($N_{\text {pop}} = 3.279$).}}{3}{figure.caption.5}%
-\contentsline {figure}{\numberline {2}{\ignorespaces Distribuição do Fator A (Horas de Estudo Tradicional) na população STEM Junior.}}{4}{figure.caption.6}%
-\contentsline {figure}{\numberline {3}{\ignorespaces Distribuição do Fator B (Horas Semanais de Uso de GenAI) na população STEM Junior.}}{4}{figure.caption.7}%
-\contentsline {figure}{\numberline {4}{\ignorespaces Distribuição do Fator C (Nível de Ansiedade em Exames) na população STEM Junior.}}{5}{figure.caption.8}%
-\contentsline {figure}{\numberline {5}{\ignorespaces Comparativo da evolução das estimativas de efeito e precisão (IC 95\%) entre $r = 30$, $r = 50$ e $r = 70$.}}{8}{figure.caption.12}%
-\contentsline {figure}{\numberline {6}{\ignorespaces Efeitos principais ($A$, $B$, $C$) com intervalos de confiança de $95\%$ ($r = 70$, $N = 560$).}}{9}{figure.caption.15}%
-\contentsline {figure}{\numberline {7}{\ignorespaces Diagrama de Pareto dos efeitos padronizados ($|t|$) frente ao limiar crítico $t_{0,025;\,552} = 1,964$.}}{10}{figure.caption.16}%
-\contentsline {figure}{\numberline {8}{\ignorespaces Gráfico de interação $A \times C$ (Estudo Tradicional $\times $ Ansiedade) para $r = 70$.}}{10}{figure.caption.17}%
-\contentsline {figure}{\numberline {9}{\ignorespaces Desempenho e dispersão das $70$ réplicas individuais nos $8$ tratamentos ($N = 560$).}}{11}{figure.caption.18}%
-\contentsline {figure}{\numberline {10}{\ignorespaces Comparativo dos intervalos de confiança de $95\%$: Paramétrico (ANOVA) vs.\ Bootstrap ($B = 5000$).}}{12}{figure.caption.20}%
-\contentsline {figure}{\numberline {11}{\ignorespaces Distribuições Bootstrap ($B = 5000$) dos sete efeitos fatoriais estimados em $r = 70$.}}{12}{figure.caption.21}%
-\contentsline {figure}{\numberline {12}{\ignorespaces Intervalos de confiança de $95\%$ (Tukey HSD) para todos os $28$ pares de tratamentos.}}{13}{figure.caption.22}%
-\contentsline {figure}{\numberline {13}{\ignorespaces Médias e medianas Bootstrap ($B = 5000$) com agrupamentos pós-hoc (CLD) de Tukey e Dunn.}}{14}{figure.caption.23}%
-\contentsline {figure}{\numberline {14}{\ignorespaces Alocação percentual da variação total ($SST$) entre termos fatoriais e erro experimental ($SSE$).}}{15}{figure.caption.25}%
-\contentsline {figure}{\numberline {15}{\ignorespaces Distribuições Bootstrap ($B = 5000$) da parcela explicada pelo modelo ($R^2$) versus erro experimental ($SSE/SST$).}}{15}{figure.caption.26}%
-\contentsline {figure}{\numberline {16}{\ignorespaces Comparação da variância explicada ($R^2$) e do erro experimental ($SSE$) entre Fatorial $2^3$, ANCOVA e RSM.}}{16}{figure.caption.28}%
-\contentsline {figure}{\numberline {17}{\ignorespaces Superfície de resposta (contorno) de $\Delta \text {GPA}$ em função do estudo tradicional e uso de GenAI.}}{17}{figure.caption.29}%
-\contentsline {figure}{\numberline {18}{\ignorespaces Curva marginal quadrática (RSM) do estudo tradicional sobre $\Delta \text {GPA}$ com banda de confiança de $95\%$.}}{18}{figure.caption.30}%
+\contentsline {figure}{\numberline {1}{\ignorespaces Distribuição da variável de resposta $\Delta \text {GPA}$ na coorte STEM/Júnior ($N=3.279$).}}{3}{figure.caption.5}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Distribuição do tempo semanal de estudo tradicional e mediana utilizada para definir o Fator A.}}{4}{figure.caption.6}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Distribuição do uso semanal de GenAI e mediana utilizada para definir o Fator B.}}{4}{figure.caption.7}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Distribuição do nível de ansiedade em exames e mediana utilizada para definir o Fator C.}}{5}{figure.caption.8}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Distribuição das 70 observações em cada combinação fatorial. O termo ``réplicas'' presente no título da figura original não significa que essas unidades constituam réplicas experimentais independentes.}}{8}{figure.caption.13}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Médias de $\Delta \text {GPA}$ por combinação fatorial e bloco natural.}}{9}{figure.caption.15}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Variação das médias das combinações fatoriais entre os cinco blocos naturais.}}{9}{figure.caption.16}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Resíduos em função dos valores ajustados pelo modelo fatorial com blocos.}}{10}{figure.caption.18}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Distribuição dos resíduos nas oito combinações fatoriais.}}{11}{figure.caption.19}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Gráfico Q--Q dos resíduos padronizados do modelo bloqueado.}}{12}{figure.caption.20}%

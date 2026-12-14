@@ -1,0 +1,38 @@
+\begin{thebibliography}{1}
+
+\bibitem{breusch1979test}
+Trevor~S. Breusch and Adrian~R. Pagan.
+\newblock A simple test for heteroscedasticity and random coefficient variation.
+\newblock {\em Econometrica}, 47(5):1287--1294, 1979.
+
+\bibitem{brownforsythe1974variance}
+Morton~B. Brown and Alan~B. Forsythe.
+\newblock Robust tests for the equality of variances.
+\newblock {\em Journal of the American Statistical Association}, 69(346):364--367, 1974.
+
+\bibitem{ferreira2026pcc170_aula4}
+Carlos Henrique~Gomes Ferreira.
+\newblock Aula 4 -- guia e descrição do projeto prático ({PCC170}).
+\newblock Notas de aula da disciplina PCC170, DECOM/UFOP, 2026.
+
+\bibitem{ferreira2026pcc170_aula6}
+Carlos Henrique~Gomes Ferreira.
+\newblock Aula 6 -- comparação entre experimentos.
+\newblock Notas de aula da disciplina PCC170, DECOM/UFOP, 2026.
+
+\bibitem{ferreira2026pcc170_aula7}
+Carlos Henrique~Gomes Ferreira.
+\newblock Aula 7 -- projetos fatoriais ($2^k$ e $2^k r$).
+\newblock Notas de aula da disciplina PCC170, DECOM/UFOP, 2026.
+
+\bibitem{jadon2025impact}
+Lavesh Jadon.
+\newblock Impact of {AI} on students.
+\newblock Kaggle Datasets, 2025.
+
+\bibitem{shapiro1965normality}
+Samuel~S. Shapiro and Martin~B. Wilk.
+\newblock An analysis of variance test for normality (complete samples).
+\newblock {\em Biometrika}, 52(3--4):591--611, 1965.
+
+\end{thebibliography}

@@ -2,7 +2,7 @@
   "amostra": "r=70 por célula (N=560)",
   "B_bootstrap": 5000,
   "semente_bootstrap": 42,
-  "tempo_bootstrap_s": 7.26,
+  "tempo_bootstrap_s": 6.78,
   "anova_oneway": {
     "F": 12.8047,
     "df_entre": 7,

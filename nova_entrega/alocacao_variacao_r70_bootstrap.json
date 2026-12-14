@@ -4,7 +4,7 @@
   "N_total": 560,
   "B_bootstrap": 5000,
   "semente": 42,
-  "tempo_execucao_s": 0.65,
+  "tempo_execucao_s": 0.63,
   "tabela_alocacao": [
     {
       "Fonte_de_Variacao": "A (Estudo Tradicional)",

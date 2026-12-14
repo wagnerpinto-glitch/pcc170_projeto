@@ -1,12 +1,16 @@
 {
-  "projeto": "Fatorial 2^3 com 70 repetições (r = 70)",
+  "projeto": "Classificação fatorial observacional 2^3; 70 observações por célula",
+  "natureza_dados": "observacional; fatores não atribuídos pelo pesquisador",
+  "aleatorizacao_experimental": false,
+  "ordem_execucao_experimental_registrada": false,
+  "unidade_observacional": "Student_ID",
   "populacao_stem_junior": 3279,
   "limiares_medianas": {
     "A_Traditional_Study_Hours": 10.91,
     "B_Weekly_GenAI_Hours": 7.46,
     "C_Anxiety_Level_During_Exams": 4.0
   },
-  "r_replicates": 70,
+  "observations_per_cell": 70,
   "N_total": 560,
   "media_global_Y": 0.237,
   "ss_total": 20.258658,
@@ -140,13 +144,14 @@
   ],
   "treatments_table": [
     {
-      "run_order": 1,
+      "yates_order": 1,
       "treatment_yates": "(1)",
+      "experiment_execution_order": null,
       "A_study": "-",
       "B_genai": "-",
       "C_anxiety": "-",
-      "n_replicates": 70,
-      "replicates_y": [
+      "n_observations": 70,
+      "observed_y": [
         0.239,
         0.211,
         0.222,
@@ -227,13 +232,14 @@
       "range_Y": 0.806
     },
     {
-      "run_order": 2,
+      "yates_order": 2,
       "treatment_yates": "a",
+      "experiment_execution_order": null,
       "A_study": "+",
       "B_genai": "-",
       "C_anxiety": "-",
-      "n_replicates": 70,
-      "replicates_y": [
+      "n_observations": 70,
+      "observed_y": [
         0.235,
         0.435,
         0.357,
@@ -314,13 +320,14 @@
       "range_Y": 0.847
     },
     {
-      "run_order": 3,
+      "yates_order": 3,
       "treatment_yates": "b",
+      "experiment_execution_order": null,
       "A_study": "-",
       "B_genai": "+",
       "C_anxiety": "-",
-      "n_replicates": 70,
-      "replicates_y": [
+      "n_observations": 70,
+      "observed_y": [
         0.117,
         0.146,
         0.108,
@@ -401,13 +408,14 @@
       "range_Y": 1.452
     },
     {
-      "run_order": 4,
+      "yates_order": 4,
       "treatment_yates": "ab",
+      "experiment_execution_order": null,
       "A_study": "+",
       "B_genai": "+",
       "C_anxiety": "-",
-      "n_replicates": 70,
-      "replicates_y": [
+      "n_observations": 70,
+      "observed_y": [
         0.208,
         0.514,
         0.436,
@@ -488,13 +496,14 @@
       "range_Y": 1.028
     },
     {
-      "run_order": 5,
+      "yates_order": 5,
       "treatment_yates": "c",
+      "experiment_execution_order": null,
       "A_study": "-",
       "B_genai": "-",
       "C_anxiety": "+",
-      "n_replicates": 70,
-      "replicates_y": [
+      "n_observations": 70,
+      "observed_y": [
         0.321,
         0.069,
         0.175,
@@ -575,13 +584,14 @@
       "range_Y": 0.814
     },
     {
-      "run_order": 6,
+      "yates_order": 6,
       "treatment_yates": "ac",
+      "experiment_execution_order": null,
       "A_study": "+",
       "B_genai": "-",
       "C_anxiety": "+",
-      "n_replicates": 70,
-      "replicates_y": [
+      "n_observations": 70,
+      "observed_y": [
         0.346,
         0.038,
         0.234,
@@ -662,13 +672,14 @@
       "range_Y": 0.812
     },
     {
-      "run_order": 7,
+      "yates_order": 7,
       "treatment_yates": "bc",
+      "experiment_execution_order": null,
       "A_study": "-",
       "B_genai": "+",
       "C_anxiety": "+",
-      "n_replicates": 70,
-      "replicates_y": [
+      "n_observations": 70,
+      "observed_y": [
         0.234,
         0.183,
         0.296,
@@ -749,13 +760,14 @@
       "range_Y": 1.094
     },
     {
-      "run_order": 8,
+      "yates_order": 8,
       "treatment_yates": "abc",
+      "experiment_execution_order": null,
       "A_study": "+",
       "B_genai": "+",
       "C_anxiety": "+",
-      "n_replicates": 70,
-      "replicates_y": [
+      "n_observations": 70,
+      "observed_y": [
         0.402,
         0.369,
         0.484,

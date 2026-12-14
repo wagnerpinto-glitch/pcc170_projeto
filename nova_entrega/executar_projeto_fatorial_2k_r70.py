@@ -1,6 +1,5 @@
 """
-Script: Execução Formal do Projeto Fatorial 2^k * r (2^3 com r = 70 réplicas)
-Técnica Obrigatória: Arranjo Fatorial Completo 2^3 com 70 Replicações Independentes (N = 560)
+Script: Análise fatorial exploratória de dados observacionais (2^3, 70 observações/célula)
 População-Alvo: Estudantes STEM Junior (N_pop = 3.279)
 Destino: /home/wagner/pcc170/nova_entrega
 
@@ -50,7 +49,7 @@ sub['A'] = np.where(sub['Traditional_Study_Hours']     >= med_A, 1, -1)
 sub['B'] = np.where(sub['Weekly_GenAI_Hours']           >= med_B, 1, -1)
 sub['C'] = np.where(sub['Anxiety_Level_During_Exams']   >= med_C, 1, -1)
 
-# r = 70 réplicas por célula
+# 70 observações amostradas por célula; não são execuções experimentais independentes.
 r            = 70
 k            = 3
 n_treatments = 2**k   # 8
@@ -74,13 +73,14 @@ for idx, (lbl, (a, b, c)) in enumerate(zip(yates_labels, yates_tuples), 1):
     y_vals = cell_data['GPA_Delta'].values
     cell_groups.append(y_vals)
     treatment_records.append({
-        'run_order': idx,
+        'yates_order': idx,
         'treatment_yates': lbl,
+        'experiment_execution_order': None,
         'A_study':   '+' if a == 1 else '-',
         'B_genai':   '+' if b == 1 else '-',
         'C_anxiety': '+' if c == 1 else '-',
-        'n_replicates': int(len(y_vals)),
-        'replicates_y': [round(float(v), 4) for v in y_vals],
+        'n_observations': int(len(y_vals)),
+        'observed_y': [round(float(v), 4) for v in y_vals],
         'total_Y': round(float(y_vals.sum()), 4),
         'mean_Y':  round(float(y_vals.mean()), 4),
         'var_s2':  round(float(y_vals.var(ddof=1)), 6),
@@ -169,14 +169,18 @@ for idx, name in enumerate(effects_names):
 df_anova = pd.DataFrame(anova_rows)
 
 anova_summary = {
-    'projeto': 'Fatorial 2^3 com 70 repetições (r = 70)',
+    'projeto': 'Classificação fatorial observacional 2^3; 70 observações por célula',
+    'natureza_dados': 'observacional; fatores não atribuídos pelo pesquisador',
+    'aleatorizacao_experimental': False,
+    'ordem_execucao_experimental_registrada': False,
+    'unidade_observacional': 'Student_ID',
     'populacao_stem_junior': int(N_pop),
     'limiares_medianas': {
         'A_Traditional_Study_Hours':     round(med_A, 4),
         'B_Weekly_GenAI_Hours':          round(med_B, 4),
         'C_Anxiety_Level_During_Exams':  round(med_C, 4)
     },
-    'r_replicates': r,
+    'observations_per_cell': r,
     'N_total': n_total,
     'media_global_Y':    round(float(effects[0]), 4),
     'ss_total':          round(ss_total, 6),
@@ -212,7 +216,7 @@ df_anova.to_csv(os.path.join(OUTPUT_DIR, 'tabela_anova_projeto_fatorial_2k_r70.c
 df_treatments.to_csv(os.path.join(OUTPUT_DIR, 'tabela_tratamentos_projeto_fatorial_2k_r70.csv'), index=False)
 exp_df.to_csv(os.path.join(OUTPUT_DIR, 'amostra_experimental_560_alunos.csv'), index=False)
 
-print(f"[r=70] N={n_total} | MS_erro={ms_error:.6f} | SE={se_effect:.4f} | IC95%=±{ci_effect_margin:.4f} | R²={r_squared:.2f}% | F_modelo={f_model:.4f} (p={p_model:.2e})")
+print(f"[70 observações/célula] N={n_total} | MS_erro={ms_error:.6f} | SE={se_effect:.4f} | IC95%=±{ci_effect_margin:.4f} | R²={r_squared:.2f}% | F_modelo={f_model:.4f} (p={p_model:.2e})")
 
 # ============================================================
 # GRÁFICOS DO PROJETO FATORIAL r=70
