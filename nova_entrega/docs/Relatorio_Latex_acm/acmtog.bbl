@@ -1,0 +1,160 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{10}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[Breusch and Pagan(1979)]%
+        {breusch1979test}
+\bibfield{author}{\bibinfo{person}{Trevor~S. Breusch} {and}
+  \bibinfo{person}{Adrian~R. Pagan}.} \bibinfo{year}{1979}\natexlab{}.
+\newblock \showarticletitle{A Simple Test for Heteroscedasticity and Random
+  Coefficient Variation}.
+\newblock \bibinfo{journal}{\emph{Econometrica}} \bibinfo{volume}{47},
+  \bibinfo{number}{5} (\bibinfo{year}{1979}), \bibinfo{pages}{1287--1294}.
+\newblock
+\href{https://doi.org/10.2307/1911963}{doi:\nolinkurl{10.2307/1911963}}
+
+
+\bibitem[Brown and Forsythe(1974)]%
+        {brownforsythe1974variance}
+\bibfield{author}{\bibinfo{person}{Morton~B. Brown} {and}
+  \bibinfo{person}{Alan~B. Forsythe}.} \bibinfo{year}{1974}\natexlab{}.
+\newblock \showarticletitle{Robust Tests for the Equality of Variances}.
+\newblock \bibinfo{journal}{\emph{J. Amer. Statist. Assoc.}}
+  \bibinfo{volume}{69}, \bibinfo{number}{346} (\bibinfo{year}{1974}),
+  \bibinfo{pages}{364--367}.
+\newblock
+\href{https://doi.org/10.1080/01621459.1974.10482955}{doi:\nolinkurl{10.1080/01621459.1974.10482955}}
+
+
+\bibitem[Cassady and Johnson(2002)]%
+        {cassady2002cognitive}
+\bibfield{author}{\bibinfo{person}{Jerrell~C. Cassady} {and}
+  \bibinfo{person}{Ronald~E. Johnson}.} \bibinfo{year}{2002}\natexlab{}.
+\newblock \showarticletitle{Cognitive test anxiety and academic performance}.
+\newblock \bibinfo{journal}{\emph{Contemporary Educational Psychology}}
+  \bibinfo{volume}{27}, \bibinfo{number}{2} (\bibinfo{year}{2002}),
+  \bibinfo{pages}{270--295}.
+\newblock
+
+
+\bibitem[Efron and Tibshirani(1993)]%
+        {efron1993bootstrap}
+\bibfield{author}{\bibinfo{person}{Bradley Efron} {and}
+  \bibinfo{person}{Robert~J. Tibshirani}.} \bibinfo{year}{1993}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{An Introduction to the Bootstrap}}.
+\newblock \bibinfo{publisher}{Chapman \& Hall}, \bibinfo{address}{New York}.
+\newblock
+
+
+\bibitem[Han et~al\mbox{.}(2022)]%
+        {han2022analysis}
+\bibfield{author}{\bibinfo{person}{J.~W. Han}, \bibinfo{person}{J. Park}, {and}
+  \bibinfo{person}{H. Lee}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Analysis of the effect of an artificial
+  intelligence chatbot educational program on non-face-to-face classes: a
+  quasi-experimental study}.
+\newblock \bibinfo{journal}{\emph{BMC Medical Education}} \bibinfo{volume}{22},
+  \bibinfo{number}{1} (\bibinfo{year}{2022}), \bibinfo{pages}{830}.
+\newblock
+\href{https://doi.org/10.1186/s12909-022-03898-3}{doi:\nolinkurl{10.1186/s12909-022-03898-3}}
+
+
+\bibitem[Jadon(2025)]%
+        {jadon2025impact}
+\bibfield{author}{\bibinfo{person}{Lavesh Jadon}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{Impact of {AI} on Students}.
+\newblock \bibinfo{howpublished}{Kaggle Datasets}.
+\newblock
+\urldef\tempurl%
+\url{https://www.kaggle.com/datasets/laveshjadon/ai-impact-on-students}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Labadze et~al\mbox{.}(2023)]%
+        {labadze2023role}
+\bibfield{author}{\bibinfo{person}{L. Labadze}, \bibinfo{person}{M. Grigolia},
+  {and} \bibinfo{person}{L. Machaidze}.} \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{Role of {AI} chatbots in education: systematic
+  literature review}.
+\newblock \bibinfo{journal}{\emph{International Journal of Educational
+  Technology in Higher Education}} \bibinfo{volume}{20}, \bibinfo{number}{1}
+  (\bibinfo{year}{2023}), \bibinfo{pages}{56}.
+\newblock
+\href{https://doi.org/10.1186/s41239-023-00426-1}{doi:\nolinkurl{10.1186/s41239-023-00426-1}}
+
+
+\bibitem[Pekrun et~al\mbox{.}(2002)]%
+        {pekrun2002academic}
+\bibfield{author}{\bibinfo{person}{Reinhard Pekrun}, \bibinfo{person}{Thomas
+  Goetz}, \bibinfo{person}{Wolfram Titz}, {and} \bibinfo{person}{Raymond~P.
+  Perry}.} \bibinfo{year}{2002}\natexlab{}.
+\newblock \showarticletitle{Academic emotions in students' self-regulated
+  learning and achievement: A program of qualitative and quantitative
+  research}.
+\newblock \bibinfo{journal}{\emph{Educational Psychologist}}
+  \bibinfo{volume}{37}, \bibinfo{number}{2} (\bibinfo{year}{2002}),
+  \bibinfo{pages}{91--105}.
+\newblock
+
+
+\bibitem[Shapiro and Wilk(1965)]%
+        {shapiro1965normality}
+\bibfield{author}{\bibinfo{person}{Samuel~S. Shapiro} {and}
+  \bibinfo{person}{Martin~B. Wilk}.} \bibinfo{year}{1965}\natexlab{}.
+\newblock \showarticletitle{An Analysis of Variance Test for Normality
+  (Complete Samples)}.
+\newblock \bibinfo{journal}{\emph{Biometrika}} \bibinfo{volume}{52},
+  \bibinfo{number}{3--4} (\bibinfo{year}{1965}), \bibinfo{pages}{591--611}.
+\newblock
+\href{https://doi.org/10.1093/biomet/52.3-4.591}{doi:\nolinkurl{10.1093/biomet/52.3-4.591}}
+
+
+\bibitem[Vieriu and Petrea(2025)]%
+        {vieriu2025impact}
+\bibfield{author}{\bibinfo{person}{A.-M. Vieriu} {and} \bibinfo{person}{G.
+  Petrea}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{The Impact of Artificial Intelligence ({AI}) on
+  Students' Academic Development}.
+\newblock \bibinfo{journal}{\emph{Education Sciences}} \bibinfo{volume}{15},
+  \bibinfo{number}{3} (\bibinfo{year}{2025}), \bibinfo{pages}{343}.
+\newblock
+\href{https://doi.org/10.3390/educsci15030343}{doi:\nolinkurl{10.3390/educsci15030343}}
+
+
+\end{thebibliography}

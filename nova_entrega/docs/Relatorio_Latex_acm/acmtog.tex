@@ -1,0 +1,169 @@
+\documentclass[sigconf,screen]{acmart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath}
+\graphicspath{{figuras/}}
+
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+\acmConference[PCC170]{Projeto e Análise de Experimentos}{2026}{Curitiba, Brasil}
+
+\title{Associações entre estudo tradicional, uso de GenAI e ansiedade no rendimento acadêmico}
+\author{Wagner Tironi Pinto}
+\affiliation{
+  \institution{Universidade Federal do Paraná}
+  \city{Curitiba}
+  \country{Brasil}
+}
+
+\begin{abstract}
+Este estudo examina de forma observacional a associação entre estudo tradicional, uso de inteligência artificial generativa (GenAI), ansiedade em exames e a variação do desempenho acadêmico. A resposta é $\Delta\text{GPA}=\text{GPA}_{\text{pós}}-\text{GPA}_{\text{pré}}$. A amostra da coorte STEM/Júnior contém 3.279 estudantes. Para o arranjo fatorial $2^3$, foram selecionadas 70 observações em cada uma das oito combinações obtidas pelos cortes nas medianas ($N=560$). Um modelo fatorial completo foi ajustado com o caso de uso principal da IA como bloco natural. O modelo apresentou $R^2=17,78\%$ e MSE residual de $0,030396$, melhorando o ajuste descritivo em relação ao modelo sem blocos. Estudo tradicional ($+0,1304$; IC 95\% $[0,1014;\,0,1594]$) e uso de GenAI ($+0,0450$; IC 95\% $[0,0160;\,0,0740]$) exibiram associações positivas significativas. Ansiedade e as interações não foram significativas ao nível de 5\%. Os resultados não são causais: fatores não foram manipulados, não houve aleatorização e a amostra não fornece réplicas experimentais independentes.
+\end{abstract}
+
+\keywords{desempenho acadêmico; GenAI; estudo tradicional; ansiedade; planejamento fatorial; dados observacionais}
+
+\begin{CCSXML}
+<ccs2012>
+<concept>
+<concept_id>10010405.10010489.10010490</concept_id>
+<concept_desc>Applied computing~Education~Learning management systems</concept_desc>
+<concept_significance>500</concept_significance>
+</concept>
+<concept>
+<concept_id>10002950.10003648.10003662</concept_id>
+<concept_desc>Mathematics of computing~Statistical analysis</concept_desc>
+<concept_significance>300</concept_significance>
+</concept>
+</ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Applied computing~Education~Learning management systems}
+\ccsdesc[300]{Mathematics of computing~Statistical analysis}
+
+\begin{document}
+\maketitle
+
+\section{Introdução}
+O uso de ferramentas de inteligência artificial generativa em ambientes educacionais cresce em paralelismo com questões sobre ganho de aprendizagem, dependência tecnológica e bem-estar acadêmico. Estudos recentes investigam o papel dos chatbots na educação e o impacto potencial da IA no desenvolvimento estudantil \cite{han2022analysis,labadze2023role,vieriu2025impact}. Em paralelo, ansiedade acadêmica pode modular a resposta dos estudantes a exigências cognitivas \cite{cassady2002cognitive,pekrun2002academic}.
+
+Esta pesquisa organiza o problema em um arranjo fatorial $2^3$. Os fatores são o estudo tradicional (A), o uso semanal de GenAI (B) e o nível de ansiedade em exames (C). Cada fator é dicotomizado pela mediana da coorte STEM/Júnior. O objetivo é estimar efeitos principais e interações sobre $\Delta\text{GPA}$ e verificar se diferenças observadas persistem após considerar o caso de uso principal da IA como bloco natural.
+
+A contribuição central é metodológica e interpretativa: avalia-se a estrutura fatorial em dados observacionais, separando associação de causalidade e examinando a robustez dos resultados por meio de blocagem, bootstrap e diagnóstico de resíduos.
+
+\section{Dados e método}
+\subsection{Fonte e amostra}
+A base pública \textit{AI Impact on Students} contém 50.000 registros e foi publicada por Lavesh Jadon no Kaggle \cite{jadon2025impact}. A análise utiliza os 3.279 estudantes identificados como \texttt{Junior} da área STEM. A unidade observacional é o estudante, identificado por \texttt{Student\_ID}. Nenhum fator foi atribuído pelo pesquisador.
+
+\begin{table}[t]
+\small
+\caption{Fatores e cortes medianos.}
+\label{tab:fatores}
+\begin{tabular}{llcc}
+\toprule
+\textbf{Fator} & \textbf{Variável} & \textbf{$-$} & \textbf{$+$}\\
+\midrule
+A & Estudo tradicional & $<10,91$ h & $\geq10,91$ h\\
+B & Uso de GenAI & $<7,46$ h & $\geq7,46$ h\\
+C & Ansiedade & $<4$ & $\geq4$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Delineamento observacional}
+O cruzamento dos fatores produz oito combinações. Para analisar um arranjo balanceado, foram usadas 70 observações por combinação ($N=560$). Esse procedimento não transforma unidades observacionais em réplicas experimentais independentes. A ordem das linhas do arquivo representa processamento, não execução experimental.
+
+O modelo ajustado foi
+\[
+Y_{ijkl}=\mu+\mathrm{Bloco}_i+A_j+B_k+C_l+(AB)_{jk}
++(AC)_{jl}+(BC)_{kl}+(ABC)_{jkl}+\varepsilon_{ijkl},
+\]
+em que $Y$ é $\Delta\text{GPA}$ e o bloco corresponde aos cinco níveis de \texttt{Primary\_Use\_Case}. O modelo completo com efeitos fixos foi estimado por mínimos quadrados. Os intervalos têm nível nominal de 95\%.
+
+\subsection{Software e validação}
+Os cálculos foram realizados em Python 3.12.3 com NumPy, pandas, SciPy e statsmodels. As suposições foram examinadas por resíduos versus ajustados, Q--Q, Shapiro--Wilk, Levene e Breusch--Pagan \cite{shapiro1965normality,brownforsythe1974variance,breusch1979test}. Os intervalos bootstrap foram obtidos por reamostragem com 5.000 replicações \cite{efron1993bootstrap}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{obs_01_distribuicoes_e_cortes.png}
+\caption{Distribuições da resposta e dos fatores na coorte STEM/Júnior.}
+\label{fig:distribuicoes}
+\end{figure}
+
+\section{Resultados}
+Na coorte, $\Delta\text{GPA}$ apresentou média de 0,2404 (DP 0,1932). Na amostra fatorial, a média foi 0,2370. O modelo com blocos obteve $R^2=17,78\%$, $R^2_{\mathrm{aj}}=16,13\%$, MSE residual $0,030396$ e RMSE $0,17435$. O teste conjunto dos sete termos fatoriais foi significativo: $F(7,548)=13,095$, $p<0,001$.
+
+
+\begin{table}[t]
+\small
+\caption{Efeitos fatoriais ajustados pelos cinco blocos naturais.}
+\label{tab:efeitos}
+\begin{tabular}{lrrl}
+\toprule
+\textbf{Termo} & \textbf{Efeito} & \textbf{IC 95\%} & \textbf{$p$}\\
+\midrule
+A & $+0,1304$ & $[0,1014;0,1594]$ & $<0,001$\\
+B & $+0,0450$ & $[0,0160;0,0740]$ & 0,0024\\
+AB & $+0,0073$ & $[-0,0217;0,0363]$ & 0,6204\\
+C & $-0,0036$ & $[-0,0326;0,0255]$ & 0,8094\\
+AC & $-0,0288$ & $[-0,0578;0,0003]$ & 0,0523\\
+BC & $+0,0030$ & $[-0,0260;0,0319]$ & 0,8414\\
+ABC & $-0,0089$ & $[-0,0380;0,0201]$ & 0,5457\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Os níveis altos de A e B estão associados a maiores valores de $\Delta\text{GPA}$, depois do ajuste pelos demais termos e pelos blocos. A ansiedade não apresentou efeito principal significativo. A interação A$\times$C foi limítrofe ($p=0,0523$), mas seu intervalo inclui zero e não deve ser interpretada como efeito confirmado.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{67_fatorial_r70_pareto_efeitos.png}
+\caption{Efeitos padronizados no arranjo $2^3$ ($N=560$).}
+\label{fig:pareto}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{68_fatorial_r70_dispersao_replicas_8_tratamentos.png}
+\caption{Observações por combinação fatorial. Os títulos originais não caracterizam essas unidades como réplicas independentes.}
+\label{fig:celulas}
+\end{figure}
+
+\subsection{Blocos e incerteza}
+A inclusão dos cinco blocos naturais elevou o $R^2$ de 13,97\% para 17,78\% e reduziu o MSE residual em 3,73\%. Essa melhora é descritiva da amostra, pois os blocos não foram definidos nem randomizados antes da coleta. Os intervalos paramétricos e bootstrap foram concordantes para os efeitos relevantes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{90_blocagem_heatmap_bloco_tratamento_r70.png}
+\caption{Médias de $\Delta\text{GPA}$ por bloco natural e combinação fatorial.}
+\label{fig:blocos}
+\end{figure}
+
+\subsection{Diagnósticos e robustez}
+Os resíduos apresentaram desvio da normalidade (Shapiro--Wilk $W=0,9851$, $p<0,001$). Levene não encontrou heterogeneidade entre combinações ($p=0,6268$), enquanto Breusch--Pagan ficou próximo do limiar ($p=0,0518$). O gráfico Q--Q e a distribuição dos resíduos reforçam cautela com as inferências paramétricas.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{94_residuos_vs_ajustados_blocagem_r70.png}
+\caption{Resíduos versus valores ajustados do modelo com blocos.}
+\label{fig:residuos}
+\end{figure}
+
+\section{Discussão}
+Os resultados indicam que estudo tradicional e uso de GenAI estão associados a maior ganho acadêmico nesta coorte. Esse padrão pode orientar estudos prospectivos, mas não sustenta recomendação causal. Confundimento residual, uso seletivo de ferramentas e diferenças individuais podem explicar parte das associações. Além disso, a maioria dos registros foi concentrada em \texttt{Debugging/Troubleshooting}, produzindo blocos desbalanceados.
+
+Três limitações afetam a força das conclusões. Primeiro, os fatores são atributos observados. Segundo, não há aleatorização nem ordem experimental registrada. Terceiro, as 70 observações por combinação não demonstram 70 réplicas independentes. Assim, os contrastes devem ser lidos como associações ajustadas dentro da amostra.
+
+Embora os efeitos principais sejam estáveis em análises de sensibilidade, bootstrap e controle por blocos, o desvio da normalidade limita a interpretação exata dos $p$-valores. A análise futura deve verificar a proveniência da base, condições de coleta e unidades independentes antes de atribuir interpretação experimental aos resultados.
+
+\section{Conclusões}
+Em uma amostra observacional com 560 estudantes e um arranjo $2^3$, o estudo tradicional mostrou a maior associação positiva com $\Delta\text{GPA}$, seguido pelo uso de GenAI. Ansiedade e interações não alcançaram significância geral. A blocagem por caso de uso principal melhorou descritivamente o ajuste, mas não criou evidência causal nem replicação experimental.
+
+Pesquisas futuras devem randomizar fatores manipuláveis, definir blocos antes da coleta, registrar a unidade experimental e a ordem de execução e incluir medidas prospectivas de confusão. Essa estrutura é necessária para transformar os padrões associativos identificados neste trabalho em inferência causal.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+\end{document}
