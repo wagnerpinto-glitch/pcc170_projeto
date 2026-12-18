@@ -208,8 +208,7 @@ fig.savefig(
 )
 plt.close(fig)
 
-# Painel de diagnóstico no formato do material de referência. O painel (d) explicita
-# que não há observação de ordem experimental em vez de desenhar uma sequência artificial.
+# Painel de diagnóstico com distribuição dos resíduos no quarto quadrante.
 fig, axes = plt.subplots(2, 2, figsize=(12, 8), constrained_layout=True)
 axes[0, 0].scatter(
     df["Valor_Ajustado"], df["Residuo"], color="#2F6690", alpha=0.62, s=22
@@ -243,28 +242,18 @@ axes[1, 0].set_title("(c) Gráfico Q-Q")
 axes[1, 0].set_xlabel("Quantil normal teórico")
 axes[1, 0].set_ylabel("Resíduo padronizado")
 
-axes[1, 1].axis("off")
-axes[1, 1].text(
-    0.5,
-    0.62,
-    "ORDEM EXPERIMENTAL\nNÃO REGISTRADA",
-    ha="center",
-    va="center",
-    fontsize=13,
-    weight="bold",
-    color="#9B2226",
-    transform=axes[1, 1].transAxes,
+sns.histplot(
+    df["Residuo_Padronizado"],
+    bins="auto",
+    stat="density",
+    color="#A9C7DF",
+    edgecolor="white",
+    ax=axes[1, 1],
 )
-axes[1, 1].text(
-    0.5,
-    0.36,
-    "A ordem do CSV é apenas de processamento.\n"
-    "Não inferir tendência temporal ou autocorrelação.",
-    ha="center",
-    va="center",
-    fontsize=10,
-    transform=axes[1, 1].transAxes,
-)
+axes[1, 1].axvline(0, color="#333333", linewidth=0.9)
+axes[1, 1].set_title("(d) Distribuição dos resíduos")
+axes[1, 1].set_xlabel("Resíduo padronizado")
+axes[1, 1].set_ylabel("Densidade")
 fig.suptitle("99. Diagnósticos de resíduos — análise observacional", weight="bold")
 fig.savefig(
     FIGURES / "99_painel_diagnosticos_residuos_r70.png",

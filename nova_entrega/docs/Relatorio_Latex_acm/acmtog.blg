@@ -12,44 +12,48 @@ Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
 Reallocated global_strs (elt_size=200001) to 20 items from 10.
 Reallocated glb_str_end (elt_size=4) to 20 items from 10.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
-You've used 10 entries,
+Warning--empty address in imbens2015causal
+Warning--empty address in montgomery2019doe
+Warning--empty address in pearl2009causality
+You've used 23 entries,
             6273 wiz_defined-function locations,
-            1591 strings with 19937 characters,
-and the built_in function-call counts, 11267 in all, are:
-= -- 1723
-> -- 304
+            1645 strings with 21610 characters,
+and the built_in function-call counts, 21145 in all, are:
+= -- 2937
+> -- 541
 < -- 0
-+ -- 111
-- -- 121
-* -- 746
-:= -- 1045
-add.period$ -- 51
-call.type$ -- 10
-change.case$ -- 63
-chr.to.int$ -- 10
-cite$ -- 10
-duplicate$ -- 929
-empty$ -- 655
-format.name$ -- 157
-if$ -- 2871
-int.to.chr$ -- 2
++ -- 185
+- -- 220
+* -- 1316
+:= -- 2098
+add.period$ -- 121
+call.type$ -- 23
+change.case$ -- 133
+chr.to.int$ -- 17
+cite$ -- 26
+duplicate$ -- 1867
+empty$ -- 1318
+format.name$ -- 264
+if$ -- 5163
+int.to.chr$ -- 8
 int.to.str$ -- 1
-missing$ -- 34
-newline$ -- 129
-num.names$ -- 70
-pop$ -- 313
+missing$ -- 48
+newline$ -- 236
+num.names$ -- 155
+pop$ -- 635
 preamble$ -- 1
-purify$ -- 143
+purify$ -- 302
 quote$ -- 0
-skip$ -- 334
+skip$ -- 691
 stack$ -- 0
-substring$ -- 848
-swap$ -- 99
+substring$ -- 1556
+swap$ -- 179
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 173
-warning$ -- 0
-while$ -- 76
+type$ -- 454
+warning$ -- 3
+while$ -- 165
 width$ -- 0
-write$ -- 238
+write$ -- 482
+(There were 3 warnings)
